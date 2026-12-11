@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talent Market Scout</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#152e2c;font:16px/1.55 system-ui,sans-serif}
+main,header{width:min(940px,92%);margin:auto}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid #ced8d3}
+b{letter-spacing:-.5px;font-size:19px}b i{display:inline-block;vertical-align:middle;color:#cef8a2;background:#16443c;border-radius:10px;padding:1px 9px;margin-right:10px;font:26px/37px system-ui}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.05em;margin:46px 0 14px}
+p{margin:10px 0 20px;color:#435d58}
+section{background:white;border:1px solid #dae2db;padding:clamp(18px,4vw,32px);border-radius:18px;margin:22px 0;box-shadow:0 5px 18px #15372c06}
+input,button,a,select{font:inherit;color:inherit;border:1px solid #c5d0c9;background:white;border-radius:10px;padding:11px 16px}
+input:not([type=checkbox]){display:block;width:100%;margin:6px 0 16px}
+input[type=checkbox]{accent-color:#156553;width:17px;height:17px;vertical-align:middle}
+label{font-weight:550;font-size:14px}
+button,a{cursor:pointer;text-decoration:none;font-weight:600;font-size:14px}
+button:hover,a:hover{border-color:#156553;background:#edf6ee}
+.primary{color:white;background:#145b4e;border-color:#145b4e;padding:13px 22px}
+.primary:hover{background:#0a463a}
+small,.chip{font-size:13px;color:#526d65}
+.chip{border-radius:20px;background:#dfecde;padding:6px 12px;font-weight:600}
+.examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.examples button{font-weight:450;padding:4px 10px;border-radius:20px;font-size:13px}
+h2,h3{margin:0 0 15px;letter-spacing:-.03em}
+.line{border-top:1px solid #e1e8e2;padding:11px 0}
+#output:empty{display:none}
+#notice{color:#954323}
+details{margin:18px 0 45px}
+summary{cursor:pointer;font-weight:600}
+nav{justify-content:flex-start} select{padding:7px}
+strong{font-size:24px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.line{gap:6px}header{padding:14px 0}h1{margin-top:30px}}
+</style></head>
+<body><header><b><i>◎</i>Talent Market Scout</b><span class="chip" id="mode">Connecting…</span></header>
+<main>
+<h1>Explore a hiring market</h1>
+<p>Compare hiring demand, advertised pay and the skills employers ask for.</p>
+<section id="entry"><form id="start">
+<label>Role and location<input id="query" placeholder="e.g. Data Analyst, Bangalore" required maxlength="600" minlength="2"></label>
+<div class="examples"><small>Try a search</small>
+<button type="button">Data Analyst, Bangalore</button><button type="button">Engineer, Texas</button></div>
+<nav style="justify-content:space-between"><label><input type="checkbox" id="review"> Review the search plan before fetching</label>
+<button class="primary">Start research →</button></nav>
+</form></section>
+<p id="notice" role="alert"></p>
+<section id="output" aria-live="polite"></section>
+<details><summary>Currency preference</summary><p>Remember a currency for future searches in this browser. When conversion is unavailable the report uses local pay.</p>
+<select aria-label="Preferred currency" id="pref"><option value="">Local currency</option><option>INR</option><option>USD</option><option>GBP</option><option>EUR</option><option>CAD</option><option>AUD</option></select>
+<button id="save">Save preference</button> <small id="saved"></small></details>
+</main>
+<script>
+const $=id=>document.getElementById(id), out=$('output')
+let path
+function add(parent,tag,text,cls=''){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
+}
+async function api(url,data,method='POST'){
+ const r=await fetch(url,data?{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{})
+ const value=await r.json()
+ if(!r.ok)throw Error(typeof value.detail==='string'?value.detail:'Check your inputs and try again.')
+ return value
+}
+function reset(){sessionStorage.removeItem('run');location.reload()}
+function again(){add(out,'button','New search').onclick=reset}
+function field(form,label,value='',type='text'){
+ const input=add(add(form,'label',label),'input','')
+ input.type=type;input.value=value;input.required=true;return input
+}
+async function submit(url,data){
+ $('notice').textContent=''
+ try{
+ const value=await api(url,data)
+ path='/runs/'+value.run_id;sessionStorage.setItem('run',path)
+ await poll()
+ }catch(e){$('notice').textContent=e.message}
+}
+function pause(s){
+ const form=add(out,'form','')
+ const questions=s.kind==='clarify'
+ add(form,'h2',questions?'A few details first':'Review the search plan')
+ let read
+ if(questions){
+ const inputs=s.questions.map(q=>field(form,q))
+ inputs.forEach(i=>i.maxLength=120)
+ read=()=>({action:'answer',answers:inputs.map(i=>i.value)})
+ }else{
+ const p=s.plan
+ const titles=field(form,'Titles, separated by commas',p.variants.join(', '))
+ const place=field(form,'Location · '+p.country.toUpperCase(),p.location)
+ const days=field(form,'Look back (days)',p.days,'number');days.min=1;days.max=90
+ const target=field(form,'Target postings',p.target,'number');target.min=1;target.max=250
+ const expand=field(form,'Allow a wider date range if needed ','','checkbox')
+ expand.required=false;expand.checked=p.expand_dates
+ read=()=>({action:'approve',plan:{...p,variants:titles.value.split(',').map(t=>t.trim()),location:place.value,days:+days.value,target:+target.value,expand_dates:expand.checked}})
+ }
+ const nav=add(form,'nav','');nav.style.marginTop='20px'
+ add(nav,'button',questions?'Continue →':'Approve and search →','primary')
+ if(!questions){
+ const cancel=add(nav,'button','Cancel run');cancel.type='button'
+ cancel.onclick=()=>submit(path+'/resume',{id:s.id,action:'cancel'})
+ }
+ form.onsubmit=e=>{e.preventDefault();submit(path+'/resume',{id:s.id,...read()})}
+}
+function report(b){
+ const n=b.run_notes,r=b.recommendations
+ add(out,'small',n.source)
+ add(out,'h2',r.title+' · '+n.plans.at(-1).location)
+ add(out,'p',b.summary)
+ add(out,'strong',b.hiring_outlook.label)
+ add(out,'p',b.hiring_outlook.reason)
+ add(out,'h3','Recommended annual pay')
+ add(out,'p',r.annual_band?n.currency+' '+r.annual_band.map(v=>v.toLocaleString()).join(' – '):'Insufficient evidence')
+ add(out,'h3','Skills to lead with')
+ add(out,'p',r.skills.join(' · ')||'Insufficient evidence')
+ for(const i of b.insights){
+ const row=add(out,'div','','line');add(row,'span',i.finding);add(row,'small',i.support+'/'+i.denominator+' · '+i.confidence,'chip')
+ }
+ const notes=add(out,'details','');add(notes,'summary','Run notes and assumptions')
+ add(notes,'pre',JSON.stringify(n,null,2))
+ for(const w of n.warnings)add(out,'p',w)
+ const links=add(out,'nav','')
+ for(const fmt of ['md','json'])add(links,'a',fmt==='md'?'Download Markdown':'Download JSON').href=path+'/brief?format='+fmt
+ add(links,'button','New search','primary').onclick=reset
+}
+async function poll(){
+ $('entry').hidden=true;out.replaceChildren()
+ try{
+ const s=await api(path)
+ if(s.status==='running'){add(out,'h2','Research in progress…');setTimeout(poll,950)}
+ else if(s.status==='awaiting_input')pause(s)
+ else if(s.result)report(s.result)
+ else{add(out,'p',s.message||'Search cancelled. No postings fetched.');again()}
+ }catch(e){add(out,'p',e.message);again()}
+}
+document.querySelectorAll('.examples button').forEach(b=>b.onclick=()=>{$('query').value=b.textContent})
+$('start').onsubmit=e=>{e.preventDefault();submit('/runs',{text:$('query').value,review:$('review').checked})}
+$('save').onclick=async()=>{await api('/preferences',{currency:$('pref').value||null},'PUT');$('saved').textContent='Saved'}
+api('/healthz').then(h=>$('mode').textContent=h.demo?'Offline demo · Synthetic data':'Live search · Adzuna')
+api('/preferences').then(p=>$('pref').value=p.currency||'')
+path=sessionStorage.getItem('run');if(path)poll()
+</script></body></html>
