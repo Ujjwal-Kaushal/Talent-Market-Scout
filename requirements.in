@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+langgraph
+langchain
+langchain-google-genai
+langgraph-checkpoint-postgres
+langgraph-checkpoint-sqlite
+psycopg[binary,pool]
+pydantic-settings
+httpx
+itsdangerous
+pytest
