@@ -28,7 +28,7 @@ Copy .env.example to .env and set DEMO_MODE=false. Supply GOOGLE_API_KEY, MODEL_
 
 Obtain credentials from [Google AI Studio](https://aistudio.google.com/) and [Adzuna](https://developer.adzuna.com/). Live requests send hiring inputs and posting excerpts to Gemini and search terms to Adzuna. Check quotas, costs and [provider permissions](https://developer.adzuna.com/docs/terms_of_service) before using live data. Disable verbose HTTP logging to avoid exposing query credentials. Keep .env private.
 
-Local development uses SQLite checkpoints and an in-memory LangGraph Store with a local currency file under .local. To use persistent Postgres checkpoints and Store, set DATABASE_URL to a PostgreSQL connection string. The database user needs permission to create tables. This configuration enables HTTPS-only session cookies, so run it behind HTTPS. Keep SESSION_SECRET stable. A browser cookie identifies the anonymous session.
+Local development uses SQLite checkpoints and an in-memory LangGraph Store with a local currency file under .local. To use persistent Postgres checkpoints and Store, set DATABASE_URL to a PostgreSQL connection string. The database user needs permission to create tables. Plain HTTP sessions work when both ends are on loopback. Use HTTPS in deployment. Keep SESSION_SECRET stable. A browser cookie identifies the anonymous session.
 
 ## Execution
 
@@ -57,8 +57,35 @@ flowchart TD
 - Annual range midpoints are pooled before computing inclusive quartiles. Pay flagged as predicted is excluded. At least five comparable records are needed to recommend a band. Salary disclosure and comparable pay have separate counts.
 - Confidence uses at least 30 supporting records with 70% coverage for High, or 10 with 40% for Medium. Other findings are Low. A short or interrupted search caps confidence at Medium. Outlook estimates competition from recent postings and employer breadth. Candidate supply is unknown.
 
+## Search retries and run notes
+
+To follow new requests in a second PowerShell terminal, run
+
+```powershell
+Get-Content .\.local\scout.log -Encoding UTF8 -Tail 20 -Wait
+```
+
+Each JSON line has a UTC timestamp and shortened run identifier. The log includes structured Gemini intake and title responses, proposed tool calls, a sample of extracted skills, actual search calls and graph decisions. It excludes raw prompts, job descriptions and private model reasoning. Keep it private because search details from multiple sessions can appear. The log rotates at 2 MB with two backups.
+
+The initial search uses the primary title. When the unique relevant count falls short of the target, the graph can run up to two more searches. It prioritizes approved alternatives, then widens the time window up to 90 days when permitted. A single-title search can widen dates on the first retry. With fixed dates, the graph can try unused titles or pages within the same window. Updating the day range starts a separate run with fixed dates.
+
+One search round can include several pages. A retry counts only when a new round reaches the jobs tool. Network retries for a single page are separate. The graph stops on reaching the target or on a terminal provider error. Partial results carry a warning. A successful search with zero matches returns downloadable notes without a hiring outlook.
+
+If an individual page stays unavailable after transport retries, the graph keeps successful pages and continues when the round has usable responses. An interrupted report with retries remaining offers **Retry search**. This preserves prior postings and the retry count in a separate thread. Reopening that report links to its existing continuation. **Update results** starts a fresh search for a selected date range instead.
+
+The page and Markdown show questions and answers, plan review, postings analysed, assumptions, limitations and per-round counts. JSON includes these fields plus the plan history, individual page requests and supporting posting IDs. The count of new matches excludes duplicates across all rounds.
+
 ## Current limits
 
 Live providers and Postgres require separate integration checks. Local tests mock network responses. Source dates and employers drive demand metrics. Salary fields are assumed annual in local currency unless an explicit period is supplied. No exchange rates are fetched. Strict title matching can miss synonyms and remote screening uses keywords. Location filtering relies on the provider. Descriptions are clipped to 2,000 characters and may omit skills. The brief uses deterministic templates.
 
-Run one server process. Pending human decisions survive restart, but in-flight workers do not resume automatically. For a private staging service use the build command `pip install -r requirements.txt`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1` and health path /healthz. Before public live access, verify provider terms, configure rate and spend limits, add data expiry and test the deployment. Health currently reports process availability only.
+Run one server process. Pending human decisions survive restart, but in-flight workers do not resume automatically.
+
+## Deploy on Render
+
+1. Push the reviewed files to `main`. In Render, create a Blueprint from this repository using `render.yaml`. Check the free web service plan and Singapore region before applying.
+2. For live mode, enter `GOOGLE_API_KEY`, `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` and a TLS-enabled PostgreSQL `DATABASE_URL` in Render. Use a separate database or Neon branch to isolate hosted runs. The database user needs permission to create the LangGraph tables. Keep the generated `SESSION_SECRET` stable across releases so returning browsers can access their runs.
+3. Visit `/healthz` on the service URL. Expect HTTP 200 and `{"ok":true,"demo":false}` in live mode. This checks access to the checkpoint and store tables. It does not call Gemini or Adzuna.
+4. Search for `data, Hyderabad` with review enabled. Answer the clarification, refresh at plan review and confirm the same run resumes. Approve a small search, then verify the JSON and Markdown downloads. Check that a private browser window cannot open the same report.
+
+The service URL is public. Live research shares a rolling limit of 60 submissions per hour across all users by default (`HOURLY_ACTIONS`). Starts, resumes and retries submitted through the API count. The counter resets on restart and one submission can make multiple provider calls. Configure provider quotas separately and review data retention before sharing. Automatic code deploys are disabled. Deploy reviewed commits manually from Render.

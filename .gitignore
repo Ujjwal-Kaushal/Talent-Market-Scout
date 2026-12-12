@@ -8,6 +8,7 @@ __pycache__/
 *.sqlite*
 *.db*
 *.log
+scout.log.*
 .pytest_cache/
 .ruff_cache/
 .vscode/

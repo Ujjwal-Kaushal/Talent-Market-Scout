@@ -5,16 +5,34 @@ from datetime import UTC, datetime
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send, interrupt
 
-from .metrics import build_brief
-from .models import Plan, Request, State
-from .providers import CURRENCIES, jobs_tool
+from .metrics import build_brief, build_empty
+from .skills import mentions
+from .trace import trace
+from .models import MAX_SEARCH_RETRIES, Plan, Request, State
+from .providers import CURRENCIES, ModelFailure, PageUnavailable, jobs_tool
+
+
+def retry_payload(source):
+    """Continue a partial search in a fresh thread, retaining only search inputs and evidence."""
+    if (not source.get("result") or not source.get("log")
+            or len(source["jobs"]) >= source["plan"]["target"]
+            or source["attempt"] >= MAX_SEARCH_RETRIES):
+        raise ValueError("No further search retries are available for this report.")
+    fields = ("text", "request", "review", "preference", "exchanges", "plan", "history",
+              "attempt", "jobs", "seen", "log")
+    return {key: source[key] for key in fields if key in source} | {"stop": False}
 
 
 def clean(row, plan, constraints):
     """Strict title screen. Adzuna applies the plan's location filter."""
     title = row["title"].strip()
     words = lambda s: set(re.findall(r"[\w+#]+", s.casefold().replace("sr.", "senior")))
-    if not any(words(q) <= words(title) for q in plan.variants):
+    def title_matches(query):
+        if query.casefold() == "data analyst":
+            return re.search(r"\bdata[\s-]+analyst\b", title, re.I)
+        return words(query) <= words(title)
+
+    if not any(title_matches(q) for q in plan.variants):
         return None
     description = str(row.get("description") or "")[:2000]
     if "remote" in constraints.lower() and "remote" not in (title + description).lower():
@@ -50,11 +68,50 @@ def dispatch(state):
             for i in range(0, len(rows), 25)]
 
 
+ROLE_OPTIONS = {
+    "data": ["Data Analyst", "Data Engineer", "Data Scientist", "Data Architect", "BI Analyst"],
+    "engineer": ["Software Engineer", "Civil Engineer", "Mechanical Engineer"],
+    "developer": ["Frontend Developer", "Backend Developer", "Mobile Developer"],
+    "python": ["Python Developer", "Data Engineer", "Automation Engineer"],
+    "marketing": ["Marketing Manager", "Marketing Analyst", "SEO Specialist"],
+    "finance": ["Financial Analyst", "Accountant", "Finance Manager"],
+}
+
+
+def broad_role(text):
+    # Inspect the user's words before a model can silently specialize them.
+    first = re.split(r"\s+(?:in|at)\s+|,", text.strip(), maxsplit=1, flags=re.I)[0]
+    role = re.sub(r"^(?:role\s*:\s*|(?:i want to hire|hiring|looking for)\s+(?:an?\s+)?)",
+                  "", first.strip().casefold()).strip()
+    return role if role in ROLE_OPTIONS else None
+
+
 def build_graph(provider, saver, store):
     graph = StateGraph(State)
 
     def intake(s):
-        req = provider.intake(s["text"], s.get("exchanges", []))
+        text = s["text"]
+        exchanges = s.get("exchanges", [])
+        domain = broad_role(text)
+        if domain:
+            answer = next((a.strip() for turn in reversed(exchanges)
+                           for q, a in zip(turn["questions"], turn["answers"])
+                           if "role" in q.casefold()), "")
+            vague = {"", "anything", "any", "unsure", "idk", "i don't know", "not sure", "other"}
+            if answer.casefold().strip(" .!?") in vague or broad_role(answer):
+                question = ("Which specific role are you hiring for?" if not exchanges else
+                            "Which role best describes the work? Select a title or describe the main responsibility.")
+                questions = [question]
+                if not re.search(r"(?:,|\s+(?:in|at)\s+)\s*\S", text, re.I) or re.search(r"\btexas\s*$", text, re.I):
+                    questions.append("Which city or region? You can also specify a statewide search.")
+                return {"request": Request(questions=questions).model_dump()}
+        req = provider.intake(text, exchanges)
+        if domain and exchanges:
+            # A selected title is authoritative even if the model guesses another.
+            selected = next((title for title in ROLE_OPTIONS[domain]
+                             if title.casefold() == answer.casefold()), None)
+            if selected:
+                req.role = selected
         if not req.questions and (not req.role or not req.location or not req.country):
             req.questions = ["Please specify the role, city and country."]
         return {"request": req.model_dump()}
@@ -66,12 +123,20 @@ def build_graph(provider, saver, store):
 
     def clarify(s):
         questions = s["request"]["questions"]
-        answers = interrupt({"kind": "clarify", "questions": questions})
+        trace("clarification", questions=questions)
+        payload = {"kind": "clarify", "questions": questions}
+        domain = broad_role(s["text"])
+        if domain and questions[0].startswith(("Which specific role", "Which role best")):
+            payload["roles"] = ROLE_OPTIONS[domain]
+        answers = interrupt(payload)
         return {"exchanges": [*s.get("exchanges", []), dict(questions=questions, answers=answers)]}
 
     def plan(s):
         req = Request(**s["request"])
-        draft = Plan(variants=provider.variants(req), location=req.location, country=req.country)
+        if "plan" in s:
+            draft = Plan(**s["plan"])
+        else:
+            draft = Plan(variants=provider.variants(req), location=req.location, country=req.country)
         return dict(plan=draft.model_dump(), history=[draft.model_dump()], attempt=0,
                     jobs={}, log=[], seen=[], stop=False)
 
@@ -80,14 +145,27 @@ def build_graph(provider, saver, store):
         if response["action"] == "cancel":
             return {"status": "cancelled"}
         updated = Plan(**response["plan"]).model_dump()
+        trace("plan.approved", plan=updated)
         return {"plan": updated, "history": [*s["history"], updated]}
 
     def choose(s):
         try:
             calls = provider.choose(Plan(**s["plan"]), s["log"], s["attempt"])
+        except ModelFailure as exc:
+            message = str(exc)
         except Exception:
-            return {"calls": [], "stop": True}
-        return {"calls": calls}
+            message = "Search planning failed. Check provider settings or retry later."
+        else:
+            if calls:
+                trace("search.calls", attempt=s["attempt"], plan=s["plan"], calls=calls)
+                return {"calls": calls}
+            message = "No additional search calls were available."
+        # Do not report a proposed expansion that never reached the jobs tool.
+        update = {"calls": [], "stop": True, "message": message}
+        trace("search.stopped", reason=message, matches=len(s["jobs"]))
+        if s["attempt"]:
+            update.update(plan=s["history"][-2], history=s["history"][:-1], attempt=s["attempt"]-1)
+        return update
 
     def fetch(s):
         plan = Plan(**s["plan"])
@@ -98,8 +176,14 @@ def build_graph(provider, saver, store):
             log.append(event)
             try:
                 rows = tool.invoke(call)
+            except PageUnavailable as exc:
+                event.update(failed=True, error=str(exc))
+                trace("search.page_failed", **event)
+                # Skip the affected page. Never broaden on a total outage.
+                continue
             except Exception:
                 event["failed"] = True
+                trace("search.page_failed", **event)
                 return dict(jobs=jobs, log=log, seen=sorted(seen), stop=True)
             event["fetched"] = len(rows)
             for raw in rows:
@@ -119,19 +203,40 @@ def build_graph(provider, saver, store):
                     event["added"] += 1
                 except (TypeError, KeyError, ValueError, AttributeError):
                     continue
+            trace("search.page", **event, total=len(jobs))
             if len(jobs) >= plan.target:
                 break
-        return dict(jobs=jobs, log=log, seen=sorted(seen))
+        outage = all(e.get("failed") for e in log if e["attempt"] == s["attempt"])
+        return dict(jobs=jobs, log=log, seen=sorted(seen), stop=outage)
 
     def enough(s):
-        if len(s["jobs"]) < s["plan"]["target"] and s["attempt"] < 2 and not s["stop"]:
-            return "broaden"
-        return "split"
+        count, target = len(s["jobs"]), s["plan"]["target"]
+        route = "split"
+        if count >= target:
+            reason = "Target reached"
+        elif s["stop"]:
+            reason = "Provider interrupted search"
+        elif s["attempt"] >= MAX_SEARCH_RETRIES:
+            reason = "Retry limit reached"
+        else:
+            route = "broaden"
+            reason = "Below target after filtering and deduplication"
+        trace("graph.decision", matches=count, target=target, retries_used=s["attempt"],
+              next_node=route, reason=reason)
+        return route
 
     def broaden(s):
         p = Plan(**s["plan"])
-        if s["attempt"] == 1 and p.expand_dates:
+        # Older generated plans sometimes included distinct occupations as synonyms.
+        # Keep retries for Data Scientist within the approved discipline.
+        if p.variants == s["history"][0]["variants"] and p.variants[0].casefold() == "data scientist":
+            other_roles = {"data analyst", "machine learning engineer", "data modeler", "research scientist"}
+            p.variants = [title for title in p.variants if title.casefold() not in other_roles]
+        # Broaden titles first. With only one approved title, widen dates sooner.
+        if p.expand_dates and (s["attempt"] == 1 or len(p.variants) == 1):
             p.days = min(90, p.days * 2)
+        trace("search.broaden", retry=s["attempt"]+1, previous_days=s["plan"]["days"],
+              days=p.days, eligible_titles=p.variants)
         return dict(attempt=s["attempt"]+1, plan=p.model_dump(),
                     history=[*s["history"], p.model_dump()])
 
@@ -139,33 +244,39 @@ def build_graph(provider, saver, store):
         rows = batch["rows"]
         try:
             output = provider.analyse(rows)
-        except Exception:
+        except Exception as exc:
+            trace("analysis.keyword_fallback", batch=batch["key"], error=type(exc).__name__)
             output = []
-        valid = {row["id"]: row for row in rows}
-        accepted = {}
-        for item in output:
-            key = item["id"]
-            if key in valid and key not in accepted:
-                text = valid[key]["description"].casefold()
-                accepted[key] = dict(id=key, skills=[skill.strip() for skill in item["skills"]
-                                     if skill.strip() and skill.casefold() in text])
-        return {"batches": {batch["key"]: list(accepted.values())}}
+        suggestions = {item["id"]: item["skills"] for item in output}
+        accepted = []
+        for job in rows:
+            key = job["id"]
+            evidence = mentions(job, suggestions.get(key, []))
+            accepted.append(dict(id=key, skills=list(evidence), mentions=evidence,
+                                 fallback=key not in suggestions))
+        return {"batches": {batch["key"]: accepted}}
 
     def report(s):
         brief = build_brief(s, provider.demo)
         return {"result": brief.model_dump(mode="json"), "status": "completed"}
 
     def empty(s):
-        return dict(status="unavailable" if s["stop"] else "insufficient",
-                    message="Jobs API failed. Check credentials or retry later." if s["stop"]
-                    else "No matching ads. Try a broader title or location.")
+        if s["stop"]:
+            return dict(status="unavailable", message=s.get("message", "Search failed. Check provider settings or retry later."))
+        report = build_empty(s, provider.demo)
+        return dict(status="insufficient", message=report.summary, result=report.model_dump(mode="json"))
 
     for node in (intake, clarify, plan, review, choose, fetch, broaden, analyse, report, empty):
         graph.add_node(node)
     graph.add_node("split", lambda s: {})
     graph.add_node("unresolved", lambda s: dict(status="insufficient", message="Please start again with a specific role and location."))
     graph.add_node("unsupported", lambda s: dict(status="insufficient", message="This country is currently unsupported."))
-    graph.add_edge(START, "intake")
+    def start(s):
+        if s.get("log"):
+            return "broaden"
+        return "plan" if "plan" in s else "intake"
+
+    graph.add_conditional_edges(START, start, ["plan", "intake", "broaden"])
     graph.add_conditional_edges("intake", clarity, ["clarify", "plan", "unresolved", "unsupported"])
     graph.add_edge("clarify", "intake")
     graph.add_conditional_edges("plan", lambda s: "review" if s["review"] else "choose", ["review", "choose"])

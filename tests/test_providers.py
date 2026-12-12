@@ -5,7 +5,22 @@ import httpx
 import pytest
 
 from app.models import Plan, Settings
-from app.providers import Provider, jobs_tool
+from app.providers import ModelFailure, Provider, jobs_tool
+
+
+@pytest.mark.parametrize("code,hint", [("404 NOT_FOUND", "MODEL_NAME"),
+                                      ("429 RESOURCE_EXHAUSTED", "quota"),
+                                      ("API_KEY_INVALID", "GOOGLE_API_KEY")])
+def test_intake_reports_safe_model_error(code, hint):
+    provider = Provider(Settings(_env_file=None, demo_mode=True))
+    provider.demo = False
+    provider.llm = Mock()
+    model = provider.llm.with_structured_output.return_value
+    model.invoke.side_effect = RuntimeError(code + " sensitive-details")
+    with pytest.raises(ModelFailure, match=hint) as error:
+        provider.intake("Software Engineer, Delhi", [])
+    assert "sensitive-details" not in str(error.value)
+    assert model.invoke.call_count == 1
 
 
 @pytest.fixture
@@ -26,6 +41,25 @@ def test_only_permitted_calls(plan):
     provider.demo = False
     provider.llm = model
     assert provider.choose(plan, [], 0) == [{"query": "Data Analyst", "page": 2}]
+
+
+def test_location_suffix_is_normalized_only_for_approved_scope():
+    plan = Plan(variants=["Software Engineer", "Software Developer"], location="Delhi", country="in")
+    provider = Provider(Settings(_env_file=None, demo_mode=True))
+    provider.demo = False
+    provider.llm = Mock()
+    agent = provider.llm.bind_tools.return_value
+    agent.invoke.return_value = SimpleNamespace(tool_calls=[
+        {"name": "search_jobs", "args": {"query": title, "page": page}}
+        for title, page in [("Software Engineer in Delhi", 1), ("Software Engineer", 1),
+                            ("software engineer Delhi", 2), ("Software Engineer, Delhi", 3),
+                            ("Software Engineer Mumbai", 4), ("Systems Engineer Delhi", 4),
+                            ("Software Developer Delhi", 4)]
+    ])
+    assert provider.choose(plan, [], 0) == [
+        dict(query="Software Engineer", page=page) for page in (1, 2, 3)
+    ]
+    assert "Delhi" not in agent.invoke.call_args.args[0]
 
 
 def test_rate_limit_then_recovery(monkeypatch, plan):

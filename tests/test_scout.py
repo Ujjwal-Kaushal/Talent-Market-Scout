@@ -9,14 +9,58 @@ from langgraph.types import Command
 from app import providers
 from app.graph import build_graph, dispatch
 from app.main import create_app
-from app.metrics import midpoint
-from app.models import Settings
+from app.metrics import markdown, midpoint
+from app.models import MarketBrief, Settings
 from app.providers import Provider
+from app.skills import mentions
+
+
+def test_skill_evidence_from_snippets():
+    ad = dict(title="Salesforce Data Analyst", description="Data quality, reporting and data management. JavaScript, NoSQL.")
+    found = mentions(ad, ["Java", "SQL", "Python", "DATA QUALITY"])
+    assert found == {"Salesforce": "Salesforce", "Data quality": "Data quality",
+                     "Data management": "data management", "Reporting": "reporting",
+                     "JavaScript": "JavaScript"}
+    assert not mentions(dict(title="Data Analyst", description="Reporting to the hiring manager"), [])
+
+
+def test_keyword_recovery_when_model_unavailable(settings, monkeypatch):
+    def unavailable(self, rows):
+        raise RuntimeError("Provider unavailable")
+    monkeypatch.setattr(Provider, "analyse", unavailable)
+    g, cfg = graph(settings)
+    brief = g.invoke(dict(text="Data Analyst, Hyderabad", review=False), cfg)["result"]
+    assert brief["run_notes"]["keyword_only"] == 50
+    assert brief["run_notes"]["skill_matches"] == 50
+    assert brief["evidence"]["demo-0"]["skill_mentions"]["SQL"] == "SQL"
+    assert brief["recommendations"]["skills"][0] == "SQL"
 
 
 @pytest.fixture
 def settings():
     return Settings(_env_file=None, demo_mode=True, database_url="", session_secret="test-only")
+
+
+def test_render_live_requires_database(settings, tmp_path):
+    settings.render = True
+    settings.demo_mode = False
+    with pytest.raises(RuntimeError, match="DATABASE_URL"):
+        create_app(settings, tmp_path)
+
+
+def test_render_submission_limit(settings, tmp_path, monkeypatch):
+    settings.render = True
+    settings.hourly_actions = 1
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as client:
+        client.get("/")
+        assert client.get("/healthz").json() == {"ok": True, "demo": True}
+        # Exercise admission control without dispatching a live provider request.
+        monkeypatch.setattr(client.app.state.executor, "submit", lambda *args: None)
+        settings.demo_mode = False
+        query = {"text": "Registered Nurse, Texas"}
+        assert client.post("/runs", json=query).is_success
+        assert client.post("/runs", json=query).status_code == 429
+        assert client.get("/healthz").is_success
 
 
 def graph(settings):
@@ -27,11 +71,55 @@ def test_clear(settings):
     g, cfg = graph(settings)
     state = g.invoke(dict(text="Data Analyst, Bangalore", review=False), cfg)
     result = state["result"]
+    assert result["run_notes"]["retries"] == 0
+    assert len(result["run_notes"]["rounds"]) == 1
+    assert len(result["run_notes"]["attempts"]) == 2
+    assert "No clarification needed." in markdown(result)
     assert len(result["evidence"]) == 50
     assert not result["run_notes"]["exchanges"]
     pg = next(i for i in result["insights"] if "PostgreSQL" in i["finding"])
     assert pg["support"] == 17
     assert all(len(set(i["ids"])) == i["support"] for i in result["insights"])
+
+
+def test_trace_early_stop_and_redaction(tmp_path, settings):
+    import json
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
+        c.get("/")
+        run = c.post("/runs", json={"text": "test-only, Hyderabad"}).json()["run_id"]
+        assert wait(c, "/runs/" + run)["status"] == "completed"
+    log = (tmp_path / "scout.log").read_text(encoding="utf-8")
+    assert "test-only" not in log and "[redacted]" in log
+    events = [json.loads(line) for line in log.splitlines()]
+    assert any(e.get("reason") == "Target reached" and e["retries_used"] == 0 for e in events)
+    assert all(e["run"] == run[:10] for e in events)
+
+
+@pytest.mark.parametrize("review", [True, False])
+def test_domain_before_plan(settings, review):
+    g, cfg = graph(settings)
+    first = g.invoke(dict(text="data, hyderabad", review=review), cfg)
+    pause = first["__interrupt__"][0].value
+    assert pause["kind"] == "clarify"
+    assert len(pause["questions"]) == 1 and "Data Engineer" in pause["roles"]
+    assert "plan" not in first and "log" not in first
+    second = g.invoke(Command(resume=["Data Engineer"]), cfg)
+    assert second["plan"]["variants"][0] == "Data Engineer"
+    assert second["plan"]["location"].casefold() == "hyderabad"
+    if review:
+        assert second["__interrupt__"][0].value["kind"] == "review"
+        assert not second["log"]
+    else:
+        assert second["status"] == "completed"
+
+
+def test_domain_follow_up(settings):
+    g, cfg = graph(settings)
+    g.invoke(dict(text="Data in Hyderabad", review=True), cfg)
+    retry = g.invoke(Command(resume=["not sure"]), cfg)
+    assert retry["__interrupt__"][0].value["kind"] == "clarify"
+    final = g.invoke(Command(resume=["Data Scientist"]), cfg)
+    assert final["plan"]["variants"][0] == "Data Scientist"
 
 
 def test_vague(settings):
@@ -64,11 +152,201 @@ def test_batches_and_shortfall(settings, monkeypatch, count):
     state = g.invoke(Command(resume=dict(action="approve", plan=plan)), cfg)
     assert state["attempt"] == 2
     assert len(state["jobs"]) == count
+    notes = state["result"]["run_notes"]
+    assert notes["retries"] == 2
+    assert [r["attempt"] for r in notes["rounds"]] == [0, 1, 2]
+    assert sum(r["added"] for r in notes["rounds"]) == count == notes["analysed"]
+    assert "Retry 2" in markdown(state["result"])
     if count:
         assert len(state["batches"]) == len(dispatch(state))
         assert state["result"]["recommendations"]["annual_band"] is None
     else:
         assert state["status"] == "insufficient"
+        assert "hiring_outlook" not in state["result"]
+        assert "No matching ads" in markdown(state["result"])
+
+
+def test_parallel_225(settings, monkeypatch):
+    """Exercise the real graph with synthetic ads and no external API calls."""
+    from threading import Barrier, Lock
+
+    def pages(plan, page):
+        template = next(original(plan, 1))
+        for i in range((page-1)*25, min(page*25, 225)):
+            yield dict(template, id=str(i), description=f"SQL, Postgres, PostgreSQL, team {i}",
+                       salary_min=50000+i*100, salary_max=50000+i*100, salary_is_predicted=0)
+
+    original = providers.fixtures
+    extract = Provider.analyse
+    gate, lock = Barrier(3, timeout=10), Lock()
+    active = peak = started = 0
+
+    def observe(self, rows):
+        nonlocal active, peak, started
+        with lock:
+            active += 1
+            started += 1
+            peak = max(peak, active)
+            wait_for_peers = started <= 3
+        try:
+            if wait_for_peers:
+                gate.wait()
+            return extract(self, rows)
+        finally:
+            with lock:
+                active -= 1
+
+    monkeypatch.setattr(providers, "fixtures", pages)
+    monkeypatch.setattr(Provider, "analyse", observe)
+    g, cfg = graph(settings)
+    cfg["max_concurrency"] = 3
+    first = g.invoke(dict(text="Data Analyst, Bangalore", review=True), cfg)
+    plan = dict(first["plan"], target=225)
+    state = g.invoke(Command(resume=dict(action="approve", plan=plan)), cfg)
+    brief = state["result"]
+    assert peak == 3 and not gate.broken and started == 9
+    assert len(state["batches"]) == 9
+    assert all(len(b) == 25 for b in state["batches"].values())
+    ids = [r["id"] for batch in state["batches"].values() for r in batch]
+    assert len(ids) == len(set(ids)) == brief["run_notes"]["analysed"] == 225
+    assert brief["run_notes"]["keyword_only"] == 0
+    assert set(ids) == set(brief["evidence"])
+    assert [brief["compensation"][k] for k in ("p25", "median", "p75")] == [55600, 61200, 66800]
+    pg = [i["support"] for i in brief["insights"] if "PostgreSQL" in i["finding"]]
+    assert pg == [225]
+    print(f"Postings: {len(ids)} | Batches: {started} x 25 | Peak concurrent workers: {peak}")
+    print("Merged 225 distinct IDs | PostgreSQL: 225 mentions | Median: INR 61,200")
+
+
+def test_one_retry_reaches_target(settings, monkeypatch):
+    g, cfg = graph(settings)
+    initial = g.invoke(dict(text="Data Analyst, Bangalore", review=True), cfg)
+    plan = dict(initial["plan"], target=150)
+    # Four initial pages, then two more pages to reach the target.
+    original = providers.fixtures
+    def pages(plan, page):
+        for i in range((page-1)*25, page*25):
+            yield dict(next(original(plan, 1)), id=str(i))
+    monkeypatch.setattr(providers, "fixtures", pages)
+    result = g.invoke(Command(resume=dict(action="approve", plan=plan)), cfg)["result"]
+    notes = result["run_notes"]
+    assert notes["analysed"] == 150
+    assert notes["retries"] == 1
+    assert len(notes["rounds"]) == 2
+    assert "Retry 2" not in markdown(result)
+
+
+def test_shortfall_preserves_approval_and_answers(settings, monkeypatch):
+    original = providers.fixtures
+    def sparse(plan, page):
+        # The same ad appears in every page and title variant.
+        yield next(original(plan, 1))
+    monkeypatch.setattr(providers, "fixtures", sparse)
+    g, cfg = graph(settings)
+    g.invoke(dict(text="Data, Hyderabad", review=True), cfg)
+    review = g.invoke(Command(resume=["Data Analyst"]), cfg)
+    edited = dict(review["plan"], variants=["Data Analyst", "Analytics Analyst"], target=50)
+    brief = g.invoke(Command(resume=dict(action="approve", plan=edited)), cfg)["result"]
+    MarketBrief.model_validate(brief)
+    notes = brief["run_notes"]
+    assert notes["retries"] == 2 and notes["analysed"] == 1
+    assert [r["days"] for r in notes["rounds"]] == [30, 30, 60]
+    assert [r["added"] for r in notes["rounds"]] == [1, 0, 0]
+    assert notes["rounds"][1]["queries"] == ["Analytics Analyst"]
+    assert "Both retries used" in notes["stop_reason"]
+    assert all(i["confidence"] == "Low" for i in brief["insights"])
+    md = markdown(brief)
+    for heading in ("Summary", "Insights", "Recommendations", "Hiring outlook", "Run notes"):
+        assert "## " + heading in md
+    assert notes["exchanges"][0]["questions"][0] in md
+    assert "**Answer** — Data Analyst" in md
+    assert "Postings analysed — 1" in md
+    assert all(text in md for text in notes["assumptions"])
+    assert "Search retries — 2 of 2" in md
+    assert "Approved after editing variants." in md
+    assert '"attempts":' not in md
+
+
+def test_unissued_retry_does_not_count(settings, monkeypatch):
+    def choose(self, plan, log, attempt):
+        if attempt:
+            raise providers.ModelFailure("Gemini quota reached.")
+        return [dict(query=plan.variants[0], page=1)]
+    monkeypatch.setattr(Provider, "choose", choose)
+    g, cfg = graph(settings)
+    result = g.invoke(dict(text="Data Analyst, Hyderabad", review=False), cfg)["result"]
+    notes = result["run_notes"]
+    assert notes["analysed"] == 25 and notes["retries"] == 0
+    assert notes["plans"][-1]["days"] == 30
+    assert "Gemini quota reached." in notes["warnings"]
+
+
+def test_empty_search_has_downloadable_run_notes(tmp_path, settings, monkeypatch):
+    monkeypatch.setattr(providers, "fixtures", lambda plan, page: [])
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
+        c.get("/")
+        run = c.post("/runs", json={"text": "Software Engineer, Delhi"}).json()["run_id"]
+        path = f"/runs/{run}"
+        assert wait(c, path)["status"] == "insufficient"
+        report = c.get(path+"/brief?format=json").json()
+        assert report["run_notes"]["analysed"] == 0
+        assert report["run_notes"]["retries"] == 2
+        assert "hiring_outlook" not in report
+        text = c.get(path+"/brief?format=md").text
+        assert "No matching ads" in text and "Both retries used" in text
+        log = (tmp_path / "scout.log").read_text(encoding="utf-8")
+        assert log.count('"event": "search.broaden"') == 2
+        assert "Retry limit reached" in log
+
+
+def test_partial_page_outage_continues_automatically(settings, monkeypatch):
+    original = providers.fixtures
+
+    def flaky(plan, page):
+        if page == 2:
+            raise providers.PageUnavailable("HTTP 503")
+        yield from original(plan, page)
+
+    monkeypatch.setattr(providers, "fixtures", flaky)
+    g, cfg = graph(settings)
+    result = g.invoke(dict(text="Data Scientist, Hyderabad", review=False), cfg)["result"]
+    notes = result["run_notes"]
+    assert notes["rounds"][0]["failed"] and notes["rounds"][0]["added"] == 25
+    assert notes["retries"] == 2
+    assert notes["relevant"] == 37
+    assert any("503" in warning for warning in notes["warnings"])
+
+
+def test_continue_partial_report_once_per_parent(tmp_path, settings, monkeypatch):
+    original = providers.fixtures
+
+    def limited(plan, page):
+        if page == 2:
+            raise RuntimeError("Rate limited")
+        yield from list(original(plan, page))[:2]
+
+    monkeypatch.setattr(providers, "fixtures", limited)
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
+        c.get("/")
+        start = c.post("/runs", json={"text": "Data Scientist, Hyderabad"}).json()
+        parent = "/runs/" + start["run_id"]
+        before = wait(c, parent)["result"]
+        assert before["run_notes"]["retries"] == 0 and len(before["evidence"]) == 2
+        monkeypatch.setattr(providers, "fixtures", original)
+        child = c.post(parent+"/retry").json()["run_id"]
+        assert c.post(parent+"/retry").json()["run_id"] == child
+        path = "/runs/" + child
+        result = wait(c, path)["result"]
+        assert result["run_notes"]["retries"] == 2
+        assert len(result["evidence"]) == 14
+        assert before["evidence"].keys() <= result["evidence"].keys()
+        assert c.get(parent+"/brief").json() == before
+        assert c.get(parent).json()["retry_run_id"] == child
+        assert c.post(path+"/retry").status_code == 409
+        assert c.post(parent+"/retry").json()["run_id"] == child
+        c.cookies.clear()
+        c.get("/")
+        assert c.post(parent+"/retry").status_code == 404
 
 
 def test_pay():
@@ -77,6 +355,27 @@ def test_pay():
     assert midpoint(dict(job, period="monthly")) == 180
     assert midpoint(dict(job, disclosed=False)) is None
     assert midpoint(dict(job, high=None)) is None
+
+
+def test_repeated_campaign_and_percentiles(settings, monkeypatch):
+    original = providers.fixtures
+    def ads(plan, page):
+        for job in original(plan, page):
+            repeated = page == 1
+            yield dict(job, company={"display_name": "Fleet" if repeated else job["id"]},
+                       salary_min=55536 if repeated else 72800,
+                       salary_max=55536 if repeated else 72800,
+                       salary_is_predicted=False, description="Instant Pay, CDL-A" if repeated else job["description"])
+    monkeypatch.setattr(providers, "fixtures", ads)
+    g, cfg = graph(settings)
+    brief = g.invoke(dict(text="Driver, Chicago", review=False), cfg)["result"]
+    dist = brief["compensation"]
+    assert (dist["p25"], dist["median"], dist["p75"]) == (55536, 64168, 72800)
+    assert "Fleet" in dist["caveat"]
+    assert brief["recommendations"]["annual_band"] is None
+    assert "Instant pay" not in brief["recommendations"]["skills"]
+    assert "25th percentile" in markdown(brief) and "75th percentile" in markdown(brief)
+    assert "Fleet" in brief["hiring_outlook"]["explanation"]
 
 
 def wait(client, path):
@@ -89,7 +388,7 @@ def wait(client, path):
 
 
 def test_restart_and_resume(tmp_path, settings):
-    with TestClient(create_app(settings, tmp_path)) as c:
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
         assert c.get("/").is_success
         c.put("/preferences", json={"currency": "INR"})
         assert c.get("/preferences").json()["currency"] == "INR"
@@ -97,7 +396,7 @@ def test_restart_and_resume(tmp_path, settings):
         path = f"/runs/{run}"
         pause = wait(c, path)
         cookies = c.cookies
-    with TestClient(create_app(settings, tmp_path)) as c:
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
         c.get("/")
         assert c.get(path).status_code == 404
         c.cookies.update(cookies)
@@ -114,3 +413,21 @@ def test_restart_and_resume(tmp_path, settings):
         assert wait(c, path)["status"] == "completed"
         assert c.get(path+"/brief").json()["run_notes"]["plans"][-1]["target"] == 20
         assert "Synthetic" in c.get(path+"/brief?format=md").text
+        original = c.get(path+"/brief").json()
+        for invalid in [0, 91, 2.5]:
+            assert c.post(path+"/rerun", json={"days": invalid}).status_code == 422
+        response = c.post(path+"/rerun", json={"days": 7})
+        assert response.status_code == 202
+        updated_path = "/runs/" + response.json()["run_id"]
+        assert updated_path != path
+        updated = wait(c, updated_path)["result"]
+        notes = updated["run_notes"]
+        assert notes["exchanges"] == original["run_notes"]["exchanges"]
+        assert notes["plans"][0] == dict(edited, days=7, expand_dates=False)
+        assert all(attempt["days"] == 7 for attempt in notes["attempts"])
+        assert all(job["age"] < 7 for job in updated["evidence"].values())
+        assert len(updated["evidence"]) < len(original["evidence"])
+        assert c.get(path+"/brief").json() == original
+        c.cookies.clear()
+        c.get("/")
+        assert c.post(path+"/rerun", json={"days": 7}).status_code == 404

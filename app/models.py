@@ -5,13 +5,16 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Money = Annotated[str, StringConstraints(pattern="^[A-Z]{3}$")]
+MAX_SEARCH_RETRIES = 2
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
     demo_mode: bool = True
+    render: bool = False
+    hourly_actions: int = Field(default=60, ge=1)
     google_api_key: str = ""
-    model_name: str = "gemini-2.5-flash"
+    model_name: str = "gemini-3.1-flash-lite"
     adzuna_app_id: str = ""
     adzuna_app_key: str = ""
     database_url: str = ""
@@ -56,6 +59,7 @@ class Extraction(Contract):
 
 
 class Insight(Contract):
+    category: Literal["Demand", "Employers", "Compensation", "Skills"]
     finding: str
     confidence: Literal["High", "Medium", "Low"]
     support: int
@@ -72,15 +76,67 @@ class Recommendations(Contract):
 class Outlook(Contract):
     label: Literal["Favourable", "Competitive", "Hard to fill"]
     reason: str
+    explanation: str
+
+
+class PayDistribution(Contract):
+    count: int
+    p25: float
+    median: float
+    p75: float
+    caveat: str = ""
+
+
+class Exchange(Contract):
+    questions: list[Text]
+    answers: list[Text]
+
+
+class SearchRound(Contract):
+    attempt: int = Field(ge=0, le=MAX_SEARCH_RETRIES)
+    queries: list[str]
+    days: int
+    fetched: int
+    added: int
+    total: int
+    failed: bool
+
+
+class RunNotes(Contract):
+    source: str
+    retrieved: str
+    request: str
+    currency: Money
+    exchanges: list[Exchange]
+    plan_review: str
+    plans: list[Plan]
+    attempts: list[dict]
+    rounds: list[SearchRound]
+    target: int
+    relevant: int
+    analysed: int
+    skill_matches: int
+    keyword_only: int
+    retries: int = Field(ge=0, le=MAX_SEARCH_RETRIES)
+    stop_reason: str
+    assumptions: list[str]
+    warnings: list[str]
 
 
 class MarketBrief(Contract):
+    compensation: PayDistribution | None
     summary: str
-    insights: list[Insight]
+    insights: list[Insight] = Field(min_length=1)
     recommendations: Recommendations
     hiring_outlook: Outlook
-    run_notes: dict
+    run_notes: RunNotes
     evidence: dict
+
+
+class NoEvidence(Contract):
+    summary: str
+    run_notes: RunNotes
+    evidence: dict = Field(default_factory=dict)
 
 
 def merge_batches(left: dict, right: dict) -> dict:

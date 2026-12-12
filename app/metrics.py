@@ -1,13 +1,88 @@
+import re
 from collections import defaultdict
+from html import escape
 from datetime import UTC, datetime
 from statistics import median, quantiles
 
-from .models import Insight, MarketBrief
+from .models import MAX_SEARCH_RETRIES, Insight, MarketBrief, NoEvidence, RunNotes, SearchRound
 from .providers import CURRENCIES
 
-ALIASES = {"postgres": "PostgreSQL", "postgresql": "PostgreSQL", "js": "JavaScript",
-           "javascript": "JavaScript", "k8s": "Kubernetes", "kubernetes": "Kubernetes",
-           "aws": "AWS", "amazon web services": "AWS", "sql": "SQL"}
+
+def search_rounds(events):
+    """One expansion can fetch several pages. Count only rounds that reached the tool."""
+    groups = defaultdict(list)
+    for event in events:
+        groups[event["attempt"]].append(event)
+    total, rounds = 0, []
+    for attempt, calls in sorted(groups.items()):
+        added = sum(call["added"] for call in calls)
+        total += added
+        rounds.append(SearchRound(
+            attempt=attempt, queries=list(dict.fromkeys(call["query"] for call in calls)),
+            days=calls[0]["days"], fetched=sum(call.get("fetched", 0) for call in calls),
+            added=added, total=total, failed=any(call.get("failed") for call in calls)))
+    return rounds
+
+
+def run_notes(s, demo, analysed=0, skill_matches=0, keyword_only=0, warnings=()):
+    plan, jobs = s["plan"], s["jobs"]
+    target, n = plan["target"], len(jobs)
+    currency = CURRENCIES[plan["country"]]
+    rounds = search_rounds(s["log"])
+    retries = sum(r.attempt > 0 for r in rounds)
+    if s["stop"] and retries < MAX_SEARCH_RETRIES:
+        reason = "A provider error interrupted the search. Only retrieved postings were analysed."
+    elif n >= target:
+        reason = "The search reached its target."
+    elif retries == MAX_SEARCH_RETRIES:
+        reason = f"Both retries used. Found {n} of {target} requested postings."
+    else:
+        reason = "No further approved searches were available."
+    warnings = list(warnings)
+    if n < target:
+        warnings.insert(0, f"Only {n} of {target} target postings found.")
+    if s["stop"]:
+        warnings.append(s.get("message", "Search stopped early due to a provider failure."))
+    for event in s["log"]:
+        if event.get("failed"):
+            detail = event.get("error", "provider error")
+            warnings.append(f"{event['query']} page {event['page']} could not be retrieved ({detail}).")
+    preferred = (s["request"]["currency"] or s.get("preference") or "").upper()
+    if preferred and preferred != currency:
+        warnings.append(f"No FX conversion to {preferred}. Using local {currency}.")
+    if demo:
+        warnings.append("Synthetic example. No real vacancies or salary evidence.")
+    assumptions = [
+        "Counts cover unique matching ads in the search sample. Job snippets may omit skills.",
+        "Hiring competition is estimated from demand. Candidate supply is unknown.",
+        f"Pay is compared in {currency} per year using range midpoints. Predicted and unverified pay are excluded.",
+        "The recommended band uses the middle 50% of at least five comparable postings.",
+    ]
+    periods = {row["period"] for row in jobs.values()}
+    if "hourly" in periods:
+        assumptions.append("Hourly rates assume 40 hours per week for 52 weeks.")
+    if "monthly" in periods:
+        assumptions.append("Monthly amounts are multiplied by 12.")
+    review = "No approval requested."
+    if s.get("review") and len(s["history"]) >= 2:
+        draft, approved = s["history"][:2]
+        edits = [key.replace("_", " ") for key in draft if approved[key] != draft[key]]
+        review = "Approved without changes." if not edits else "Approved after editing " + ", ".join(edits) + "."
+    return RunNotes(
+        source="Synthetic demo" if demo else "The Adzuna API (https://www.adzuna.co.uk/)",
+        retrieved=datetime.now(UTC).isoformat(), request=s["text"], currency=currency,
+        exchanges=s.get("exchanges", []), plan_review=review, plans=s["history"], attempts=s["log"], rounds=rounds,
+        target=target, relevant=n, analysed=analysed, skill_matches=skill_matches,
+        keyword_only=keyword_only, retries=retries, stop_reason=reason,
+        warnings=warnings, assumptions=assumptions)
+
+
+def build_empty(s, demo):
+    plan = s["plan"]
+    return NoEvidence(
+        summary=f"No matching ads found for {plan['variants'][0]} in {plan['location']}. "
+                "Try a broader title or date range before drawing market conclusions.",
+        run_notes=run_notes(s, demo))
 
 
 def midpoint(job):
@@ -23,32 +98,38 @@ def build_brief(s, demo):
     n = len(jobs)
     currency = CURRENCIES[plan["country"]]
     insights, warnings = [], []
-    if n < plan["target"]:
-        warnings.append(f"Only {n} of {plan['target']} target postings found.")
-    if s["stop"]:
-        warnings.append("Search stopped after partial retrieval due to a provider failure.")
-    preferred = s["request"]["currency"] or s.get("preference")
-    if preferred and preferred != currency:
-        warnings.append(f"No FX conversion to {preferred}. Using local {currency}.")
-    if demo:
-        warnings.append("Synthetic example. No real vacancies or salary evidence.")
 
-    def add(finding, ids, denominator=n):
+    groups = defaultdict(list)
+    for key, job in jobs.items():
+        if job["employer"] and job["description"]:
+            groups[job["employer"].casefold(), job["description"].casefold()].append(key)
+    repeated = max(groups.values(), key=len, default=[])
+    concentrated = len(repeated) >= 5 and len(repeated)*2 >= n
+    if concentrated:
+        company = jobs[repeated[0]]["employer"]
+        locations = len({jobs[k]["location"] for k in repeated})
+        warnings.append(f"{company} accounts for {len(repeated)} of {n} ads with identical text across "
+                        f"{locations} location labels. These may represent one campaign. "
+                        "Ad counts do not establish the number of distinct vacancies.")
+
+    def add(finding, ids, denominator=n, category="Demand"):
         count = len(ids)
         coverage = denominator / n
         confidence = "Low"
-        if count >= 30 and coverage >= .7 and not s["stop"] and n >= plan["target"]:
+        if count >= 30 and coverage >= .7 and not s["stop"] and n >= plan["target"] and not concentrated:
             confidence = "High"
         elif count >= 10 and coverage >= .4:
             confidence = "Medium"
-        insights.append(Insight(finding=finding, ids=sorted(ids), support=count,
+        insights.append(Insight(category=category, finding=finding, ids=sorted(ids), support=count,
                                 denominator=denominator, confidence=confidence))
 
-    add(f"{n} unique matching ads over {plan['days']} days", jobs)
+    add(f"{n} matching ad records over {plan['days']} days", jobs)
     week = [k for k, r in jobs.items() if r["age"] < 7]
     month = [k for k, r in jobs.items() if r["age"] < 30]
-    add(f"{len(week)} posted in the last week", week)
-    add(f"{len(month)} posted in the last 30 days", month)
+    if plan["days"] >= 7:
+        add(f"{len(week)} posted in the last week", week)
+    if plan["days"] >= 30:
+        add(f"{len(month)} posted in the last 30 days", month)
     employers, skills = defaultdict(set), defaultdict(set)
     for key, job in jobs.items():
         if job["employer"]:
@@ -58,32 +139,51 @@ def build_brief(s, demo):
         return sorted(groups, key=lambda k: (-len(groups[k]), k))[:5]
 
     for name in top(employers):
-        add(f"{jobs[min(employers[name])]['employer']} advertised {len(employers[name])} roles", employers[name])
+        add(f"{jobs[min(employers[name])]['employer']} posted {len(employers[name])} ads", employers[name], category="Employers")
     paid = [k for k, r in jobs.items() if r["disclosed"] and (r["low"] or r["high"])]
-    add(f"{len(paid)/n:.1%} disclosed pay", paid)
+    add(f"{len(paid)/n:.1%} disclosed pay", paid, category="Compensation")
     pay = {k: midpoint(jobs[k]) for k in paid if midpoint(jobs[k]) is not None}
     band = None
+    compensation = None
     if pay:
         values = list(pay.values())
         q1, mid, q3 = (quantiles(values, n=4, method="inclusive") if len(values) > 1
                        else [median(values)]*3)
-        add(f"Annual {currency} median {mid:,.0f} · middle 50% {q1:,.0f}–{q3:,.0f}", pay, len(pay))
-        if len(values) >= 5:
+        add(f"{len(pay)} ads supplied usable pay figures", pay, category="Compensation")
+        same = max(([k for k in group if k in pay] for group in groups.values()), key=len, default=[])
+        caveat = ""
+        if len(same) >= 5 and len(same)*2 >= len(pay):
+            caveat = (f"{jobs[same[0]]['employer']} supplied {len(same)} of {len(pay)} pay figures "
+                      "from ads with identical text. Treat this distribution as descriptive only.")
+            warnings.append(caveat)
+        compensation = dict(count=len(pay), p25=q1, median=mid, p75=q3, caveat=caveat)
+        if len(values) >= 5 and not caveat:
             band = (q1, q3)
-    if not band:
+    if len(pay) < 5:
         warnings.append("Fewer than five comparable salaries. Salary band withheld.")
-    analysed = set()
+    analysed, fallback = set(), set()
+    skill_evidence = {}
     for batch in s["batches"].values():
         for row in batch:
-            if jobs[row["id"]]["description"]:
-                analysed.add(row["id"])
+            key = row["id"]
+            if jobs[key]["description"] or jobs[key]["title"]:
+                analysed.add(key)
+                if row.get("fallback"):
+                    fallback.add(key)
                 for skill in row["skills"]:
-                    key = skill.casefold()
-                    skills[ALIASES.get(key, key.capitalize())].add(row["id"])
+                    if skill.casefold() in {"instant pay", "instant payout", "sign-on bonus", "daily pay"}:
+                        continue
+                    label = {"cdl-a": "CDL-A", "otr": "OTR"}.get(skill.casefold(), skill)
+                    skills[label].add(key)
+                    skill_evidence.setdefault(key, {})[label] = row["mentions"].get(skill, skill)
     for name in top(skills):
-        add(f"{name} mentioned in {len(skills[name])} ads", skills[name], len(analysed))
+        add(f"{name} mentioned in {len(skills[name])} ads", skills[name], len(analysed), "Skills")
     if len(analysed) < n:
         warnings.append(f"Skill extraction covered {len(analysed)} of {n} ads.")
+    if fallback:
+        warnings.append(f"Used keyword matching alone for {len(fallback)} ads without model results.")
+    if not skills:
+        warnings.append("No verified skill mentions in the available text. Full postings may list additional requirements.")
 
     firms = sum(bool(ids.intersection(month)) for ids in employers.values())
     label = "Competitive"
@@ -93,38 +193,90 @@ def build_brief(s, demo):
     elif (not limited and 10 <= len(month) < 20 and firms <= 5 and len(week)*4 < len(month)
           and sum(bool(jobs[k]["employer"]) for k in month) >= .8*len(month)):
         label = "Favourable"
-    reason = f"{len(month)} ads from {firms} known employers in 30 days, {len(week)} in the last week."
+    reason = (f"{len(month)} ads from {firms} known employers over {min(30, plan['days'])} days, "
+              f"{len(week)} in the last {min(7, plan['days'])} days.")
     if limited:
         reason += " Provisional due to limited coverage."
+    explanation = {
+        "Hard to fill": "At least 40 ads in 30 days, 15 or more employers and at least half the ads posted in the last week suggest strong competition.",
+        "Competitive": "The sample is too limited for a firm assessment." if limited else "Hiring activity falls between the low and high competition thresholds.",
+        "Favourable": "Fewer than 20 recent ads, at most five employers and low weekly activity suggest limited hiring competition."
+    }[label]
+    explanation += " Recent ads are prioritized in the search. Candidate availability was not measured."
+    if concentrated:
+        explanation += f" Repeated ads from {company} may overstate demand."
     title = plan["variants"][0]
+    notes = run_notes(s, demo, len(analysed), len(skill_evidence), len(fallback), warnings)
     summary = (f"{'Synthetic sample of' if demo else 'Found'} {n} matching ads for {title} "
-               f"in {plan['location']}. {len(paid)} disclose pay and {len(pay)} provide comparable ranges.")
+               f"in {plan['location']} over {plan['days']} days. "
+               f"{len(paid)} disclose pay and {len(pay)} have usable pay figures.")
+    if n < plan["target"]:
+        summary += f" The sample fell short of the {plan['target']}-posting target."
+    elif concentrated:
+        summary += f" Repeated ads from {company} may skew the results."
+    elif skills:
+        summary += f" {top(skills)[0]} was the most frequent skill mention."
     return MarketBrief(
-        summary=summary, insights=insights, hiring_outlook=dict(label=label, reason=reason),
+        summary=summary, insights=insights, compensation=compensation,
+        hiring_outlook=dict(label=label, reason=reason, explanation=explanation),
         recommendations=dict(title=title, annual_band=band, skills=top(skills)),
-        run_notes=dict(source="Synthetic demo" if demo else "The Adzuna API (https://www.adzuna.co.uk/)",
-                       retrieved=datetime.now(UTC).isoformat(), request=s["text"], currency=currency,
-                       exchanges=s.get("exchanges", []), plans=s["history"], attempts=s["log"],
-                       relevant=n, analysed=len(analysed), retries=s["attempt"], warnings=warnings,
-                       assumptions=["Demand is a proxy for competition. Candidate supply is unknown.",
-                                    "Search results are a sample. Snippets may omit skills.",
-                                    "Local annual pay midpoints only. Excludes predicted or unverified pay."]),
-        evidence={k: {a: b for a, b in r.items() if a != "description"} for k, r in jobs.items()})
+        run_notes=notes,
+        evidence={k: {a: b for a, b in r.items() if a != "description"} |
+                  {"skill_mentions": skill_evidence.get(k, {})} for k, r in jobs.items()})
+
+
+def plain(text):
+    """Keep user answers and provider text from adding Markdown or HTML."""
+    return re.sub(r"([\\*_\[\]])", r"\\\1", escape(" ".join(text.split()), quote=False))
 
 
 def markdown(brief):
-    import json
-    notes, rec, outlook = brief["run_notes"], brief["recommendations"], brief["hiring_outlook"]
-    lines = ["# Talent Market Scout", "", brief["summary"], "", "## Insights", ""]
-    for item in brief["insights"]:
-        lines.append(f"- {item['finding']} ({item['confidence']}, {item['support']}/{item['denominator']})")
-    band = rec["annual_band"]
-    pay = f"{notes['currency']} {band[0]:,.0f}–{band[1]:,.0f}" if band else "Insufficient evidence"
-    lines += ["", "## Recommendations", "", f"- Title — {rec['title']}", f"- Annual pay — {pay}",
-              "- Skills — " + (", ".join(rec["skills"]) or "Insufficient evidence"),
+    notes = brief["run_notes"]
+    lines = ["# Talent Market Scout", "", "## Summary", "", plain(brief["summary"])]
+    if "insights" in brief:
+        lines += ["", "## Insights", ""]
+        group = None
+        for item in brief["insights"]:
+            if item.get("category") != group:
+                group = item["category"]
+                lines += ["", f"### {group}", ""]
+                dist = brief.get("compensation")
+                if group == "Compensation" and dist:
+                    lines += [f"Annualized pay in {notes['currency']} across {dist['count']} ads", "",
+                              "| 25th percentile | Median (50th) | 75th percentile |", "|---:|---:|---:|",
+                              f"| {dist['p25']:,.0f} | {dist['median']:,.0f} | {dist['p75']:,.0f} |", ""]
+                    if dist["caveat"]:
+                        lines += [plain(dist["caveat"]), ""]
+            lines.append(f"- {plain(item['finding'])} ({item['confidence']}, {item['support']}/{item['denominator']})")
+        rec, outlook = brief["recommendations"], brief["hiring_outlook"]
+        band = rec["annual_band"]
+        pay = f"{notes['currency']} {band[0]:,.0f}–{band[1]:,.0f}" if band else "Insufficient evidence"
+        lines += ["", "## Recommendations", "", f"- Suggested title — {plain(rec['title'])}",
+                  f"- Annual salary band — {pay}",
+                  "- Skills to lead with — " + (plain(", ".join(rec["skills"])) or "None verified"),
               "", "## Hiring outlook", "", outlook["label"] + " — " + outlook["reason"],
-              "", "## Run notes", "", notes["source"], "", *notes["warnings"], *notes["assumptions"],
-              "", "See the companion JSON for posting IDs and supporting records.", "",
-              "<details><summary>Search and clarification history</summary>", "",
-              "    " + json.dumps(notes, ensure_ascii=False), "", "</details>"]
+              "", plain(outlook.get("explanation", ""))]
+    plan = notes["plans"][-1]
+    lines += ["", "## Run notes", "", f"- Original request — {plain(notes['request'])}",
+              f"- Search — {plain(', '.join(plan['variants']))} in {plain(plan['location'])}",
+              f"- Plan review — {notes.get('plan_review', 'Not recorded')}",
+              f"- Postings analysed — {notes['analysed']} (target {plan['target']})",
+              f"- Search retries — {notes['retries']} of {MAX_SEARCH_RETRIES}",
+              f"- Source — {notes['source']} · {notes['retrieved']}", "",
+              notes.get("stop_reason", ""), "", "### Questions and answers", ""]
+    if not notes["exchanges"]:
+        lines.append("No clarification needed.")
+    for turn in notes["exchanges"]:
+        for question, answer in zip(turn["questions"], turn["answers"]):
+            lines += [f"- **Question** — {plain(question)}", f"  - **Answer** — {plain(answer)}"]
+    lines += ["", "### Search history", ""]
+    for row in search_rounds(notes["attempts"]):
+        name = f"Retry {row.attempt}" if row.attempt else "Initial search"
+        lines.append(f"- **{name}** — {plain(', '.join(row.queries))} · {row.days} days · "
+                     f"{row.fetched} fetched · {row.added} new matches · {row.total} total"
+                     + (" · provider error" if row.failed else ""))
+    for heading, items in (("Assumptions", notes["assumptions"]), ("Limitations", notes["warnings"])):
+        if items:
+            lines += ["", f"### {heading}", "", *[f"- {plain(text)}" for text in items]]
+    lines += ["", "See the companion JSON for posting IDs and individual search calls."]
     return "\n".join(lines) + "\n"
