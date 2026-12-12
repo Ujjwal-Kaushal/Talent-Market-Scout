@@ -155,10 +155,10 @@ def build_brief(s, demo):
         if job["employer"]:
             employers[job["employer"].strip().casefold()].add(key)
 
-    def top(groups):
-        return sorted(groups, key=lambda k: (-len(groups[k]), k))[:5]
+    def ranked(groups):
+        return sorted(groups, key=lambda k: (-len(groups[k]), k.casefold()))
 
-    for name in top(employers):
+    for name in ranked(employers)[:5]:
         add(f"{jobs[min(employers[name])]['employer']} posted {len(employers[name])} ads", employers[name], category="Employers")
     paid = [k for k, r in jobs.items() if r["disclosed"] and (r["low"] or r["high"])]
     add(f"{len(paid)/n:.1%} disclosed pay", paid, category="Compensation")
@@ -196,8 +196,10 @@ def build_brief(s, demo):
                     label = {"cdl-a": "CDL-A", "otr": "OTR"}.get(skill.casefold(), skill)
                     skills[label].add(key)
                     skill_evidence.setdefault(key, {})[label] = row["mentions"].get(skill, skill)
-    for name in top(skills):
-        add(f"{name} mentioned in {len(skills[name])} ads", skills[name], len(analysed), "Skills")
+    all_skills = ranked(skills)
+    for name in all_skills:
+        count = len(skills[name])
+        add(f"{name} mentioned in {count} {'ad' if count == 1 else 'ads'}", skills[name], len(analysed), "Skills")
     if len(analysed) < n:
         warnings.append(f"Skill extraction covered {len(analysed)} of {n} ads.")
     if fallback:
@@ -235,11 +237,11 @@ def build_brief(s, demo):
     elif concentrated:
         summary += f" Repeated ads from {company} may skew the results."
     elif skills:
-        summary += f" {top(skills)[0]} was the most frequent skill mention."
+        summary += f" {all_skills[0]} was among the most frequent skill mentions."
     return MarketBrief(
         summary=summary, insights=insights, compensation=compensation,
         hiring_outlook=dict(label=label, reason=reason, explanation=explanation),
-        recommendations=dict(title=title, annual_band=band, skills=top(skills)),
+        recommendations=dict(title=title, annual_band=band, skills=all_skills[:5]),
         run_notes=notes,
         evidence={k: {a: b for a, b in r.items() if a != "description"} |
                   {"skill_mentions": skill_evidence.get(k, {})} for k, r in jobs.items()})

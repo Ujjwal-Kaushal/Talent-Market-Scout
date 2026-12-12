@@ -24,6 +24,30 @@ def test_skill_evidence_from_snippets():
     assert not mentions(dict(title="Data Analyst", description="Reporting to the hiring manager"), [])
 
 
+def test_engineering_aliases_and_boundaries():
+    job = dict(title="Software Engineer - IAM", description=(
+        "Objective-C, C++, C#, Node.js, SDLC, software development lifecycle, "
+        "Agile methodologies, agile practices, Python and JavaScript"))
+    skills = mentions(job, ["C", "SDLC", "Agile practices", "Java"])
+    assert set(skills) == {"Identity and access management", "Objective-C", "C++", "C#",
+                           "Node.js", "SDLC", "Agile", "Python", "JavaScript"}
+    assert "C" in mentions(dict(description="C++ and C"), ["C"])
+
+
+def test_all_skills_in_report_with_five_recommendations(settings, monkeypatch):
+    original = providers.fixtures
+    def pages(plan, page):
+        for job in original(plan, page):
+            yield dict(job, description="Python, Java, Docker, Linux, SDLC, software development lifecycle, SQL, Git")
+    monkeypatch.setattr(providers, "fixtures", pages)
+    g, cfg = graph(settings)
+    brief = g.invoke(dict(text="Data Analyst, Bangalore", review=False), cfg)["result"]
+    skills = [i for i in brief["insights"] if i["category"] == "Skills"]
+    assert len(skills) == 7 and len(brief["recommendations"]["skills"]) == 5
+    assert all(set(i["ids"]) == set(brief["evidence"]) and i["support"] == 50 for i in skills)
+    assert "SDLC mentioned in 50 ads" in markdown(brief)
+
+
 def test_keyword_recovery_when_model_unavailable(settings, monkeypatch):
     def unavailable(self, rows):
         raise RuntimeError("Provider unavailable")

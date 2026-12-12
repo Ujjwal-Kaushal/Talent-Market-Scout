@@ -56,6 +56,10 @@ button:disabled{opacity:.65;cursor:wait}
 #notice{color:#954323}
 details{margin:18px 0 45px}
 summary{cursor:pointer;font-weight:600}
+.skills-list{margin:12px 0 24px}
+.skills-list details{margin:0;border-bottom:1px solid #e1e8e2;padding:10px 0}
+.skills-list summary{overflow-wrap:anywhere}
+.skills-list li{margin:8px 0;overflow-wrap:anywhere}
 nav{justify-content:flex-start} select{padding:7px}
 strong{font-size:24px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -205,6 +209,29 @@ function saveBrief(filename,type,text){
  link.click();link.remove()
  setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
+function skillList(parent,b){
+ const groups=new Map()
+ for(const [id,ad] of Object.entries(b.evidence||{})){
+  for(const [name,quote] of Object.entries(ad.skill_mentions||{})){
+   if(!groups.has(name))groups.set(name,[])
+   groups.get(name).push({id,ad,quote})
+  }
+ }
+ if(!groups.size)return
+ const panel=add(parent,'details','','skills-list')
+ add(panel,'summary','View all '+groups.size+' distinct skill labels and supporting ads')
+ add(panel,'p','Expand a skill to see the wording found in each ad. Each ad counts once per skill.')
+ for(const [name,rows] of [...groups].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]))){
+  const item=add(panel,'details','')
+  const heading=add(item,'summary',name+' · '+rows.length+(rows.length===1?' ad':' ads'))
+  const insight=b.insights.find(i=>i.category==='Skills'&&i.finding.startsWith(name+' mentioned in '))
+  if(insight)badge(heading,insight.confidence)
+  const list=add(item,'ul','')
+  for(const {id,ad,quote} of rows){
+   add(list,'li',(ad.employer||'Unknown employer')+' · '+ad.title+' · “'+quote+'” · ID '+id)
+  }
+ }
+}
 function report(b,retryId,markdown){
  const n=b.run_notes,r=b.recommendations
  const plan=n.plans.at(-1)
@@ -253,8 +280,9 @@ function report(b,retryId,markdown){
  for(const [level,hint] of [['High','Strong evidence'],['Medium','Partial evidence'],['Low','Directional only']]){
   badge(legend,level);add(legend,'span',hint)
  }
- let group=''
+ let group='',skillRows=0
  for(const i of b.insights){
+  if(i.category==='Skills' && ++skillRows>5)continue
   const name=i.category||'Findings'
   if(group!==name){
    group=name
@@ -288,6 +316,7 @@ function report(b,retryId,markdown){
  if(n.skill_matches!==undefined){
   add(out,'p',n.skill_matches+' of '+n.analysed+' searchable ads mention a recognized skill. Mentions include work activities and tools, which may be optional.')
  }
+ skillList(out,b)
  chapter(out,4,'Hiring outlook')
  badge(out,b.hiring_outlook.label)
  add(out,'p',b.hiring_outlook.reason)
