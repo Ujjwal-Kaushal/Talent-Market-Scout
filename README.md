@@ -14,24 +14,24 @@ flowchart TB
   subgraph service["Python 3.12 · single web service"]
     api["FastAPI · signed sessions and run API"]
     executor["Background executor"]
-    graph["LangGraph · clarify, plan and review"]
+    workflow["LangGraph · clarify, plan and review"]
     search["Search tool · fetch, filter and deduplicate"]
     workers["Parallel skill analysis · up to 25 ads per batch"]
     brief["Merge evidence and compute market metrics"]
-    api --> executor --> graph
-    graph --> search --> workers --> brief
+    api --> executor --> workflow
+    workflow --> search --> workers --> brief
     brief -->|JSON and Markdown| api
   end
   user -->|Start, poll or resume| api
   api -->|Progress, questions and downloads| user
-  graph <-->|Checkpoints and preferences| db[("PostgreSQL or local storage")]
-  graph <-->|Live intake and planning| gemini["Google Gemini"]
+  workflow <-->|Checkpoints and preferences| db[("PostgreSQL or local storage")]
+  workflow <-->|Live intake and planning| gemini["Google Gemini"]
   search <-->|Live job listings| jobs["Adzuna"]
   workers <-->|Live skill suggestions| gemini
   classDef external fill:#e7f4ee,stroke:#126450,color:#103d34
   classDef core fill:#ededff,stroke:#5450b7,color:#22204c
   class gemini,jobs,db external
-  class graph,search,workers,brief core
+  class workflow,search,workers,brief core
 ```
 
 The browser receives a run ID immediately and polls for progress. At a clarification or review step, LangGraph saves the state and releases the worker. The browser can close the connection and resume later with the same session. Demo mode replaces external API calls with local fixtures.
