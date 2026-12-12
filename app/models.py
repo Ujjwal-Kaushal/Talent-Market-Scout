@@ -49,6 +49,7 @@ class Plan(Titles):
 class Observation(Contract):
     id: str
     skills: list[str]
+    requested_skills: list[str]
     employer: str
     posted: str
     pay_excerpt: str
@@ -124,7 +125,15 @@ class RunNotes(Contract):
     warnings: list[str]
 
 
+class SkillDemand(Contract):
+    name: str
+    support: int
+    ids: list[str]
+    confidence: Literal["High", "Medium", "Low"]
+
+
 class MarketBrief(Contract):
+    requested_skills: list[SkillDemand] = Field(default_factory=list)
     compensation: PayDistribution | None
     summary: str
     insights: list[Insight] = Field(min_length=1)

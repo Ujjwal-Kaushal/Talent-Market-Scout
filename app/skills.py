@@ -47,7 +47,7 @@ LABELS = {name.casefold(): name for name in ("AI", "LLM", "APIs", "WPF", "MVVM",
 LABELS.update({"llms": "LLM", "api": "APIs", "agile": "Agile"})
 
 
-def mentions(job, suggestions):
+def mentions(job, suggestions, *, suggested_only=False):
     """Return one literal excerpt per canonical skill, even on a model outage."""
     fields = [job.get("title") or "", job.get("description") or ""]
     matches = {}
@@ -57,8 +57,10 @@ def mentions(job, suggestions):
         candidates["mdm"] = "Master data management"
     if re.search(r"\bReact\b", combined):
         candidates["react"] = "React"
+    selected = set()
     for term in suggestions:
         term = " ".join(term.split()).casefold()
+        selected.add(term)
         if term in LABELS:
             candidates[term] = LABELS[term]
         elif term in {"r", "c"}:
@@ -66,6 +68,8 @@ def mentions(job, suggestions):
         elif 2 <= len(term) <= 70:
             candidates.setdefault(term, term.capitalize())
     for term, name in candidates.items():
+        if suggested_only and term.casefold() not in selected:
+            continue
         # Avoid substring matches such as Java in JavaScript or SQL in NoSQL.
         pattern = r"(?<!\w)" + re.escape(term).replace(r"\ ", r"\s+") + r"(?!\w)"
         if term == "C":

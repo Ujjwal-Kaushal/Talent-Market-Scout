@@ -214,21 +214,24 @@ function skillList(parent,b){
  for(const [id,ad] of Object.entries(b.evidence||{})){
   for(const [name,quote] of Object.entries(ad.skill_mentions||{})){
    if(!groups.has(name))groups.set(name,[])
-   groups.get(name).push({id,ad,quote})
+   groups.get(name).push({id,ad,quote,requested:Object.hasOwn(ad.requested_skills||{},name)})
   }
  }
  if(!groups.size)return
  const panel=add(parent,'details','','skills-list')
- add(panel,'summary','View all '+groups.size+' distinct skill labels and supporting ads')
- add(panel,'p','Expand a skill to see the wording found in each ad. Each ad counts once per skill.')
- for(const [name,rows] of [...groups].sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0]))){
+ add(panel,'summary','View all '+groups.size+' distinct skills and supporting ads')
+ add(panel,'p','Expand a skill to see the wording in each ad. Each posting counts once per skill. Confidence here refers to mentions.')
+ const rank=new Map((b.requested_skills||[]).map((s,i)=>[s.name,i]))
+ for(const [name,rows] of [...groups].sort((a,b)=>(rank.get(a[0])??Infinity)-(rank.get(b[0])??Infinity)||b[1].length-a[1].length||a[0].localeCompare(b[0]))){
   const item=add(panel,'details','')
-  const heading=add(item,'summary',name+' · '+rows.length+(rows.length===1?' ad':' ads'))
+  const count=b.requested_skills?rows.filter(r=>r.requested).length+' requested · ':''
+  const heading=add(item,'summary',name+' · '+count+rows.length+(rows.length===1?' mention ':' mentions '))
   const insight=b.insights.find(i=>i.category==='Skills'&&i.finding.startsWith(name+' mentioned in '))
   if(insight)badge(heading,insight.confidence)
   const list=add(item,'ul','')
-  for(const {id,ad,quote} of rows){
-   add(list,'li',(ad.employer||'Unknown employer')+' · '+ad.title+' · “'+quote+'” · ID '+id)
+  for(const {id,ad,quote,requested} of rows){
+   const prefix=b.requested_skills?(requested?'Requested · ':'Mention only · '):''
+   add(list,'li',prefix+(ad.employer||'Unknown employer')+' · '+ad.title+' · “'+(requested?ad.requested_skills[name]:quote)+'” · ID '+id)
   }
  }
 }
@@ -282,7 +285,7 @@ function report(b,retryId,markdown){
  }
  let group='',skillRows=0
  for(const i of b.insights){
-  if(i.category==='Skills' && ++skillRows>5)continue
+  if(i.category==='Skills' && (b.requested_skills||++skillRows>5))continue
   const name=i.category||'Findings'
   if(group!==name){
    group=name
@@ -306,17 +309,29 @@ function report(b,retryId,markdown){
   add(counts,'small',i.support+' of '+i.denominator+' ads')
   badge(counts,i.confidence)
  }
+ if(b.requested_skills){
+  add(out,'h4','Most-requested skills')
+  add(out,'p','Ranked by distinct ads that require or prefer the skill, or describe using it on the job. Repeated mentions and known spelling variants count once per ad.')
+  for(const skill of b.requested_skills.slice(0,5)){
+   const row=add(out,'div','','line')
+   add(row,'span',skill.name)
+   const counts=add(row,'div','','evidence')
+   add(counts,'small',skill.support+' of '+n.analysed+' ads')
+   badge(counts,skill.confidence)
+  }
+  if(!b.requested_skills.length)add(out,'p','No skill requests verified in the available text.')
+ }
+ skillList(out,b)
  chapter(out,3,'Recommendations')
  add(out,'div','Suggested job title')
  add(out,'p',r.title)
  add(out,'div','Annual salary band')
  add(out,'p',r.annual_band?n.currency+' '+r.annual_band.map(v=>v.toLocaleString()).join(' – '):b.compensation?.caveat?'Withheld because repeated ads dominate the pay sample.':'Insufficient evidence')
- add(out,'div','Skills to lead with in the job description')
- add(out,'p',r.skills.join(' · ')||'No skill mentions verified in the available text. Full postings may list additional requirements.')
+ add(out,'div',b.requested_skills?'Most-requested skills to highlight':'Skills mentioned in this saved sample')
+ add(out,'p',r.skills.join(' · ')||'Insufficient evidence for skill recommendations.')
  if(n.skill_matches!==undefined){
   add(out,'p',n.skill_matches+' of '+n.analysed+' searchable ads mention a recognized skill. Mentions include work activities and tools, which may be optional.')
  }
- skillList(out,b)
  chapter(out,4,'Hiring outlook')
  badge(out,b.hiring_outlook.label)
  add(out,'p',b.hiring_outlook.reason)

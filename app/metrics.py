@@ -132,7 +132,7 @@ def build_brief(s, demo):
 
     single_date = plan["days"] > 1 and len({j["posted"] for j in jobs.values()}) == 1
 
-    def add(finding, ids, denominator=n, category="Demand"):
+    def confidence_for(ids, denominator):
         count = len(ids)
         coverage = denominator / n
         confidence = "Low"
@@ -140,8 +140,11 @@ def build_brief(s, demo):
             confidence = "High"
         elif count >= 10 and coverage >= .4:
             confidence = "Medium"
-        insights.append(Insight(category=category, finding=finding, ids=sorted(ids), support=count,
-                                denominator=denominator, confidence=confidence))
+        return confidence
+
+    def add(finding, ids, denominator=n, category="Demand"):
+        insights.append(Insight(category=category, finding=finding, ids=sorted(ids), support=len(ids),
+                                denominator=denominator, confidence=confidence_for(ids, denominator)))
 
     add(f"{n} matching ad records over {plan['days']} days", jobs)
     week = [k for k, r in jobs.items() if r["age"] < 7]
@@ -183,6 +186,7 @@ def build_brief(s, demo):
         warnings.append("Fewer than five comparable salaries. Salary band withheld.")
     analysed, fallback = set(), set()
     skill_evidence = {}
+    requested, request_evidence = defaultdict(set), {}
     for batch in s["batches"].values():
         for row in batch:
             key = row["id"]
@@ -196,6 +200,12 @@ def build_brief(s, demo):
                     label = {"cdl-a": "CDL-A", "otr": "OTR"}.get(skill.casefold(), skill)
                     skills[label].add(key)
                     skill_evidence.setdefault(key, {})[label] = row["mentions"].get(skill, skill)
+                    if skill in row.get("requested", {}):
+                        requested[label].add(key)
+                        request_evidence.setdefault(key, {})[label] = row["requested"][skill]
+    demand = ranked(requested)
+    demand_rows = [dict(name=name, support=len(requested[name]), ids=sorted(requested[name]),
+                        confidence=confidence_for(requested[name], len(analysed))) for name in demand]
     all_skills = ranked(skills)
     for name in all_skills:
         count = len(skills[name])
@@ -236,15 +246,17 @@ def build_brief(s, demo):
         summary += f" The sample fell short of the {plan['target']}-posting target."
     elif concentrated:
         summary += f" Repeated ads from {company} may skew the results."
-    elif skills:
-        summary += f" {all_skills[0]} was among the most frequent skill mentions."
+    elif demand:
+        summary += f" {demand[0]} was among the most requested skills."
     return MarketBrief(
+        requested_skills=demand_rows,
         summary=summary, insights=insights, compensation=compensation,
         hiring_outlook=dict(label=label, reason=reason, explanation=explanation),
-        recommendations=dict(title=title, annual_band=band, skills=all_skills[:5]),
+        recommendations=dict(title=title, annual_band=band, skills=demand[:5]),
         run_notes=notes,
         evidence={k: {a: b for a, b in r.items() if a != "description"} |
-                  {"skill_mentions": skill_evidence.get(k, {})} for k, r in jobs.items()})
+                  {"skill_mentions": skill_evidence.get(k, {}),
+                   "requested_skills": request_evidence.get(k, {})} for k, r in jobs.items()})
 
 
 def plain(text):
@@ -259,11 +271,19 @@ def markdown(brief):
         lines += ["", notes["date_coverage"]]
     if "insights" in brief:
         lines += ["", "## Insights", ""]
+        if "requested_skills" in brief:
+            lines += ["### Most-requested skills", "",
+                      "Required, preferred or used in stated duties. Each posting counts once per skill.", ""]
+            for skill in brief["requested_skills"]:
+                lines.append(f"- {plain(skill['name'])} — {skill['support']}/{notes['analysed']} ads ({skill['confidence']})")
+            if not brief["requested_skills"]:
+                lines.append("No requests verified in the available text.")
         group = None
         for item in brief["insights"]:
             if item.get("category") != group:
                 group = item["category"]
-                lines += ["", f"### {group}", ""]
+                heading = "All distinct skill mentions" if group == "Skills" else group
+                lines += ["", f"### {heading}", ""]
                 dist = brief.get("compensation")
                 if group == "Compensation" and dist:
                     lines += [f"Annualized pay in {notes['currency']} across {dist['count']} ads", "",

@@ -110,6 +110,10 @@ flowchart TD
 - Annual range midpoints are pooled before computing inclusive quartiles. Pay flagged as predicted is excluded. At least five comparable records are needed to recommend a band. Salary disclosure and comparable pay have separate counts.
 - Confidence uses at least 30 supporting records with 70% coverage for High, or 10 with 40% for Medium. Other findings are Low. A short or interrupted search caps confidence at Medium. Outlook estimates competition from recent postings and employer breadth. Candidate supply is unknown.
 
+## Skill counts
+
+The most-requested list ranks skills by the number of distinct ads that require them, prefer them or describe their use in a duty. The model classifies context and Python checks for literal evidence, merges known aliases such as Postgres and PostgreSQL, and counts each posting ID once per skill. Ties sort alphabetically. The five leading skills appear in recommendations. Expand the full list to see every recognized skill, including incidental mentions, with supporting posting IDs. Keyword-only fallback preserves mentions without claiming demand. The JSON includes the complete request ranking and per-ad evidence. Older reports retain their original mention counts.
+
 ## Search retries and run notes
 
 To follow new requests in a second PowerShell terminal, run

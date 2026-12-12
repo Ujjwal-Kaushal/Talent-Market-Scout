@@ -302,12 +302,16 @@ def build_graph(provider, saver, store):
         except Exception as exc:
             trace("analysis.keyword_fallback", batch=batch["key"], error=type(exc).__name__)
             output = []
-        suggestions = {item["id"]: item["skills"] for item in output}
+        suggestions = {item["id"]: item for item in output}
         accepted = []
         for job in rows:
             key = job["id"]
-            evidence = mentions(job, suggestions.get(key, []))
+            observation = suggestions.get(key, {})
+            requested = observation.get("requested_skills", [])
+            evidence = mentions(job, [*observation.get("skills", []), *requested])
+            demand = mentions(job, requested, suggested_only=True)
             accepted.append(dict(id=key, skills=list(evidence), mentions=evidence,
+                                 requested=demand,
                                  fallback=key not in suggestions))
         return {"batches": {batch["key"]: accepted}}
 

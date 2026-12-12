@@ -48,6 +48,35 @@ def test_all_skills_in_report_with_five_recommendations(settings, monkeypatch):
     assert "SDLC mentioned in 50 ads" in markdown(brief)
 
 
+def test_requested_skills_rank_distinct_ads_not_mentions(settings, monkeypatch):
+    original = providers.fixtures
+    def pages(plan, page):
+        for job in original(plan, page):
+            i = int(job["id"].split("-")[-1])
+            text = "Our company uses AWS."
+            if i < 3:
+                text += " Must use Postgres and PostgreSQL."
+            if i < 2:
+                text += " Python preferred."
+            yield dict(job, description=text)
+
+    def classify(self, rows):
+        return [dict(id=r["id"], skills=["AWS"], requested_skills=[
+            "Postgres", "PostgreSQL", "Python", "Invented skill"]) for r in rows]
+
+    monkeypatch.setattr(providers, "fixtures", pages)
+    monkeypatch.setattr(Provider, "analyse", classify)
+    g, cfg = graph(settings)
+    brief = g.invoke(dict(text="Data Analyst, Hyderabad", review=False), cfg)["result"]
+    assert [(r["name"], r["support"]) for r in brief["requested_skills"]] == [
+        ("PostgreSQL", 3), ("Python", 2)]
+    assert brief["recommendations"]["skills"] == ["PostgreSQL", "Python"]
+    assert brief["requested_skills"][0]["ids"] == ["demo-0", "demo-1", "demo-2"]
+    assert "AWS mentioned in 50 ads" in markdown(brief)
+    assert "Most-requested skills" in markdown(brief)
+    assert brief["evidence"]["demo-4"]["requested_skills"] == {}
+
+
 def test_keyword_recovery_when_model_unavailable(settings, monkeypatch):
     def unavailable(self, rows):
         raise RuntimeError("Provider unavailable")
@@ -57,7 +86,8 @@ def test_keyword_recovery_when_model_unavailable(settings, monkeypatch):
     assert brief["run_notes"]["keyword_only"] == 50
     assert brief["run_notes"]["skill_matches"] == 50
     assert brief["evidence"]["demo-0"]["skill_mentions"]["SQL"] == "SQL"
-    assert brief["recommendations"]["skills"][0] == "SQL"
+    assert brief["recommendations"]["skills"] == []
+    assert brief["requested_skills"] == []
 
 
 @pytest.fixture
