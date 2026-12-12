@@ -52,7 +52,9 @@ class PageUnavailable(RuntimeError):
     """A transient, page-specific error after transport retries."""
 
 
-def jobs_tool(settings, plan):
+def jobs_tool(settings, plan, *, order="date"):
+    if order not in {"date", "relevance"}:
+        raise ValueError("Invalid sort order")
     @tool
     def search_jobs(query: str, page: int) -> list[dict]:
         """Fetch ads by exact approved title and page 1 to 10. Location is applied separately."""
@@ -63,7 +65,7 @@ def jobs_tool(settings, plan):
         url = f"https://api.adzuna.com/v1/api/jobs/{plan.country}/search/{page}"
         params = dict(app_id=settings.adzuna_app_id, app_key=settings.adzuna_app_key,
                       what=query, max_days_old=plan.days,
-                      results_per_page=25, sort_by="date")
+                      results_per_page=25, sort_by=order)
         # The /in/ endpoint already scopes results to India. A literal
         # "PAN India" locality silently returns an empty page.
         nationwide = plan.country == "in" and re.fullmatch(
@@ -189,7 +191,7 @@ class Provider:
         searched = {x["query"].casefold() for x in log}
         fresh = [q for q in plan.variants if q.casefold() not in searched]
         allowed = plan.variants[:1] if attempt == 0 else (fresh or plan.variants)
-        used = {(x["query"], x["page"], x["days"]) for x in log}
+        used = {(x["query"], x["page"], x["days"]) for x in log if x.get("order","date") == "date"}
         if self.demo:
             return [{"query": allowed[0], "page": p} for p in range(1, 11)
                     if not any(q == allowed[0] and page == p for q, page, _ in used)][:max(1, min(4, (plan.target+24)//25))]

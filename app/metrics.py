@@ -39,6 +39,17 @@ def run_notes(s, demo, analysed=0, skill_matches=0, keyword_only=0, warnings=())
     else:
         reason = "No further approved searches were available."
     warnings = list(warnings)
+    dates = sorted({job["posted"] for job in jobs.values()})
+    coverage = ""
+    if dates:
+        span = dates[0] if len(dates) == 1 else f"{dates[0]} to {dates[-1]}"
+        coverage = (f"Posting dates in this sample: {span} "
+                    f"({len(dates)} distinct {'date' if len(dates) == 1 else 'dates'} "
+                    f"in a {plan['days']}-day search).")
+        if len(dates) == 1 and plan["days"] > 1:
+            warnings.append("All retained ads have one posting date. Other days may have vacancies.")
+    if any(e.get("order") == "relevance" for e in s["log"]):
+        coverage += " Sampled by date and relevance. Counts do not cover every vacancy."
     ahead = sum(bool(job.get("timestamp_ahead")) for job in jobs.values())
     if ahead:
         warnings.append(f"{ahead} of {n} ads had timestamps up to six hours ahead of retrieval. "
@@ -73,6 +84,7 @@ def run_notes(s, demo, analysed=0, skill_matches=0, keyword_only=0, warnings=())
         edits = [key.replace("_", " ") for key in draft if approved[key] != draft[key]]
         review = "Approved without changes." if not edits else "Approved after editing " + ", ".join(edits) + "."
     return RunNotes(
+        date_coverage=coverage.strip(),
         source="Synthetic demo" if demo else "The Adzuna API (https://www.adzuna.co.uk/)",
         retrieved=datetime.now(UTC).isoformat(), request=s["text"], currency=currency,
         exchanges=s.get("exchanges", []), plan_review=review, plans=s["history"], attempts=s["log"], rounds=rounds,
@@ -118,11 +130,13 @@ def build_brief(s, demo):
                         f"{locations} location labels. These may represent one campaign. "
                         "Ad counts do not establish the number of distinct vacancies.")
 
+    single_date = plan["days"] > 1 and len({j["posted"] for j in jobs.values()}) == 1
+
     def add(finding, ids, denominator=n, category="Demand"):
         count = len(ids)
         coverage = denominator / n
         confidence = "Low"
-        if count >= 30 and coverage >= .7 and not s["stop"] and n >= plan["target"] and not concentrated:
+        if count >= 30 and coverage >= .7 and not s["stop"] and n >= plan["target"] and not concentrated and not single_date:
             confidence = "High"
         elif count >= 10 and coverage >= .4:
             confidence = "Medium"
@@ -193,7 +207,7 @@ def build_brief(s, demo):
 
     firms = sum(bool(ids.intersection(month)) for ids in employers.values())
     label = "Competitive"
-    limited = len(month) < 10 or s["stop"] or plan["days"] < 30 or n < plan["target"]
+    limited = single_date or len(month) < 10 or s["stop"] or plan["days"] < 30 or n < plan["target"]
     if not limited and len(month) >= 40 and firms >= 15 and len(week)*2 >= len(month):
         label = "Hard to fill"
     elif (not limited and 10 <= len(month) < 20 and firms <= 5 and len(week)*4 < len(month)
@@ -208,7 +222,7 @@ def build_brief(s, demo):
         "Competitive": "The sample is too limited for a firm assessment." if limited else "Hiring activity falls between the low and high competition thresholds.",
         "Favourable": "Fewer than 20 recent ads, at most five employers and low weekly activity suggest limited hiring competition."
     }[label]
-    explanation += " Recent ads are prioritized in the search. Candidate availability was not measured."
+    explanation += " This is a sample of advertisements. Candidate availability was not measured."
     if concentrated:
         explanation += f" Repeated ads from {company} may overstate demand."
     title = plan["variants"][0]
@@ -239,6 +253,8 @@ def plain(text):
 def markdown(brief):
     notes = brief["run_notes"]
     lines = ["# Talent Market Scout", "", "## Summary", "", plain(brief["summary"])]
+    if notes.get("date_coverage"):
+        lines += ["", notes["date_coverage"]]
     if "insights" in brief:
         lines += ["", "## Insights", ""]
         group = None

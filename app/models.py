@@ -103,6 +103,7 @@ class SearchRound(Contract):
 
 
 class RunNotes(Contract):
+    date_coverage: str = ""
     source: str
     retrieved: str
     request: str

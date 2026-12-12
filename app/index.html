@@ -245,6 +245,7 @@ function report(b,retryId,markdown){
  }
  chapter(out,1,'Summary')
  add(out,'p',b.summary)
+ if(n.date_coverage)add(out,'p',n.date_coverage,'muted')
  if(n.stop_reason)add(out,'small',n.retries+' of 2 retries used · '+n.stop_reason,'chip')
  if(r){
  chapter(out,2,'Insights')

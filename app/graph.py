@@ -67,6 +67,37 @@ def clean(row, plan, constraints):
                 period=row.get("period", "annual"), currency=CURRENCIES[plan.country])
 
 
+MAX_PAGES_PER_ROUND = 6
+
+
+def next_sample(plan, log, jobs, attempt):
+    """Spend a bounded page budget within the same approved search round."""
+    current = [e for e in log if e["attempt"] == attempt]
+    if not current or len(current) >= MAX_PAGES_PER_ROUND:
+        return None
+    ages = [j["age"] for j in jobs.values()]
+    narrow = plan.days > 1 and (not ages or max(ages) - min(ages) < plan.days // 2)
+    short = len(jobs) < plan.target
+    if not short and not narrow:
+        return None
+    window = [e for e in log if e["days"] == plan.days]
+    # Never change the title or the date window here. Relevance ordering
+    # can reach older ads even when date-sorted pages all come from today.
+    titles = list(dict.fromkeys(e["query"] for e in current if e.get("fetched") == 25))
+    for order in (["relevance", "date"] if narrow else ["date", "relevance"]):
+        for title in titles:
+            pages = [e for e in window if e["query"] == title and e.get("order", "date") == order]
+            if any(e.get("failed") or e.get("fetched", 0) < 25 or e.get("repeated") for e in pages):
+                continue
+            if not short and (order == "date" or len(pages) >= 2):
+                continue
+            used = {e["page"] for e in pages}
+            for page in range(1, 11):
+                if page not in used:
+                    return dict(query=title, page=page, order=order)
+    return None
+
+
 def dispatch(state):
     if not state["jobs"]:
         return "empty"
@@ -176,13 +207,26 @@ def build_graph(provider, saver, store):
 
     def fetch(s):
         plan = Plan(**s["plan"])
-        tool = jobs_tool(provider.settings, plan)
         jobs, seen, log = s["jobs"].copy(), set(s["seen"]), s["log"].copy()
-        for call in s["calls"]:
-            event = dict(**call, days=plan.days, attempt=s["attempt"], added=0)
+        pending = list(s["calls"])
+        page_ids = set()
+        for _ in range(MAX_PAGES_PER_ROUND):
+            extra = None if provider.demo else next_sample(plan, log, jobs, s["attempt"])
+            # Sample older results early, then finish the planned pages before
+            # requesting extra pages to make up for filtering and duplicates.
+            if extra and (not pending or len(jobs) >= plan.target or
+                          (extra["order"] == "relevance" and extra["page"] == 1)):
+                call = extra
+            elif pending and len(jobs) < plan.target:
+                call = pending.pop(0)
+            else:
+                break
+            order = call.get("order", "date")
+            tool = jobs_tool(provider.settings, plan, order=order)
+            event = dict(call, order=order, days=plan.days, attempt=s["attempt"], added=0)
             log.append(event)
             try:
-                rows = tool.invoke(call)
+                rows = tool.invoke({"query": call["query"], "page": call["page"]})
             except PageUnavailable as exc:
                 event.update(failed=True, error=str(exc))
                 trace("search.page_failed", **event)
@@ -193,6 +237,12 @@ def build_graph(provider, saver, store):
                 trace("search.page_failed", **event)
                 return dict(jobs=jobs, log=log, seen=sorted(seen), stop=True)
             event["fetched"] = len(rows)
+            ids = frozenset(str(r["id"]) for r in rows if isinstance(r, dict) and r.get("id"))
+            if ids and ids in page_ids:
+                event["repeated"] = True
+                trace("search.page", **event, total=len(jobs))
+                continue
+            page_ids.add(ids)
             for raw in rows:
                 try:
                     job = clean(raw, plan, s["request"]["constraints"])
@@ -211,8 +261,6 @@ def build_graph(provider, saver, store):
                 except (TypeError, KeyError, ValueError, AttributeError):
                     continue
             trace("search.page", **event, total=len(jobs))
-            if len(jobs) >= plan.target:
-                break
         outage = all(e.get("failed") for e in log if e["attempt"] == s["attempt"])
         return dict(jobs=jobs, log=log, seen=sorted(seen), stop=outage)
 

@@ -88,6 +88,60 @@ def test_india_clock_skew(settings, monkeypatch):
     assert any("six hours ahead" in w for w in result["run_notes"]["warnings"])
 
 
+@pytest.mark.parametrize("case", ["older", "repeated", "filtered"])
+def test_adaptive_sampling(settings, monkeypatch, case):
+    from datetime import UTC, datetime, timedelta
+    import httpx
+
+    provider = Provider(settings)
+    provider.demo = False
+    settings.demo_mode = False
+    provider.intake = lambda *args: providers.Request(role="Software Engineer", location="India", country="in")
+    def choose(plan, log, attempt):
+        if case != "filtered" and attempt:
+            return []
+        return [dict(query=plan.variants[attempt], page=1)]
+    provider.choose = choose
+    provider.analyse = lambda rows: []
+    calls = []
+    now = datetime.now(UTC)
+
+    def page(url, params, timeout):
+        order = params["sort_by"]
+        index = int(url.split("/")[-1])
+        assert params["max_days_old"] == (60 if params["what"] == "Software Development Engineer" else 30)
+        key = (order, index, params["what"])
+        assert key not in calls
+        calls.append(key)
+        older = case == "older" and order == "relevance"
+        date = (now - timedelta(days=22 if older else 0)).isoformat()
+        prefix = "same" if case == "repeated" else f"{order}-{index}"
+        title = "Unrelated" if case == "filtered" else "Software Engineer"
+        return httpx.Response(200, json={"results": [
+            dict(id=f"{prefix}-{i}", title=title, created=date, salary_is_predicted=1,
+                 salary_min=10000, salary_max=20000) for i in range(25)]})
+
+    monkeypatch.setattr(providers.httpx, "get", page)
+    g = build_graph(provider, InMemorySaver(), None)
+    state = g.invoke(dict(text="Software Engineer, India", review=False),
+                     {"configurable": {"thread_id": uuid4().hex}})
+    report = state["result"]
+    notes = report["run_notes"]
+    assert notes["retries"] == (2 if case == "filtered" else 0)
+    assert [call[:2] for call in calls[:2]] == [("date", 1), ("relevance", 1)]
+    if case == "older":
+        assert len(calls) == 2 and len(report["evidence"]) == 50
+        assert "2 distinct dates" in markdown(report)
+        assert report["recommendations"]["annual_band"] is None
+    elif case == "repeated":
+        assert len(calls) == 3 and len(report["evidence"]) == 25
+        assert notes["attempts"][1]["repeated"]
+        assert "1 distinct date " in notes["date_coverage"]
+    else:
+        assert len(calls) == 18 and not report["evidence"]
+        assert [r["fetched"] for r in notes["rounds"]] == [150, 150, 150]
+
+
 def test_clear(settings):
     g, cfg = graph(settings)
     state = g.invoke(dict(text="Data Analyst, Bangalore", review=False), cfg)
