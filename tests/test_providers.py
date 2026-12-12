@@ -62,6 +62,19 @@ def test_location_suffix_is_normalized_only_for_approved_scope():
     assert "Delhi" not in agent.invoke.call_args.args[0]
 
 
+@pytest.mark.parametrize("location", ["India", "PAN india", "Pan-India", "All India", "Across India"])
+def test_india_nationwide_search(monkeypatch, plan, location):
+    plan.location = location
+    plan.target = 200
+    fetch = Mock(return_value=httpx.Response(200, json={"results": []}))
+    monkeypatch.setattr("app.providers.httpx.get", fetch)
+    tool = jobs_tool(Settings(_env_file=None, demo_mode=False), plan)
+    tool.invoke(dict(query="Data Analyst", page=1))
+    assert "/jobs/in/search/1" in fetch.call_args.args[0]
+    assert "where" not in fetch.call_args.kwargs["params"]
+    assert plan.target == 200
+
+
 def test_rate_limit_then_recovery(monkeypatch, plan):
     fetch = Mock(side_effect=[httpx.Response(429, headers={"Retry-After": "1"}),
                               httpx.ReadTimeout("timeout"),

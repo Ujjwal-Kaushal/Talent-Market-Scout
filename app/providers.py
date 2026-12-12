@@ -62,8 +62,14 @@ def jobs_tool(settings, plan):
             return list(fixtures(plan, page))
         url = f"https://api.adzuna.com/v1/api/jobs/{plan.country}/search/{page}"
         params = dict(app_id=settings.adzuna_app_id, app_key=settings.adzuna_app_key,
-                      what=query, where=plan.location, max_days_old=plan.days,
+                      what=query, max_days_old=plan.days,
                       results_per_page=25, sort_by="date")
+        # The /in/ endpoint already scopes results to India. A literal
+        # "PAN India" locality silently returns an empty page.
+        nationwide = plan.country == "in" and re.fullmatch(
+            r"(?:(?:pan|all|across|anywhere in)[\s-]*)?india", plan.location, re.I)
+        if not nationwide:
+            params["where"] = plan.location
         for attempt in range(3):
             delay = 2 ** attempt
             status = None
@@ -146,6 +152,8 @@ class Provider:
         return self.structured(Request, (
             "Extract the hiring request using the latest answers. Use an English job title, "
             "location, lowercase two-letter country code and any explicit ISO currency. "
+            "India alone or PAN India is a valid nationwide location. Use location India "
+            "and country in without asking for a city. Preserve any specified city or state. "
             "Keep other constraints including work mode. Ask 1-3 targeted questions only "
             "for missing/ambiguous role, geography or conflicting requirements. Engineer, Texas "
             "needs discipline and city or statewide scope. Data Analyst, Bangalore is clear. "
