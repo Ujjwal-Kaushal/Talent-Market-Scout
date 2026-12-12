@@ -90,7 +90,10 @@ def test_trace_early_stop_and_redaction(tmp_path, settings):
         path = "/runs/" + run
         loaded = wait(c, path)
         assert loaded["status"] == "completed"
-        assert loaded["result"] == c.get(path+"/brief?format=json").json()
+        download = c.get(path+"/brief?format=json")
+        assert loaded["result"] == download.json()
+        assert download.headers["content-type"] == "application/json"
+        assert '\n  "evidence": {\n    "' in download.text
         assert loaded["markdown"] == c.get(path+"/brief?format=md").text
     log = (tmp_path / "scout.log").read_text(encoding="utf-8")
     assert "test-only" not in log and "[redacted]" in log

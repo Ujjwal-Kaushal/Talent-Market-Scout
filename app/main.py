@@ -1,4 +1,5 @@
 """Single-process web service. Checkpoints survive process restarts."""
+import json
 import secrets
 from collections import deque
 from time import monotonic
@@ -307,7 +308,8 @@ def create_app(settings, directory=Path(".local")):
         headers = {"Content-Disposition": f'attachment; filename="brief.{format}"'}
         if format == "md":
             return Response(markdown(result), media_type="text/markdown", headers=headers)
-        return JSONResponse(result, headers=headers)
+        return Response(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
+                        media_type="application/json", headers=headers)
 
     return app
 
