@@ -1,8 +1,50 @@
 # Talent Market Scout
 
-Explore a hiring market from a role and location. The app can ask for clarification, pause for plan edits and return a structured brief with evidence IDs, hiring demand, salary quartiles and skill counts.
+Enter a role and location such as **Registered Nurse, Texas** to explore who is hiring, what employers advertise for pay, and which skills appear in their ads. Review the search plan, adjust the date range and posting target, then download a market brief as **Markdown** or **JSON**.
+
+[Quick start](#run-locally) · [Architecture](#architecture) · [Live configuration](#live-configuration) · [Workflow](#execution) · [Deployment](#deploy-on-render)
 
 **Default mode uses synthetic fixtures.** It runs without keys and labels the output accordingly. Do not use these results for a hiring decision or publish them as market research.
+
+## Architecture
+
+```mermaid
+flowchart TB
+  user["Browser · HTML, CSS and JavaScript"]
+  subgraph service["Python 3.12 · single web service"]
+    api["FastAPI · signed sessions and run API"]
+    executor["Background executor"]
+    graph["LangGraph · clarify, plan and review"]
+    search["Search tool · fetch, filter and deduplicate"]
+    workers["Parallel skill analysis · up to 25 ads per batch"]
+    brief["Merge evidence and compute market metrics"]
+    api --> executor --> graph
+    graph --> search --> workers --> brief
+    brief -->|JSON and Markdown| api
+  end
+  user -->|Start, poll or resume| api
+  api -->|Progress, questions and downloads| user
+  graph <-->|Checkpoints and preferences| db[("PostgreSQL or local storage")]
+  graph <-->|Live intake and planning| gemini["Google Gemini"]
+  search <-->|Live job listings| jobs["Adzuna"]
+  workers <-->|Live skill suggestions| gemini
+  classDef external fill:#e7f4ee,stroke:#126450,color:#103d34
+  classDef core fill:#ededff,stroke:#5450b7,color:#22204c
+  class gemini,jobs,db external
+  class graph,search,workers,brief core
+```
+
+The browser receives a run ID immediately and polls for progress. At a clarification or review step, LangGraph saves the state and releases the worker. The browser can close the connection and resume later with the same session. Demo mode replaces external API calls with local fixtures.
+
+### Reading a brief
+
+| Section | What to look for |
+| --- | --- |
+| Summary | Matches retained after filtering and deduplication, plus any shortfall against the requested target |
+| Insights | Recent demand, leading employers, pay disclosure, salary percentiles and skill mentions, with supporting counts and confidence |
+| Recommendations | Suggested title, annual salary band when supported, and skills to highlight |
+| Hiring outlook | A demand-based estimate of hiring competition and the reason for the rating |
+| Run notes | Clarifications, plan edits, search attempts, assumptions and limitations |
 
 ## Run locally
 
@@ -22,6 +64,14 @@ On Linux or macOS use `.venv/bin/python` in place of `.venv\Scripts\python.exe`.
 
 Offline parsing supports simple role and location examples. Fixtures are capped at 62 ads. Tests use separate generated records to exercise parallel analysis above 200 postings.
 
+### Verify parallel processing
+
+Run this offline test from the project root to check that 225 distinct postings are split into nine batches of 25 and merged once. It prints the peak number of concurrent workers and checks the pooled median and skill counts.
+
+```powershell
+.venv\Scripts\python.exe -m pytest -q -s tests/test_scout.py::test_parallel_225
+```
+
 ## Live configuration
 
 Copy .env.example to .env and set DEMO_MODE=false. Supply GOOGLE_API_KEY, MODEL_NAME, ADZUNA_APP_ID, ADZUNA_APP_KEY and a long random SESSION_SECRET. Choose an available Gemini model supporting structured output and tool calls. Restart the server. Check the mode label before searching.
@@ -35,16 +85,19 @@ Local development uses SQLite checkpoints and an in-memory LangGraph Store with 
 ```mermaid
 flowchart TD
   intake -->|ambiguous| clarify
+  intake -->|unsupported country| unsupported
+  intake -->|still unclear after clarification limit| unresolved
   clarify -->|resume| intake
   intake -->|clear| plan
   plan -->|optional| review
   review -->|cancel| cancelled
   review -->|approve edits| choose
   plan -->|direct| choose
-  choose --> fetch
-  fetch -->|too few| broaden
+  choose -->|queries available| fetch
+  choose -->|no queries| split
+  fetch -->|too few and retry available| broaden
   broaden -->|up to twice| choose
-  fetch -->|enough or exhausted| split
+  fetch -->|target reached, stopped or exhausted| split
   split -->|Send| analyse
   analyse --> report
   split -->|no ads| empty
