@@ -233,6 +233,9 @@ def create_app(settings, directory=Path(".local")):
         with lock:
             response = snapshot(cfg)
         notes = response.get("result", {}).get("run_notes")
+        if notes:
+            # Keep both exports available after the host goes idle.
+            response["markdown"] = markdown(response["result"])
         if notes and notes["relevant"] < notes["plans"][-1]["target"] and notes["retries"] < MAX_SEARCH_RETRIES:
             child = retry_id(cfg)
             if app.state.graph.get_state(config(request, child)).values.get("result"):

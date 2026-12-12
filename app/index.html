@@ -197,7 +197,15 @@ function runNotes(n,number){
  }
  add(panel,'small',n.source+' · '+new Date(n.retrieved).toLocaleString())
 }
-function report(b,retryId){
+function saveBrief(filename,type,text){
+ const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}))
+ const link=document.createElement('a')
+ link.href=url;link.download=filename
+ document.body.append(link)
+ link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function report(b,retryId,markdown){
  const n=b.run_notes,r=b.recommendations
  const plan=n.plans.at(-1)
  $('query').value=n.request
@@ -289,7 +297,8 @@ function report(b,retryId){
  }
  runNotes(n,r?5:2)
  const links=add(out,'nav','')
- for(const fmt of ['md','json'])add(links,'a',fmt==='md'?'Download Markdown':'Download JSON').href=path+'/brief?format='+fmt
+ add(links,'button','Download Markdown').onclick=()=>saveBrief('brief.md','text/markdown',markdown)
+ add(links,'button','Download JSON').onclick=()=>saveBrief('brief.json','application/json',JSON.stringify(b,null,2))
  add(links,'button','New search','primary').onclick=reset
  previous()
 }
@@ -304,7 +313,7 @@ async function poll(){
  }
  out.replaceChildren()
  if(s.status==='awaiting_input')pause(s)
- else if(s.result)report(s.result,s.retry_run_id)
+ else if(s.result)report(s.result,s.retry_run_id,s.markdown)
  else{add(out,'p',s.message||'Search cancelled. No postings fetched.');again();previous()}
  }catch(e){out.replaceChildren();add(out,'p',e.message);again();previous()}
 }

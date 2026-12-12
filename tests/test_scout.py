@@ -87,7 +87,11 @@ def test_trace_early_stop_and_redaction(tmp_path, settings):
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
         c.get("/")
         run = c.post("/runs", json={"text": "test-only, Hyderabad"}).json()["run_id"]
-        assert wait(c, "/runs/" + run)["status"] == "completed"
+        path = "/runs/" + run
+        loaded = wait(c, path)
+        assert loaded["status"] == "completed"
+        assert loaded["result"] == c.get(path+"/brief?format=json").json()
+        assert loaded["markdown"] == c.get(path+"/brief?format=md").text
     log = (tmp_path / "scout.log").read_text(encoding="utf-8")
     assert "test-only" not in log and "[redacted]" in log
     events = [json.loads(line) for line in log.splitlines()]
@@ -287,8 +291,11 @@ def test_empty_search_has_downloadable_run_notes(tmp_path, settings, monkeypatch
         c.get("/")
         run = c.post("/runs", json={"text": "Software Engineer, Delhi"}).json()["run_id"]
         path = f"/runs/{run}"
-        assert wait(c, path)["status"] == "insufficient"
+        loaded = wait(c, path)
+        assert loaded["status"] == "insufficient"
         report = c.get(path+"/brief?format=json").json()
+        assert loaded["result"] == report
+        assert loaded["markdown"] == c.get(path+"/brief?format=md").text
         assert report["run_notes"]["analysed"] == 0
         assert report["run_notes"]["retries"] == 2
         assert "hiring_outlook" not in report
