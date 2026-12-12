@@ -1,6 +1,6 @@
 import math
 import re
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send, interrupt
@@ -38,8 +38,14 @@ def clean(row, plan, constraints):
     if "remote" in constraints.lower() and "remote" not in (title + description).lower():
         return None
     date = datetime.fromisoformat(row["created"].replace("Z", "+00:00"))
-    age = (datetime.now(UTC) - date).days
-    if not 0 <= age < plan.days or not row["id"]:
+    elapsed = datetime.now(UTC) - date
+    # The India feed can return live ads timestamped several hours ahead.
+    # Bound the exception and retain the source timestamp for auditing.
+    ahead = elapsed < timedelta(0)
+    if ahead and (plan.country != "in" or elapsed < -timedelta(hours=6)):
+        return None
+    age = max(0, elapsed.days)
+    if age >= plan.days or not row["id"]:
         return None
 
     def amount(key):
@@ -55,6 +61,7 @@ def clean(row, plan, constraints):
                 location=(row.get("location") or {}).get("display_name", ""),
                 employer=(row.get("company") or {}).get("display_name", ""),
                 posted=date.date().isoformat(), age=age, url=row.get("redirect_url", ""),
+                source_created=row["created"], timestamp_ahead=ahead,
                 low=amount("salary_min"), high=amount("salary_max"),
                 disclosed=row.get("salary_is_predicted") in (0, "0", False),
                 period=row.get("period", "annual"), currency=CURRENCIES[plan.country])

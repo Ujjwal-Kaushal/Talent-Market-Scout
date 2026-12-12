@@ -67,6 +67,27 @@ def graph(settings):
     return build_graph(Provider(settings), InMemorySaver(), None), {"configurable": {"thread_id": uuid4().hex}}
 
 
+def test_india_clock_skew(settings, monkeypatch):
+    from datetime import UTC, datetime, timedelta
+    from app.graph import clean
+    from app.models import Plan
+
+    now = datetime.now(UTC)
+    plan = Plan(variants=["Software Engineer"], country="in", location="India", days=30)
+    row = dict(id="sample", title="Custom Software Engineer",
+               created=(now + timedelta(hours=3)).isoformat())
+    assert clean(row, plan, "any")["age"] == 0
+    assert clean(row, plan, "remote") is None
+    assert clean(dict(row, title="Sales Manager"), plan, "any") is None
+    for delta in (timedelta(hours=6, minutes=1), -timedelta(days=30)):
+        assert clean(dict(row, created=(now + delta).isoformat()), plan, "any") is None
+    monkeypatch.setattr(providers, "fixtures", lambda plan, page: [row])
+    g, cfg = graph(settings)
+    result = g.invoke(dict(text="Software Engineer, India", review=False), cfg)["result"]
+    assert result["evidence"]["sample"]["source_created"] == row["created"]
+    assert any("six hours ahead" in w for w in result["run_notes"]["warnings"])
+
+
 def test_clear(settings):
     g, cfg = graph(settings)
     state = g.invoke(dict(text="Data Analyst, Bangalore", review=False), cfg)

@@ -39,6 +39,10 @@ def run_notes(s, demo, analysed=0, skill_matches=0, keyword_only=0, warnings=())
     else:
         reason = "No further approved searches were available."
     warnings = list(warnings)
+    ahead = sum(bool(job.get("timestamp_ahead")) for job in jobs.values())
+    if ahead:
+        warnings.append(f"{ahead} of {n} ads had timestamps up to six hours ahead of retrieval. "
+                        "They count as less than a day old. Exact posting times are uncertain.")
     if n < target:
         warnings.insert(0, f"Only {n} of {target} target postings found.")
     if s["stop"]:
@@ -79,9 +83,11 @@ def run_notes(s, demo, analysed=0, skill_matches=0, keyword_only=0, warnings=())
 
 def build_empty(s, demo):
     plan = s["plan"]
+    fetched = sum(event.get("fetched", 0) for event in s["log"])
     return NoEvidence(
-        summary=f"No matching ads found for {plan['variants'][0]} in {plan['location']}. "
-                "Try a broader title or date range before drawing market conclusions.",
+        summary=f"No matching ads retained for {plan['variants'][0]} in {plan['location']}. "
+                f"The search fetched {fetched} records across all attempts. "
+                "This sample cannot establish whether vacancies exist.",
         run_notes=run_notes(s, demo))
 
 
