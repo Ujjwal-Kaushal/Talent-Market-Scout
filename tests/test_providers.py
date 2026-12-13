@@ -75,6 +75,25 @@ def test_india_nationwide_search(monkeypatch, plan, location):
     assert plan.target == 200
 
 
+@pytest.mark.parametrize("code,place", [
+    ("at", "Vienna"), ("be", "Brussels"), ("br", "São Paulo"), ("ch", "Zurich"),
+    ("mx", "Mexico City"), ("nz", "Auckland"), ("pl", "Warsaw"), ("sg", "Singapore"),
+    ("za", "Cape Town"),
+])
+def test_new_adzuna_markets(monkeypatch, plan, code, place):
+    from app.providers import MARKETS
+    fetch = Mock(return_value=httpx.Response(200, json={"results": []}))
+    monkeypatch.setattr("app.providers.httpx.get", fetch)
+    plan.country = code
+    for location in (MARKETS[code][0], place):
+        plan.location = location
+        tool = jobs_tool(Settings(_env_file=None, demo_mode=False), plan)
+        tool.invoke(dict(query="Data Analyst", page=1))
+        assert f"/jobs/{code}/search/1" in fetch.call_args.args[0]
+        expected = None if location == MARKETS[code][0] else location
+        assert fetch.call_args.kwargs["params"].get("where") == expected
+
+
 def test_rate_limit_then_recovery(monkeypatch, plan):
     fetch = Mock(side_effect=[httpx.Response(429, headers={"Retry-After": "1"}),
                               httpx.ReadTimeout("timeout"),

@@ -74,6 +74,15 @@ Run this offline test from the project root to check that 225 distinct postings 
 
 ## Live configuration
 
+Search any of the 19 markets in the [Adzuna Jobs API specification](https://developer.adzuna.com/swagger/spec/test2.json). Enter a country for a nationwide search or include a city to narrow it. The saved currency preference does not change the country or convert salaries.
+
+| Market | Local currency |
+| --- | --- |
+| Austria, Belgium, France, Germany, Italy, Netherlands, Spain | EUR |
+| Australia, Brazil, Canada, India | AUD, BRL, CAD, INR respectively |
+| Mexico, New Zealand, Poland, Singapore | MXN, NZD, PLN, SGD respectively |
+| South Africa, Switzerland, United Kingdom, United States | ZAR, CHF, GBP, USD respectively |
+
 Copy .env.example to .env and set DEMO_MODE=false. Supply GOOGLE_API_KEY, MODEL_NAME, ADZUNA_APP_ID, ADZUNA_APP_KEY and a long random SESSION_SECRET. Choose an available Gemini model supporting structured output and tool calls. Restart the server. Check the mode label before searching.
 
 Obtain credentials from [Google AI Studio](https://aistudio.google.com/) and [Adzuna](https://developer.adzuna.com/). Live requests send hiring inputs and posting excerpts to Gemini and search terms to Adzuna. Check quotas, costs and [provider permissions](https://developer.adzuna.com/docs/terms_of_service) before using live data. Disable verbose HTTP logging to avoid exposing query credentials. Keep .env private.

@@ -196,6 +196,29 @@ def test_adaptive_sampling(settings, monkeypatch, case):
         assert [r["fetched"] for r in notes["rounds"]] == [150, 150, 150]
 
 
+@pytest.mark.parametrize("market", [
+    "at:EUR", "au:AUD", "be:EUR", "br:BRL", "ca:CAD", "ch:CHF", "de:EUR",
+    "es:EUR", "fr:EUR", "gb:GBP", "in:INR", "it:EUR", "mx:MXN", "nl:EUR",
+    "nz:NZD", "pl:PLN", "sg:SGD", "us:USD", "za:ZAR",
+])
+def test_market_currency_independent_of_preference(settings, market):
+    code, currency = market.split(":")
+    name = providers.MARKETS[code][0]
+    g, cfg = graph(settings)
+    state = g.invoke(dict(text=f"Data Analyst, {name}", review=False, preference="INR"), cfg)
+    assert state["plan"]["country"] == code
+    brief = state["result"]
+    assert brief["run_notes"]["currency"] == currency
+    assert {a["currency"] for a in brief["evidence"].values()} == {currency}
+
+
+def test_unsupported_market(settings):
+    g, cfg = graph(settings)
+    state = g.invoke(dict(text="Civil Engineer, Dubai, UAE", review=False, preference="USD"), cfg)
+    assert state["status"] == "insufficient" and "plan" not in state
+    assert "outside our Adzuna search coverage" in state["message"]
+
+
 def test_clear(settings):
     g, cfg = graph(settings)
     state = g.invoke(dict(text="Data Analyst, Bangalore", review=False), cfg)

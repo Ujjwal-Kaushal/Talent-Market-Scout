@@ -10,8 +10,28 @@ from langchain_core.tools import tool
 from .models import Extraction, Request, Titles
 from .trace import trace
 
-CURRENCIES = {"in": "INR", "us": "USD", "gb": "GBP", "ca": "CAD", "au": "AUD",
-              "de": "EUR", "fr": "EUR", "nl": "EUR", "it": "EUR", "es": "EUR"}
+# Adzuna Jobs API country paths and their local salary currencies.
+MARKETS = {
+    "at": ("Austria", "EUR"), "au": ("Australia", "AUD"),
+    "be": ("Belgium", "EUR"), "br": ("Brazil", "BRL"),
+    "ca": ("Canada", "CAD"), "ch": ("Switzerland", "CHF"),
+    "de": ("Germany", "EUR"), "es": ("Spain", "EUR"),
+    "fr": ("France", "EUR"), "gb": ("United Kingdom", "GBP"),
+    "in": ("India", "INR"), "it": ("Italy", "EUR"),
+    "mx": ("Mexico", "MXN"), "nl": ("Netherlands", "EUR"),
+    "nz": ("New Zealand", "NZD"), "pl": ("Poland", "PLN"),
+    "sg": ("Singapore", "SGD"), "us": ("United States", "USD"),
+    "za": ("South Africa", "ZAR"),
+}
+CURRENCIES = {code: currency for code, (_, currency) in MARKETS.items()}
+DEMO_PLACES = {
+    "at": "Vienna", "be": "Brussels", "br": "São Paulo|Sao Paulo",
+    "ch": "Zurich|Zürich|Geneva", "mx": "Mexico City", "nz": "Auckland|Wellington",
+    "pl": "Warsaw", "za": "Cape Town|Johannesburg", "ae": "Dubai|UAE|United Arab Emirates",
+    "in": "Bangalore|Bengaluru|Hyderabad|Mysore|Delhi|Mumbai|Chennai",
+    "gb": "London|UK", "au": "Sydney", "de": "Berlin", "ca": "Toronto",
+    "fr": "Paris", "es": "Madrid", "it": "Rome", "nl": "Amsterdam",
+}
 
 
 def demo_request(text, exchanges):
@@ -31,7 +51,11 @@ def demo_request(text, exchanges):
         questions.append("Which specific role do you need, such as Software Engineer?")
     if not place or place.lower() in {"texas", "anywhere"}:
         questions.append("Which city or region? You can also specify all of Texas.")
-    country = "in" if re.search("india|bangalore|bengaluru|hyderabad|mysore|delhi|mumbai", place, re.I) else "us"
+    country = next((code for code, (name, _) in MARKETS.items()
+                    if re.search(r"\b" + re.escape(name) + r"$", place, re.I)), None)
+    if not country:
+        country = next((code for code, cities in DEMO_PLACES.items()
+                        if re.search(rf"\b(?:{cities})\b", place, re.I)), "us")
     return Request(role=role, location=place, country=country, questions=questions)
 
 
@@ -66,10 +90,11 @@ def jobs_tool(settings, plan, *, order="date"):
         params = dict(app_id=settings.adzuna_app_id, app_key=settings.adzuna_app_key,
                       what=query, max_days_old=plan.days,
                       results_per_page=25, sort_by=order)
-        # The /in/ endpoint already scopes results to India. A literal
-        # "PAN India" locality silently returns an empty page.
-        nationwide = plan.country == "in" and re.fullmatch(
-            r"(?:(?:pan|all|across|anywhere in)[\s-]*)?india", plan.location, re.I)
+        # The country endpoint already scopes nationwide searches.
+        country_name = MARKETS[plan.country][0]
+        nationwide = re.fullmatch(
+            r"(?:(?:pan|all|across|anywhere in)[\s-]*)?" + re.escape(country_name),
+            plan.location.strip(), re.I)
         if not nationwide:
             params["where"] = plan.location
         for attempt in range(3):
@@ -154,8 +179,9 @@ class Provider:
         return self.structured(Request, (
             "Extract the hiring request using the latest answers. Use an English job title, "
             "location, lowercase two-letter country code and any explicit ISO currency. "
-            "India alone or PAN India is a valid nationwide location. Use location India "
-            "and country in without asking for a city. Preserve any specified city or state. "
+            "A country alone is a valid nationwide location. Use its English name and ISO "
+            "3166-1 alpha-2 code (Singapore sg, Switzerland ch, UK gb, PAN India in). "
+            "Preserve any specified city or state. Do not substitute another country. "
             "Keep other constraints including work mode. Ask 1-3 targeted questions only "
             "for missing/ambiguous role, geography or conflicting requirements. Engineer, Texas "
             "needs discipline and city or statewide scope. Data Analyst, Bangalore is clear. "

@@ -9,7 +9,7 @@ from .metrics import build_brief, build_empty
 from .skills import mentions
 from .trace import trace
 from .models import MAX_SEARCH_RETRIES, Plan, Request, State
-from .providers import CURRENCIES, ModelFailure, PageUnavailable, jobs_tool
+from .providers import CURRENCIES, MARKETS, ModelFailure, PageUnavailable, jobs_tool
 
 
 def retry_payload(source):
@@ -144,6 +144,7 @@ def build_graph(provider, saver, store):
                     questions.append("Which city or region? You can also specify a statewide search.")
                 return {"request": Request(questions=questions).model_dump()}
         req = provider.intake(text, exchanges)
+        req.country = req.country.strip().lower()
         if domain and exchanges:
             # A selected title is authoritative even if the model guesses another.
             selected = next((title for title in ROLE_OPTIONS[domain]
@@ -157,7 +158,7 @@ def build_graph(provider, saver, store):
     def clarity(s):
         if s["request"]["questions"]:
             return "clarify" if len(s.get("exchanges", [])) < 2 else "unresolved"
-        return "plan" if s["request"]["country"] in CURRENCIES else "unsupported"
+        return "plan" if s["request"]["country"] in MARKETS else "unsupported"
 
     def clarify(s):
         questions = s["request"]["questions"]
@@ -329,7 +330,9 @@ def build_graph(provider, saver, store):
         graph.add_node(node)
     graph.add_node("split", lambda s: {})
     graph.add_node("unresolved", lambda s: dict(status="insufficient", message="Please start again with a specific role and location."))
-    graph.add_node("unsupported", lambda s: dict(status="insufficient", message="This country is currently unsupported."))
+    graph.add_node("unsupported", lambda s: dict(status="insufficient", message=
+        "This country is outside our Adzuna search coverage. Supported countries include "
+        + ", ".join(sorted(name for name, _ in MARKETS.values())) + "."))
     def start(s):
         if s.get("log"):
             return "broaden"
