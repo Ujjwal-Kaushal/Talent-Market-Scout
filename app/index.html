@@ -240,7 +240,6 @@ function runNotes(n,number){
   const list=add(panel,'ul','')
   for(const item of items)add(list,'li',item)
  }
- add(panel,'small',n.source+' · '+new Date(n.retrieved).toLocaleString())
 }
 function saveBrief(filename,type,text){
  const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}))
