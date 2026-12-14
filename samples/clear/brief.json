@@ -1,0 +1,1940 @@
+{
+  "requested_skills": [
+    {
+      "name": "SQL",
+      "support": 3,
+      "ids": [
+        "5983734064",
+        "5996767200",
+        "6000805227"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data analytics",
+      "support": 2,
+      "ids": [
+        "5986177203",
+        "5988869393"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data modeling",
+      "support": 2,
+      "ids": [
+        "5996767200",
+        "6000805227"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Power BI",
+      "support": 2,
+      "ids": [
+        "5983734064",
+        "5996767200"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Analyze financial data",
+      "support": 1,
+      "ids": [
+        "5991319463"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Artificial intelligence",
+      "support": 1,
+      "ids": [
+        "5988869393"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Dashboards",
+      "support": 1,
+      "ids": [
+        "5997996462"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data cleaning",
+      "support": 1,
+      "ids": [
+        "6000805333"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data management",
+      "support": 1,
+      "ids": [
+        "6000805333"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data pipelines",
+      "support": 1,
+      "ids": [
+        "5997996462"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data preparation",
+      "support": 1,
+      "ids": [
+        "5982300432"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Data science",
+      "support": 1,
+      "ids": [
+        "5996252513"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Databricks",
+      "support": 1,
+      "ids": [
+        "5972408749"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Dax",
+      "support": 1,
+      "ids": [
+        "5983734064"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Expected credit loss (ecl)",
+      "support": 1,
+      "ids": [
+        "5987233012"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Ind as 109",
+      "support": 1,
+      "ids": [
+        "5987233012"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Pl/sql",
+      "support": 1,
+      "ids": [
+        "6000805227"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Power query",
+      "support": 1,
+      "ids": [
+        "5983734064"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Pyspark",
+      "support": 1,
+      "ids": [
+        "6000805227"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Python",
+      "support": 1,
+      "ids": [
+        "6000805227"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Relational databases",
+      "support": 1,
+      "ids": [
+        "5972370915"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Research",
+      "support": 1,
+      "ids": [
+        "5986177203"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Sap",
+      "support": 1,
+      "ids": [
+        "5972408749"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Sas",
+      "support": 1,
+      "ids": [
+        "6000805227"
+      ],
+      "confidence": "Low"
+    }
+  ],
+  "compensation": {
+    "count": 2,
+    "p25": 1487500.0,
+    "median": 1525000.0,
+    "p75": 1562500.0,
+    "caveat": ""
+  },
+  "summary": "Found 33 matching ads for Data Analyst in Bangalore, India over 60 days. 2 disclose pay and 2 have usable pay figures. The sample fell short of the 50-posting target.",
+  "insights": [
+    {
+      "category": "Demand",
+      "finding": "33 matching ad records over 60 days",
+      "confidence": "Medium",
+      "support": 33,
+      "denominator": 33,
+      "ids": [
+        "5969568911",
+        "5970531286",
+        "5972370915",
+        "5972408749",
+        "5973111570",
+        "5979238099",
+        "5982300432",
+        "5983734064",
+        "5986177203",
+        "5987233012",
+        "5987239980",
+        "5987462482",
+        "5988869388",
+        "5988869393",
+        "5989783492",
+        "5990723811",
+        "5991319463",
+        "5993356835",
+        "5993508417",
+        "5994548741",
+        "5995666089",
+        "5996252513",
+        "5996767200",
+        "5996926719",
+        "5997996462",
+        "6000804540",
+        "6000805227",
+        "6000805333",
+        "6000814523",
+        "6001429083",
+        "6001461608",
+        "6002218969",
+        "6002220974"
+      ]
+    },
+    {
+      "category": "Demand",
+      "finding": "16 posted in the last week",
+      "confidence": "Medium",
+      "support": 16,
+      "denominator": 33,
+      "ids": [
+        "5993356835",
+        "5993508417",
+        "5994548741",
+        "5995666089",
+        "5996252513",
+        "5996767200",
+        "5996926719",
+        "5997996462",
+        "6000804540",
+        "6000805227",
+        "6000805333",
+        "6000814523",
+        "6001429083",
+        "6001461608",
+        "6002218969",
+        "6002220974"
+      ]
+    },
+    {
+      "category": "Demand",
+      "finding": "33 posted in the last 30 days",
+      "confidence": "Medium",
+      "support": 33,
+      "denominator": 33,
+      "ids": [
+        "5969568911",
+        "5970531286",
+        "5972370915",
+        "5972408749",
+        "5973111570",
+        "5979238099",
+        "5982300432",
+        "5983734064",
+        "5986177203",
+        "5987233012",
+        "5987239980",
+        "5987462482",
+        "5988869388",
+        "5988869393",
+        "5989783492",
+        "5990723811",
+        "5991319463",
+        "5993356835",
+        "5993508417",
+        "5994548741",
+        "5995666089",
+        "5996252513",
+        "5996767200",
+        "5996926719",
+        "5997996462",
+        "6000804540",
+        "6000805227",
+        "6000805333",
+        "6000814523",
+        "6001429083",
+        "6001461608",
+        "6002218969",
+        "6002220974"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Eurofins GSC IT DC posted 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 33,
+      "ids": [
+        "5969568911",
+        "5988869388",
+        "5988869393"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Cisco posted 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "6001461608",
+        "6002218969"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Euromonitor posted 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5986177203",
+        "5993356835"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Smiths Detection posted 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5983734064",
+        "5996767200"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Target posted 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5987462482",
+        "6002220974"
+      ]
+    },
+    {
+      "category": "Compensation",
+      "finding": "6.1% disclosed pay",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5987233012",
+        "5997996462"
+      ]
+    },
+    {
+      "category": "Compensation",
+      "finding": "2 ads supplied usable pay figures",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5987233012",
+        "5997996462"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Business intelligence mentioned in 6 ads",
+      "confidence": "Low",
+      "support": 6,
+      "denominator": 33,
+      "ids": [
+        "5982300432",
+        "5988869388",
+        "5988869393",
+        "6001461608",
+        "6002218969",
+        "6002220974"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data analytics mentioned in 5 ads",
+      "confidence": "Low",
+      "support": 5,
+      "denominator": 33,
+      "ids": [
+        "5986177203",
+        "5988869388",
+        "5988869393",
+        "5993356835",
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Reporting mentioned in 5 ads",
+      "confidence": "Low",
+      "support": 5,
+      "denominator": 33,
+      "ids": [
+        "5982300432",
+        "5987233012",
+        "5996767200",
+        "5996926719",
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "SQL mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 33,
+      "ids": [
+        "5983734064",
+        "5996767200",
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "AI mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5988869388",
+        "5988869393"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Analytics mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5996767200",
+        "5996926719"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Application development mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5988869388",
+        "5988869393"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Dashboards mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5983734064",
+        "5997996462"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data modeling mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5996767200",
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data quality mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5972408749",
+        "5996767200"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Documentation mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5983734064",
+        "5987233012"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Intelligent automation mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5988869388",
+        "5988869393"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Power BI mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5983734064",
+        "5996767200"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Research mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 33,
+      "ids": [
+        "5986177203",
+        "5993356835"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Advanced analytics mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6002220974"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Analyze financial data mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5991319463"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Artificial intelligence mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5988869393"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Automation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Credit risk mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data cleaning mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805333"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data discovery mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972408749"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data engineering mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5996767200"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data extraction mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data management mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805333"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data models mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data pipelines mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5997996462"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data preparation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5982300432"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data quality (dq) rules mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972408749"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data reports mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data science mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5996252513"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data structures mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972408749"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data systems mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data validation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972408749"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Databricks mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972408749"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Dax mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Expected credit loss (ecl) mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5987233012"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ind as 109 mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5987233012"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "It portfolio management mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5996926719"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Master data mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Metadata mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Mining data mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Pl/sql mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Portfolio governance mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5996926719"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Portfolio reports mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5987233012"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Power bi development mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Power platform mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5988869388"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Power query mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Process compliance mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5996926719"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Pyspark mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Python mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Relational databases mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Reports mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Risk analytics mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Sap mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972408749"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Sas mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "6000805227"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Security mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5972370915"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Transformation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Validation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Version control mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 33,
+      "ids": [
+        "5983734064"
+      ]
+    }
+  ],
+  "recommendations": {
+    "title": "Data Analyst",
+    "annual_band": null,
+    "skills": [
+      "SQL",
+      "Data analytics",
+      "Data modeling",
+      "Power BI",
+      "Analyze financial data"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "33 ads from 27 known employers over 30 days, 16 in the last 7 days. Provisional due to limited coverage.",
+    "explanation": "The sample is too limited for a firm assessment. This is a sample of advertisements. Candidate availability was not measured."
+  },
+  "run_notes": {
+    "date_coverage": "Posting dates in this sample: 2026-11-18 to 2026-12-13 (15 distinct dates in a 60-day search). Sampled by date and relevance. Counts do not cover every vacancy.",
+    "source": "The Adzuna API (https://www.adzuna.co.uk/)",
+    "retrieved": "2026-12-14T06:53:53.744597+00:00",
+    "request": "Data Analyst, Bangalore, India",
+    "currency": "INR",
+    "exchanges": [],
+    "plan_review": "No approval requested.",
+    "plans": [
+      {
+        "variants": [
+          "Data Analyst",
+          "Analyst - Data Analytics"
+        ],
+        "location": "Bangalore",
+        "country": "in",
+        "days": 30,
+        "target": 50,
+        "expand_dates": true
+      },
+      {
+        "variants": [
+          "Data Analyst",
+          "Analyst - Data Analytics"
+        ],
+        "location": "Bangalore",
+        "country": "in",
+        "days": 30,
+        "target": 50,
+        "expand_dates": true
+      },
+      {
+        "variants": [
+          "Data Analyst",
+          "Analyst - Data Analytics"
+        ],
+        "location": "Bangalore",
+        "country": "in",
+        "days": 60,
+        "target": 50,
+        "expand_dates": true
+      }
+    ],
+    "attempts": [
+      {
+        "query": "Data Analyst",
+        "page": 1,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 7,
+        "fetched": 25
+      },
+      {
+        "query": "Data Analyst",
+        "page": 1,
+        "order": "relevance",
+        "days": 30,
+        "attempt": 0,
+        "added": 21,
+        "fetched": 25
+      },
+      {
+        "query": "Data Analyst",
+        "page": 2,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 1,
+        "fetched": 25
+      },
+      {
+        "query": "Data Analyst",
+        "page": 3,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 1,
+        "fetched": 25
+      },
+      {
+        "query": "Data Analyst",
+        "page": 4,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 1,
+        "fetched": 25
+      },
+      {
+        "query": "Data Analyst",
+        "page": 5,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 2,
+        "fetched": 25
+      },
+      {
+        "query": "Analyst - Data Analytics",
+        "page": 1,
+        "order": "date",
+        "days": 30,
+        "attempt": 1,
+        "added": 0,
+        "fetched": 8
+      },
+      {
+        "query": "Analyst - Data Analytics",
+        "page": 2,
+        "order": "date",
+        "days": 60,
+        "attempt": 2,
+        "added": 0,
+        "fetched": 0
+      }
+    ],
+    "rounds": [
+      {
+        "attempt": 0,
+        "queries": [
+          "Data Analyst"
+        ],
+        "days": 30,
+        "fetched": 150,
+        "added": 33,
+        "total": 33,
+        "failed": false
+      },
+      {
+        "attempt": 1,
+        "queries": [
+          "Analyst - Data Analytics"
+        ],
+        "days": 30,
+        "fetched": 8,
+        "added": 0,
+        "total": 33,
+        "failed": false
+      },
+      {
+        "attempt": 2,
+        "queries": [
+          "Analyst - Data Analytics"
+        ],
+        "days": 60,
+        "fetched": 0,
+        "added": 0,
+        "total": 33,
+        "failed": false
+      }
+    ],
+    "target": 50,
+    "relevant": 33,
+    "analysed": 33,
+    "skill_matches": 19,
+    "keyword_only": 0,
+    "retries": 2,
+    "stop_reason": "Both retries used. Found 33 of 50 requested postings.",
+    "assumptions": [
+      "Counts cover unique matching ads in the search sample. Job snippets may omit skills.",
+      "Hiring competition is estimated from demand. Candidate supply is unknown.",
+      "Pay is compared in INR per year using range midpoints. Predicted and unverified pay are excluded.",
+      "The recommended band uses the middle 50% of at least five comparable postings."
+    ],
+    "warnings": [
+      "Only 33 of 50 target postings found.",
+      "Fewer than five comparable salaries. Salary band withheld."
+    ]
+  },
+  "evidence": {
+    "6002220974": {
+      "id": "6002220974",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Target",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.in/details/6002220974",
+      "source_created": "2026-12-13T12:48:43Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Business intelligence": "business intelligence",
+        "Advanced analytics": "advanced analytics"
+      },
+      "requested_skills": {}
+    },
+    "6002218969": {
+      "id": "6002218969",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Cisco",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.in/details/6002218969",
+      "source_created": "2026-12-13T12:45:28Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Business intelligence": "Business Intelligence"
+      },
+      "requested_skills": {}
+    },
+    "6001461608": {
+      "id": "6001461608",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Cisco",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.in/details/6001461608",
+      "source_created": "2026-12-12T22:34:04Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Business intelligence": "Business Intelligence"
+      },
+      "requested_skills": {}
+    },
+    "6001429083": {
+      "id": "6001429083",
+      "title": "Senior Analyst/Associate - Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Future Standard",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.in/details/6001429083",
+      "source_created": "2026-12-12T22:10:19Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "6000814523": {
+      "id": "6000814523",
+      "title": "Sr. Data Analyst",
+      "location": "Koramangala, Bangalore",
+      "employer": "Stanley Black and Decker",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.in/details/6000814523",
+      "source_created": "2026-12-12T12:47:34Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "6000805333": {
+      "id": "6000805333",
+      "title": "Clinical Data Analyst II",
+      "location": "Bangalore, Karnataka",
+      "employer": "Labcorp",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.in/details/6000805333",
+      "source_created": "2026-12-12T12:46:18Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data management": "data management",
+        "Data cleaning": "data cleaning"
+      },
+      "requested_skills": {
+        "Data management": "data management",
+        "Data cleaning": "data cleaning"
+      }
+    },
+    "6000805227": {
+      "id": "6000805227",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Kyndryl",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.in/details/6000805227",
+      "source_created": "2026-12-12T12:46:17Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "SQL": "SQL",
+        "Python": "Python",
+        "Reporting": "reporting",
+        "Data modeling": "data modeling",
+        "Risk analytics": "Risk Analytics",
+        "Credit risk": "Credit Risk",
+        "Data analytics": "Data Analytics",
+        "Automation": "Automation",
+        "Pl/sql": "PL/SQL",
+        "Sas": "SAS",
+        "Pyspark": "PySpark"
+      },
+      "requested_skills": {
+        "SQL": "SQL",
+        "Python": "Python",
+        "Data modeling": "data modeling",
+        "Pl/sql": "PL/SQL",
+        "Sas": "SAS",
+        "Pyspark": "PySpark"
+      }
+    },
+    "5983734064": {
+      "id": "5983734064",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Smiths Detection",
+      "posted": "2026-12-01",
+      "age": 12,
+      "url": "https://www.adzuna.in/details/5983734064",
+      "source_created": "2026-12-01T07:05:49Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "SQL": "SQL",
+        "Power BI": "Power BI",
+        "Power bi development": "Power BI Development",
+        "Dashboards": "dashboards",
+        "Reports": "reports",
+        "Data models": "data models",
+        "Dax": "DAX",
+        "Power query": "Power Query",
+        "Version control": "version control",
+        "Documentation": "documentation",
+        "Data extraction": "data extraction",
+        "Transformation": "transformation",
+        "Validation": "validation"
+      },
+      "requested_skills": {
+        "SQL": "SQL",
+        "Power BI": "Power BI",
+        "Dax": "DAX",
+        "Power query": "Power Query"
+      }
+    },
+    "5969568911": {
+      "id": "5969568911",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Eurofins GSC IT DC",
+      "posted": "2026-11-18",
+      "age": 26,
+      "url": "https://www.adzuna.in/details/5969568911",
+      "source_created": "2026-11-18T06:48:50Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5989783492": {
+      "id": "5989783492",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "India’s first online school",
+      "posted": "2026-12-04",
+      "age": 9,
+      "url": "https://www.adzuna.in/details/5989783492",
+      "source_created": "2026-12-04T22:07:50Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5987239980": {
+      "id": "5987239980",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "ascendion",
+      "posted": "2026-12-03",
+      "age": 10,
+      "url": "https://www.adzuna.in/details/5987239980",
+      "source_created": "2026-12-03T09:43:44Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5972370915": {
+      "id": "5972370915",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Gururo",
+      "posted": "2026-11-20",
+      "age": 23,
+      "url": "https://www.adzuna.in/details/5972370915",
+      "source_created": "2026-11-20T09:33:51Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Mining data": "Mining data",
+        "Master data": "master data",
+        "Data reports": "data reports",
+        "Security": "security",
+        "Metadata": "metadata",
+        "Relational databases": "relational databases",
+        "Data systems": "data systems"
+      },
+      "requested_skills": {
+        "Relational databases": "relational databases"
+      }
+    },
+    "5982300432": {
+      "id": "5982300432",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "IBM",
+      "posted": "2026-11-29",
+      "age": 14,
+      "url": "https://www.adzuna.in/details/5982300432",
+      "source_created": "2026-11-29T09:41:51Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Reporting": "reporting",
+        "Business intelligence": "Business Intelligence",
+        "Data preparation": "data preparation"
+      },
+      "requested_skills": {
+        "Data preparation": "data preparation"
+      }
+    },
+    "5972408749": {
+      "id": "5972408749",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Aditi Tech Consulting Private Limited",
+      "posted": "2026-11-20",
+      "age": 23,
+      "url": "https://www.adzuna.in/details/5972408749",
+      "source_created": "2026-11-20T09:41:04Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data structures": "data structures",
+        "Data quality": "Data Quality",
+        "Data quality (dq) rules": "Data Quality (DQ) rules",
+        "Sap": "SAP",
+        "Databricks": "Databricks",
+        "Data discovery": "Data Discovery",
+        "Data validation": "Data Validation"
+      },
+      "requested_skills": {
+        "Sap": "SAP",
+        "Databricks": "Databricks"
+      }
+    },
+    "5979238099": {
+      "id": "5979238099",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Zimmer Biomet",
+      "posted": "2026-11-26",
+      "age": 17,
+      "url": "https://www.adzuna.in/details/5979238099",
+      "source_created": "2026-11-26T12:42:37Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5995666089": {
+      "id": "5995666089",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Danaher Corporation",
+      "posted": "2026-12-09",
+      "age": 4,
+      "url": "https://www.adzuna.in/details/5995666089",
+      "source_created": "2026-12-09T12:44:10Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "6000804540": {
+      "id": "6000804540",
+      "title": "Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Insight Global",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.in/details/6000804540",
+      "source_created": "2026-12-12T12:46:12Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5996767200": {
+      "id": "5996767200",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Smiths Detection",
+      "posted": "2026-12-10",
+      "age": 3,
+      "url": "https://www.adzuna.in/details/5996767200",
+      "source_created": "2026-12-10T07:20:23Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data engineering": "data engineering",
+        "SQL": "SQL",
+        "Power BI": "Power BI",
+        "Data quality": "data quality",
+        "Reporting": "reporting",
+        "Data modeling": "data modelling",
+        "Analytics": "analytics"
+      },
+      "requested_skills": {
+        "SQL": "SQL",
+        "Power BI": "Power BI",
+        "Data modeling": "data modelling"
+      }
+    },
+    "5987233012": {
+      "id": "5987233012",
+      "title": "Sr. Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Time Hack Consulting",
+      "posted": "2026-12-03",
+      "age": 10,
+      "url": "https://www.adzuna.in/details/5987233012",
+      "source_created": "2026-12-03T09:40:21Z",
+      "timestamp_ahead": false,
+      "low": 1200000.0,
+      "high": 2000000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Reporting": "reporting",
+        "Expected credit loss (ecl)": "Expected Credit Loss (ECL)",
+        "Ind as 109": "Ind AS 109",
+        "Documentation": "documentation",
+        "Portfolio reports": "portfolio reports"
+      },
+      "requested_skills": {
+        "Expected credit loss (ecl)": "Expected Credit Loss (ECL)",
+        "Ind as 109": "Ind AS 109"
+      }
+    },
+    "5988869393": {
+      "id": "5988869393",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Eurofins GSC IT DC",
+      "posted": "2026-12-04",
+      "age": 9,
+      "url": "https://www.adzuna.in/details/5988869393",
+      "source_created": "2026-12-04T07:24:41Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Business intelligence": "Business Intelligence",
+        "Data analytics": "Data Analytics",
+        "AI": "AI",
+        "Application development": "Application Development",
+        "Intelligent automation": "Intelligent Automation",
+        "Artificial intelligence": "Artificial Intelligence"
+      },
+      "requested_skills": {
+        "Data analytics": "Data Analytics",
+        "Artificial intelligence": "Artificial Intelligence"
+      }
+    },
+    "5996252513": {
+      "id": "5996252513",
+      "title": "Data Analyst II",
+      "location": "Bangalore, Karnataka",
+      "employer": "MiQ",
+      "posted": "2026-12-09",
+      "age": 4,
+      "url": "https://www.adzuna.in/details/5996252513",
+      "source_created": "2026-12-09T22:13:58Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data science": "data science"
+      },
+      "requested_skills": {
+        "Data science": "data science"
+      }
+    },
+    "5997996462": {
+      "id": "5997996462",
+      "title": "Senior Data Analyst",
+      "location": "Richmond Town, Bangalore",
+      "employer": "Scripbox",
+      "posted": "2026-12-10",
+      "age": 3,
+      "url": "https://www.adzuna.in/details/5997996462",
+      "source_created": "2026-12-10T20:50:04Z",
+      "timestamp_ahead": false,
+      "low": 1100000.0,
+      "high": 1800000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data pipelines": "data pipelines",
+        "Dashboards": "dashboards"
+      },
+      "requested_skills": {
+        "Data pipelines": "data pipelines",
+        "Dashboards": "dashboards"
+      }
+    },
+    "5991319463": {
+      "id": "5991319463",
+      "title": "Data Analyst- Finance",
+      "location": "Bangalore, Karnataka",
+      "employer": "Paytm",
+      "posted": "2026-12-05",
+      "age": 8,
+      "url": "https://www.adzuna.in/details/5991319463",
+      "source_created": "2026-12-05T22:11:21Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Analyze financial data": "analyze financial data"
+      },
+      "requested_skills": {
+        "Analyze financial data": "analyze financial data"
+      }
+    },
+    "5986177203": {
+      "id": "5986177203",
+      "title": "(Senior) Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Euromonitor",
+      "posted": "2026-12-02",
+      "age": 11,
+      "url": "https://www.adzuna.in/details/5986177203",
+      "source_created": "2026-12-02T18:18:10Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data analytics": "data analytics",
+        "Research": "research"
+      },
+      "requested_skills": {
+        "Data analytics": "data analytics",
+        "Research": "research"
+      }
+    },
+    "5970531286": {
+      "id": "5970531286",
+      "title": "Senior Data Analyst",
+      "location": "Indiranagar, Bangalore",
+      "employer": "Noora Health",
+      "posted": "2026-11-18",
+      "age": 25,
+      "url": "https://www.adzuna.in/details/5970531286",
+      "source_created": "2026-11-18T22:11:44Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5994548741": {
+      "id": "5994548741",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "7-Eleven Global Solution Center – India",
+      "posted": "2026-12-08",
+      "age": 5,
+      "url": "https://www.adzuna.in/details/5994548741",
+      "source_created": "2026-12-08T18:22:15Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5973111570": {
+      "id": "5973111570",
+      "title": "AI Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Rockwell Automation",
+      "posted": "2026-11-20",
+      "age": 23,
+      "url": "https://www.adzuna.in/details/5973111570",
+      "source_created": "2026-11-20T22:34:58Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5990723811": {
+      "id": "5990723811",
+      "title": "Senior Data Analyst",
+      "location": "Ramakrishna Hegde Nagar, Bangalore",
+      "employer": "Epsilon",
+      "posted": "2026-12-05",
+      "age": 8,
+      "url": "https://www.adzuna.in/details/5990723811",
+      "source_created": "2026-12-05T12:41:12Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5996926719": {
+      "id": "5996926719",
+      "title": "Lead, Digital Governance and IT Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Schneider Electric",
+      "posted": "2026-12-10",
+      "age": 3,
+      "url": "https://www.adzuna.in/details/5996926719",
+      "source_created": "2026-12-10T09:55:36Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Reporting": "Reporting",
+        "Portfolio governance": "Portfolio Governance",
+        "Process compliance": "Process Compliance",
+        "Analytics": "Analytics",
+        "It portfolio management": "IT Portfolio Management"
+      },
+      "requested_skills": {}
+    },
+    "5993508417": {
+      "id": "5993508417",
+      "title": "Data Analyst-IDI-CSR COE",
+      "location": "Bangalore, Karnataka",
+      "employer": "Sattva Consulting",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.in/details/5993508417",
+      "source_created": "2026-12-07T22:08:56Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    },
+    "5993356835": {
+      "id": "5993356835",
+      "title": "Senior Data Analyst, Ingredients (6 Months Fixed Contract)",
+      "location": "Bangalore, Karnataka",
+      "employer": "Euromonitor",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.in/details/5993356835",
+      "source_created": "2026-12-07T18:20:57Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Data analytics": "data analytics",
+        "Research": "research"
+      },
+      "requested_skills": {}
+    },
+    "5988869388": {
+      "id": "5988869388",
+      "title": "BI/Data Analyst - Power Platform",
+      "location": "Bangalore, Karnataka",
+      "employer": "Eurofins GSC IT DC",
+      "posted": "2026-12-04",
+      "age": 9,
+      "url": "https://www.adzuna.in/details/5988869388",
+      "source_created": "2026-12-04T07:24:41Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {
+        "Business intelligence": "Business Intelligence",
+        "Data analytics": "Data Analytics",
+        "AI": "AI",
+        "Application development": "Application Development",
+        "Intelligent automation": "Intelligent Automation",
+        "Power platform": "Power Platform"
+      },
+      "requested_skills": {}
+    },
+    "5987462482": {
+      "id": "5987462482",
+      "title": "Senior Data Analyst",
+      "location": "Bangalore, Karnataka",
+      "employer": "Target",
+      "posted": "2026-12-03",
+      "age": 10,
+      "url": "https://www.adzuna.in/details/5987462482",
+      "source_created": "2026-12-03T12:43:48Z",
+      "timestamp_ahead": false,
+      "low": null,
+      "high": null,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "INR",
+      "skill_mentions": {},
+      "requested_skills": {}
+    }
+  }
+}

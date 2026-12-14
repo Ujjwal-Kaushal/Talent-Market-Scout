@@ -1,0 +1,3880 @@
+{
+  "requested_skills": [
+    {
+      "name": "C/c++",
+      "support": 3,
+      "ids": [
+        "5989975507",
+        "5989978241",
+        "5993735106"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Linux",
+      "support": 3,
+      "ids": [
+        "5989978241",
+        "5993735106",
+        "5994422570"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Python",
+      "support": 3,
+      "ids": [
+        "5989975507",
+        "5989978241",
+        "5993735106"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "4g lte",
+      "support": 2,
+      "ids": [
+        "5989975507",
+        "5993735106"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "5g nr",
+      "support": 2,
+      "ids": [
+        "5989975507",
+        "5993735106"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Ai tools",
+      "support": 2,
+      "ids": [
+        "6001439415",
+        "6002542882"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Appian platform",
+      "support": 2,
+      "ids": [
+        "6002708715",
+        "6002709254"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "C++",
+      "support": 2,
+      "ids": [
+        "5988076392",
+        "5994422570"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Java",
+      "support": 2,
+      "ids": [
+        "5996234281",
+        "6002705421"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "3gpp protocol stack",
+      "support": 1,
+      "ids": [
+        "5989975507"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Angular",
+      "support": 1,
+      "ids": [
+        "6002705421"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "APIs",
+      "support": 1,
+      "ids": [
+        "6002289368"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Backend",
+      "support": 1,
+      "ids": [
+        "5983861164"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Capacity optimizations",
+      "support": 1,
+      "ids": [
+        "6001449718"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Capacity planning",
+      "support": 1,
+      "ids": [
+        "6001449679"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Cloud infrastructure",
+      "support": 1,
+      "ids": [
+        "6001449695"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Cloud services",
+      "support": 1,
+      "ids": [
+        "6001449943"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Debugging",
+      "support": 1,
+      "ids": [
+        "6001449718"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Distributed systems",
+      "support": 1,
+      "ids": [
+        "6001449695"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Elasticsearch",
+      "support": 1,
+      "ids": [
+        "5993502929"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Embedded software",
+      "support": 1,
+      "ids": [
+        "6001423456"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Evaluating ai",
+      "support": 1,
+      "ids": [
+        "6001449944"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Full-stack",
+      "support": 1,
+      "ids": [
+        "6002289368"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Google cloud platform",
+      "support": 1,
+      "ids": [
+        "5998555187"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Infrastructure as code",
+      "support": 1,
+      "ids": [
+        "5983861431"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Kubernetes operators",
+      "support": 1,
+      "ids": [
+        "6002289368"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Lucene",
+      "support": 1,
+      "ids": [
+        "5993502929"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Machine learning",
+      "support": 1,
+      "ids": [
+        "5988076392"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Micro front-end",
+      "support": 1,
+      "ids": [
+        "5983861164"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Mobile development",
+      "support": 1,
+      "ids": [
+        "6002350218"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Observability",
+      "support": 1,
+      "ids": [
+        "6001449679"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Platform engineering",
+      "support": 1,
+      "ids": [
+        "6001449695"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Platform infrastructure",
+      "support": 1,
+      "ids": [
+        "5983862005"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Provisioning systems",
+      "support": 1,
+      "ids": [
+        "5983861431"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Real-time audio algorithms",
+      "support": 1,
+      "ids": [
+        "6001209512"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Rust",
+      "support": 1,
+      "ids": [
+        "5994422570"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Schneider electric ecostruxure building operation system",
+      "support": 1,
+      "ids": [
+        "6003005635"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Siemens building automation system",
+      "support": 1,
+      "ids": [
+        "6003005635"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "SQL",
+      "support": 1,
+      "ids": [
+        "6002289368"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Tridium niagara",
+      "support": 1,
+      "ids": [
+        "6003005635"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "TypeScript",
+      "support": 1,
+      "ids": [
+        "5975947797"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Ui/ux",
+      "support": 1,
+      "ids": [
+        "5983861164"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Vector similarity search",
+      "support": 1,
+      "ids": [
+        "5993502929"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Web",
+      "support": 1,
+      "ids": [
+        "5983861164"
+      ],
+      "confidence": "Low"
+    },
+    {
+      "name": "Wireless communication systems",
+      "support": 1,
+      "ids": [
+        "5989975507"
+      ],
+      "confidence": "Low"
+    }
+  ],
+  "compensation": {
+    "count": 13,
+    "p25": 144350.0,
+    "median": 169050.0,
+    "p75": 188000.0,
+    "caveat": ""
+  },
+  "summary": "Found 61 matching ads for Software Engineer in Austin, Texas, United States over 30 days. 13 disclose pay and 13 have usable pay figures. C/c++ was among the most requested skills.",
+  "insights": [
+    {
+      "category": "Demand",
+      "finding": "61 matching ad records over 30 days",
+      "confidence": "High",
+      "support": 61,
+      "denominator": 61,
+      "ids": [
+        "5975947797",
+        "5977900144",
+        "5983861164",
+        "5983861431",
+        "5983862005",
+        "5988076392",
+        "5988225894",
+        "5989973342",
+        "5989975507",
+        "5989978241",
+        "5993502129",
+        "5993502432",
+        "5993502878",
+        "5993502929",
+        "5993502930",
+        "5993502952",
+        "5993735106",
+        "5994422570",
+        "5994772126",
+        "5994772344",
+        "5996233668",
+        "5996234281",
+        "5996272946",
+        "5996272974",
+        "5998555187",
+        "6001012042",
+        "6001140569",
+        "6001190820",
+        "6001194900",
+        "6001209512",
+        "6001303317",
+        "6001338468",
+        "6001359358",
+        "6001423456",
+        "6001430944",
+        "6001433401",
+        "6001439415",
+        "6001443778",
+        "6001449624",
+        "6001449679",
+        "6001449695",
+        "6001449718",
+        "6001449943",
+        "6001449944",
+        "6002285511",
+        "6002289368",
+        "6002350218",
+        "6002442420",
+        "6002443309",
+        "6002542882",
+        "6002705421",
+        "6002707984",
+        "6002708715",
+        "6002709028",
+        "6002709246",
+        "6002709254",
+        "6002718407",
+        "6002718582",
+        "6002718616",
+        "6002718685",
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Demand",
+      "finding": "51 posted in the last week",
+      "confidence": "High",
+      "support": 51,
+      "denominator": 61,
+      "ids": [
+        "5993502129",
+        "5993502432",
+        "5993502878",
+        "5993502929",
+        "5993502930",
+        "5993502952",
+        "5993735106",
+        "5994422570",
+        "5994772126",
+        "5994772344",
+        "5996233668",
+        "5996234281",
+        "5996272946",
+        "5996272974",
+        "5998555187",
+        "6001012042",
+        "6001140569",
+        "6001190820",
+        "6001194900",
+        "6001209512",
+        "6001303317",
+        "6001338468",
+        "6001359358",
+        "6001423456",
+        "6001430944",
+        "6001433401",
+        "6001439415",
+        "6001443778",
+        "6001449624",
+        "6001449679",
+        "6001449695",
+        "6001449718",
+        "6001449943",
+        "6001449944",
+        "6002285511",
+        "6002289368",
+        "6002350218",
+        "6002442420",
+        "6002443309",
+        "6002542882",
+        "6002705421",
+        "6002707984",
+        "6002708715",
+        "6002709028",
+        "6002709246",
+        "6002709254",
+        "6002718407",
+        "6002718582",
+        "6002718616",
+        "6002718685",
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Demand",
+      "finding": "61 posted in the last 30 days",
+      "confidence": "High",
+      "support": 61,
+      "denominator": 61,
+      "ids": [
+        "5975947797",
+        "5977900144",
+        "5983861164",
+        "5983861431",
+        "5983862005",
+        "5988076392",
+        "5988225894",
+        "5989973342",
+        "5989975507",
+        "5989978241",
+        "5993502129",
+        "5993502432",
+        "5993502878",
+        "5993502929",
+        "5993502930",
+        "5993502952",
+        "5993735106",
+        "5994422570",
+        "5994772126",
+        "5994772344",
+        "5996233668",
+        "5996234281",
+        "5996272946",
+        "5996272974",
+        "5998555187",
+        "6001012042",
+        "6001140569",
+        "6001190820",
+        "6001194900",
+        "6001209512",
+        "6001303317",
+        "6001338468",
+        "6001359358",
+        "6001423456",
+        "6001430944",
+        "6001433401",
+        "6001439415",
+        "6001443778",
+        "6001449624",
+        "6001449679",
+        "6001449695",
+        "6001449718",
+        "6001449943",
+        "6001449944",
+        "6002285511",
+        "6002289368",
+        "6002350218",
+        "6002442420",
+        "6002443309",
+        "6002542882",
+        "6002705421",
+        "6002707984",
+        "6002708715",
+        "6002709028",
+        "6002709246",
+        "6002709254",
+        "6002718407",
+        "6002718582",
+        "6002718616",
+        "6002718685",
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Oracle posted 14 ads",
+      "confidence": "Medium",
+      "support": 14,
+      "denominator": 61,
+      "ids": [
+        "6001012042",
+        "6001140569",
+        "6001338468",
+        "6001359358",
+        "6001449624",
+        "6001449679",
+        "6001449695",
+        "6001449718",
+        "6001449943",
+        "6001449944",
+        "6002718407",
+        "6002718582",
+        "6002718616",
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Elastic posted 6 ads",
+      "confidence": "Low",
+      "support": 6,
+      "denominator": 61,
+      "ids": [
+        "5993502129",
+        "5993502432",
+        "5993502878",
+        "5993502929",
+        "5993502930",
+        "5993502952"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Deloitte posted 5 ads",
+      "confidence": "Low",
+      "support": 5,
+      "denominator": 61,
+      "ids": [
+        "6001433401",
+        "6002708715",
+        "6002709028",
+        "6002709246",
+        "6002709254"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "Amazon posted 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "6001303317",
+        "6001423456",
+        "6002350218"
+      ]
+    },
+    {
+      "category": "Employers",
+      "finding": "IBM posted 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5996272946",
+        "5996272974",
+        "6001443778"
+      ]
+    },
+    {
+      "category": "Compensation",
+      "finding": "21.3% disclosed pay",
+      "confidence": "Medium",
+      "support": 13,
+      "denominator": 61,
+      "ids": [
+        "5975947797",
+        "5994422570",
+        "5996272946",
+        "5996272974",
+        "6001012042",
+        "6001140569",
+        "6001190820",
+        "6001303317",
+        "6001338468",
+        "6001359358",
+        "6001423456",
+        "6002285511",
+        "6002350218"
+      ]
+    },
+    {
+      "category": "Compensation",
+      "finding": "13 ads supplied usable pay figures",
+      "confidence": "Medium",
+      "support": 13,
+      "denominator": 61,
+      "ids": [
+        "5975947797",
+        "5994422570",
+        "5996272946",
+        "5996272974",
+        "6001012042",
+        "6001140569",
+        "6001190820",
+        "6001303317",
+        "6001338468",
+        "6001359358",
+        "6001423456",
+        "6002285511",
+        "6002350218"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "C++ mentioned in 5 ads",
+      "confidence": "Low",
+      "support": 5,
+      "denominator": 61,
+      "ids": [
+        "5988076392",
+        "5989975507",
+        "5989978241",
+        "5993735106",
+        "5994422570"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Generative AI mentioned in 5 ads",
+      "confidence": "Low",
+      "support": 5,
+      "denominator": 61,
+      "ids": [
+        "6001433401",
+        "6001449943",
+        "6002442420",
+        "6002709028",
+        "6002709246"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Cloud services mentioned in 4 ads",
+      "confidence": "Low",
+      "support": 4,
+      "denominator": 61,
+      "ids": [
+        "6001140569",
+        "6001449624",
+        "6001449943",
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Cloud-native mentioned in 4 ads",
+      "confidence": "Low",
+      "support": 4,
+      "denominator": 61,
+      "ids": [
+        "5996272946",
+        "5996272974",
+        "5998555187",
+        "6001443778"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Debugging mentioned in 4 ads",
+      "confidence": "Low",
+      "support": 4,
+      "denominator": 61,
+      "ids": [
+        "6001012042",
+        "6001338468",
+        "6001359358",
+        "6001449718"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Search ai mentioned in 4 ads",
+      "confidence": "Low",
+      "support": 4,
+      "denominator": 61,
+      "ids": [
+        "5993502129",
+        "5993502878",
+        "5993502930",
+        "5993502952"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Unstructured data mentioned in 4 ads",
+      "confidence": "Low",
+      "support": 4,
+      "denominator": 61,
+      "ids": [
+        "5993502129",
+        "5993502878",
+        "5993502930",
+        "5993502952"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Advanced analytics mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "6001433401",
+        "6002709028",
+        "6002709246"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai tools mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "6001439415",
+        "6002542882",
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai-powered mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5996272946",
+        "5996272974",
+        "6001443778"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "C/c++ mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5989975507",
+        "5989978241",
+        "5993735106"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Linux mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5989978241",
+        "5993735106",
+        "5994422570"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Python mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5989975507",
+        "5989978241",
+        "5993735106"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Qa mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "6001012042",
+        "6001338468",
+        "6001359358"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Software architecture mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "6001012042",
+        "6001338468",
+        "6001359358"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Wireless communication systems mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5989975507",
+        "5989978241",
+        "5993735106"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Wireless software engineer mentioned in 3 ads",
+      "confidence": "Low",
+      "support": 3,
+      "denominator": 61,
+      "ids": [
+        "5989975507",
+        "5989978241",
+        "5993735106"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "4g lte mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5989975507",
+        "5993735106"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "5g nr mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5989975507",
+        "5993735106"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai-native engineering mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6001439415",
+        "6002542882"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Algorithms mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5994422570",
+        "6001209512"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "APIs mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6002289368",
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Appian platform mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6002708715",
+        "6002709254"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Application software engineer mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6002718616",
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Distributed systems mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6001449695",
+        "6002707984"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Elasticsearch mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5993502432",
+        "5993502929"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Infrastructure mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6001190820",
+        "6002285511"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Java mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5996234281",
+        "6002705421"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Lucene mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5993502432",
+        "5993502929"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Machine learning mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5977900144",
+        "5988076392"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Oci mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6002443309",
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Oracle cloud infrastructure mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6002443309",
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Performance tuning mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5993502930",
+        "5993502952"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Platform engineering mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6001449695",
+        "6001449943"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Principal software engineer mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5993502432",
+        "5994422570"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Reporting mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6001303317",
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "SDLC mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "6001430944",
+        "6001449695"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Senior software engineer mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5988225894",
+        "5996272946"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Staff software engineer mentioned in 2 ads",
+      "confidence": "Low",
+      "support": 2,
+      "denominator": 61,
+      "ids": [
+        "5996233668",
+        "5996272974"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "3gpp protocol stack mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989975507"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Agentic AI mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001303317"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Agentic delivery software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002709246"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "AI mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983862005"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai compute scheduling mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002442420"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai platforms mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449944"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai systems mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5988225894"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai trainer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5977900144"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai transformation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ai-native platform mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002707984"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Analytics mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Angular mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002705421"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Apache iceberg mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Appian architect mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002709254"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Application architecture mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449944"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Application development mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449695"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Architect software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5994772344"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Automation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Autonomous systems mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002442420"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "AWS mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001190820"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Back-end mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5977900144"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Backend mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861164"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Building automation system programmer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Capacity optimizations mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449718"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Capacity planning mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449679"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Clinical ai product mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Cloud infrastructure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449695"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Cloud-native technologies mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449943"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Code mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Computer science mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5975947797"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Core infrastructure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449624"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data infrastructure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5988225894"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data movement mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5988225894"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data science mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Data structure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5994422570"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Developer tooling mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449718"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Devops mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5977900144"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Digital products mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001433401"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Distributed services mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449718"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Documentation mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001194900"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ehr workflows mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Embedded audio mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001209512"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Embedded software mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001423456"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Engineering intelligence solutions mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001430944"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Enterprise integration hub mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5998555187"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Evaluating ai mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449944"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Event-driven integration mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5998555187"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Front-end mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5977900144"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Full stack developer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Full stack software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5977900144"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Full-stack mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Full-stack architecture mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5975947797"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Google Cloud mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5998555187"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Google cloud platform mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5998555187"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Gpu mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002442420"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "High frequency trading mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5988076392"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "High-performance computing mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002442420"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Infrastructure as code mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861431"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Integration frameworks mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449718"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Integration services mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449695"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Integrations mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Java software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5996234281"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Kubernetes mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Kubernetes operators mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Layer 1 (phy) mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989978241"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Layer 2 (mac/rlc/pdcp) mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989978241"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Layer 3 (rrc/nas) mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989978241"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Lead appian software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002708715"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Lead software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002709028"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Logistics systems mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002350218"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Micro front-end mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861164"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Middleware patterns mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449679"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Mobile developer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002709028"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Mobile development mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002350218"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Observability mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001449679"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Observability platform mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989973342"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Oci logging and monitoring mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989973342"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "On-prem systems mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002285511"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Platform infrastructure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983862005"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Platform software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718582"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Predictive analytics mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002350218"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Principal platform software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989973342"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Programming mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001194900"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Protocol stacks mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5989978241"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Provisioning systems mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861431"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Real-time audio algorithms mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001209512"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Rust mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5994422570"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Saas infrastructure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861164"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Scalable technology solutions mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5996234281"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Schneider electric ecostruxure building operation system mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Secure compute mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5996272946"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Security controls mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001190820"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Senior staff software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5994772126"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Siemens building automation system mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Software development mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5975947797"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "SQL mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Sr. software engineer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002707984"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Storage engine mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5993502129"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Technical design mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718685"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Technical program management mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002718407"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Testing mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6001194900"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Trading infrastructure mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5988076392"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Tridium niagara mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6003005635"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Trino mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "TypeScript mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5975947797"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Typescript developer mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5975947797"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ui mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002705421"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Ui/ux mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861164"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Vector search mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5993502878"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Vector similarity search mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5993502929"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Web mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "5983861164"
+      ]
+    },
+    {
+      "category": "Skills",
+      "finding": "Web interfaces mentioned in 1 ad",
+      "confidence": "Low",
+      "support": 1,
+      "denominator": 61,
+      "ids": [
+        "6002289368"
+      ]
+    }
+  ],
+  "recommendations": {
+    "title": "Software Engineer",
+    "annual_band": [
+      144350.0,
+      188000.0
+    ],
+    "skills": [
+      "C/c++",
+      "Linux",
+      "Python",
+      "4g lte",
+      "5g nr"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "61 ads from 29 known employers over 30 days, 51 in the last 7 days.",
+    "explanation": "At least 40 ads in 30 days, 15 or more employers and at least half the ads posted in the last week suggest strong competition. This is a sample of advertisements. Candidate availability was not measured."
+  },
+  "run_notes": {
+    "date_coverage": "Posting dates in this sample: 2026-11-23 to 2026-12-13 (11 distinct dates in a 30-day search). Sampled by date and relevance. Counts do not cover every vacancy.",
+    "source": "The Adzuna API (https://www.adzuna.co.uk/)",
+    "retrieved": "2026-12-14T06:54:48.599807+00:00",
+    "request": "Engineer, Texas",
+    "currency": "USD",
+    "exchanges": [
+      {
+        "questions": [
+          "Which specific role are you hiring for?",
+          "Which city or region? You can also specify a statewide search."
+        ],
+        "answers": [
+          "Software Engineer",
+          "Austin, Texas, USA"
+        ]
+      }
+    ],
+    "plan_review": "No approval requested.",
+    "plans": [
+      {
+        "variants": [
+          "Software Engineer",
+          "Software Developer",
+          "Software Development Engineer"
+        ],
+        "location": "Austin, Texas",
+        "country": "us",
+        "days": 30,
+        "target": 50,
+        "expand_dates": true
+      }
+    ],
+    "attempts": [
+      {
+        "query": "Software Engineer",
+        "page": 1,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 10,
+        "fetched": 25
+      },
+      {
+        "query": "Software Engineer",
+        "page": 1,
+        "order": "relevance",
+        "days": 30,
+        "attempt": 0,
+        "added": 25,
+        "fetched": 25
+      },
+      {
+        "query": "Software Engineer",
+        "page": 2,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 4,
+        "fetched": 25
+      },
+      {
+        "query": "Software Engineer",
+        "page": 3,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 10,
+        "fetched": 25
+      },
+      {
+        "query": "Software Engineer",
+        "page": 4,
+        "order": "date",
+        "days": 30,
+        "attempt": 0,
+        "added": 12,
+        "fetched": 25
+      }
+    ],
+    "rounds": [
+      {
+        "attempt": 0,
+        "queries": [
+          "Software Engineer"
+        ],
+        "days": 30,
+        "fetched": 125,
+        "added": 61,
+        "total": 61,
+        "failed": false
+      }
+    ],
+    "target": 50,
+    "relevant": 61,
+    "analysed": 61,
+    "skill_matches": 61,
+    "keyword_only": 0,
+    "retries": 0,
+    "stop_reason": "The search reached its target.",
+    "assumptions": [
+      "Counts cover unique matching ads in the search sample. Job snippets may omit skills.",
+      "Hiring competition is estimated from demand. Candidate supply is unknown.",
+      "Pay is compared in USD per year using range midpoints. Predicted and unverified pay are excluded.",
+      "The recommended band uses the middle 50% of at least five comparable postings."
+    ],
+    "warnings": []
+  },
+  "evidence": {
+    "6003005635": {
+      "id": "6003005635",
+      "title": "Building Automation Engineer II, Software",
+      "location": "Travis Heights, Travis County",
+      "employer": "Schneider Electric",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6003005635",
+      "source_created": "2026-12-13T20:21:57Z",
+      "timestamp_ahead": false,
+      "low": 110237.2,
+      "high": 110237.2,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Building automation system programmer": "building automation system programmer",
+        "Tridium niagara": "Tridium Niagara",
+        "Schneider electric ecostruxure building operation system": "Schneider Electric Ecostruxure Building operation system",
+        "Siemens building automation system": "Siemens Building automation system"
+      },
+      "requested_skills": {
+        "Tridium niagara": "Tridium Niagara",
+        "Schneider electric ecostruxure building operation system": "Schneider Electric Ecostruxure Building operation system",
+        "Siemens building automation system": "Siemens Building automation system"
+      }
+    },
+    "6002718685": {
+      "id": "6002718685",
+      "title": "Principal Application Software Engineer (IC4) - Clinical AI Product, Oracle Health",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002718685",
+      "source_created": "2026-12-13T11:53:36Z",
+      "timestamp_ahead": false,
+      "low": 237171.16,
+      "high": 237171.16,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Application software engineer": "Application Software Engineer",
+        "Clinical ai product": "Clinical AI Product",
+        "Ehr workflows": "EHR workflows",
+        "Technical design": "technical design",
+        "APIs": "APIs",
+        "Integrations": "integrations",
+        "Cloud services": "cloud services",
+        "Oracle cloud infrastructure": "Oracle Cloud Infrastructure",
+        "Oci": "OCI",
+        "Code": "code"
+      },
+      "requested_skills": {}
+    },
+    "6002718616": {
+      "id": "6002718616",
+      "title": "Intern Conversion - Application Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002718616",
+      "source_created": "2026-12-13T11:53:33Z",
+      "timestamp_ahead": false,
+      "low": 95813.2,
+      "high": 95813.2,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Application software engineer": "Application Software Engineer"
+      },
+      "requested_skills": {}
+    },
+    "6002718582": {
+      "id": "6002718582",
+      "title": "Intern Conversion - Platform Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002718582",
+      "source_created": "2026-12-13T11:53:31Z",
+      "timestamp_ahead": false,
+      "low": 91489.35,
+      "high": 91489.35,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Platform software engineer": "Platform Software Engineer"
+      },
+      "requested_skills": {}
+    },
+    "6002718407": {
+      "id": "6002718407",
+      "title": "Principal Platform Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002718407",
+      "source_created": "2026-12-13T11:53:24Z",
+      "timestamp_ahead": false,
+      "low": 174305.61,
+      "high": 174305.61,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Reporting": "reporting",
+        "Full stack developer": "Full Stack Developer",
+        "Software development": "software development",
+        "Technical program management": "technical program management",
+        "Data science": "data science",
+        "Analytics": "analytics",
+        "Automation": "automation",
+        "Ai transformation": "AI transformation",
+        "Ai tools": "AI tools"
+      },
+      "requested_skills": {}
+    },
+    "6002709254": {
+      "id": "6002709254",
+      "title": "Appian Architect - Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Deloitte",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002709254",
+      "source_created": "2026-12-13T11:44:13Z",
+      "timestamp_ahead": false,
+      "low": 165293.38,
+      "high": 165293.38,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Appian architect": "Appian Architect",
+        "Appian platform": "Appian platform"
+      },
+      "requested_skills": {
+        "Appian platform": "Appian platform"
+      }
+    },
+    "6002709246": {
+      "id": "6002709246",
+      "title": "Agentic Delivery Software Engineer III",
+      "location": "Tarrytown, Travis County",
+      "employer": "Deloitte",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002709246",
+      "source_created": "2026-12-13T11:44:13Z",
+      "timestamp_ahead": false,
+      "low": 184997.84,
+      "high": 184997.84,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Generative AI": "Generative AI",
+        "Agentic delivery software engineer": "Agentic Delivery Software Engineer",
+        "Advanced analytics": "advanced analytics"
+      },
+      "requested_skills": {}
+    },
+    "6002709028": {
+      "id": "6002709028",
+      "title": "Mobile Developer - Manager - Project, Lead Software Engineer II",
+      "location": "Tarrytown, Travis County",
+      "employer": "Deloitte",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002709028",
+      "source_created": "2026-12-13T11:44:02Z",
+      "timestamp_ahead": false,
+      "low": 164500.33,
+      "high": 164500.33,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Generative AI": "Generative AI",
+        "Mobile developer": "Mobile Developer",
+        "Lead software engineer": "Lead Software Engineer",
+        "Advanced analytics": "advanced analytics"
+      },
+      "requested_skills": {}
+    },
+    "6002708715": {
+      "id": "6002708715",
+      "title": "Lead Appian Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Deloitte",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002708715",
+      "source_created": "2026-12-13T11:43:39Z",
+      "timestamp_ahead": false,
+      "low": 152206.42,
+      "high": 152206.42,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Lead appian software engineer": "Lead Appian Software Engineer",
+        "Appian platform": "Appian platform"
+      },
+      "requested_skills": {
+        "Appian platform": "Appian platform"
+      }
+    },
+    "6002707984": {
+      "id": "6002707984",
+      "title": "Sr. Software Engineer, MarTech (Remote)",
+      "location": "Tarrytown, Travis County",
+      "employer": "CrowdStrike",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002707984",
+      "source_created": "2026-12-13T11:42:47Z",
+      "timestamp_ahead": false,
+      "low": 216680.78,
+      "high": 216680.78,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Distributed systems": "distributed systems",
+        "Sr. software engineer": "Sr. Software Engineer",
+        "Ai-native platform": "AI-native platform"
+      },
+      "requested_skills": {}
+    },
+    "5996272974": {
+      "id": "5996272974",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "location": "Austin, Travis County",
+      "employer": "IBM",
+      "posted": "2026-12-09",
+      "age": 4,
+      "url": "https://www.adzuna.com/land/ad/5996272974",
+      "source_created": "2026-12-09T12:05:45Z",
+      "timestamp_ahead": false,
+      "low": 161000.0,
+      "high": 299000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Staff software engineer": "Staff Software Engineer",
+        "Ai-powered": "AI-powered",
+        "Cloud-native": "cloud-native"
+      },
+      "requested_skills": {}
+    },
+    "5996272946": {
+      "id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "location": "Austin, Travis County",
+      "employer": "IBM",
+      "posted": "2026-12-09",
+      "age": 4,
+      "url": "https://www.adzuna.com/land/ad/5996272946",
+      "source_created": "2026-12-09T12:05:44Z",
+      "timestamp_ahead": false,
+      "low": 131000.0,
+      "high": 245000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Senior software engineer": "Senior Software Engineer",
+        "Secure compute": "Secure Compute",
+        "Ai-powered": "AI-powered",
+        "Cloud-native": "cloud-native"
+      },
+      "requested_skills": {}
+    },
+    "5975947797": {
+      "id": "5975947797",
+      "title": "Software Engineer",
+      "location": "Austin, Travis County",
+      "employer": "Jobot",
+      "posted": "2026-11-23",
+      "age": 21,
+      "url": "https://www.adzuna.com/land/ad/5975947797",
+      "source_created": "2026-11-23T03:56:45Z",
+      "timestamp_ahead": false,
+      "low": 120000.0,
+      "high": 150000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "TypeScript": "TypeScript",
+        "Software engineer": "Software Engineer",
+        "Typescript developer": "TypeScript Developer",
+        "Full-stack architecture": "Full-Stack Architecture",
+        "Computer science": "computer science"
+      },
+      "requested_skills": {
+        "TypeScript": "TypeScript"
+      }
+    },
+    "5977900144": {
+      "id": "5977900144",
+      "title": "Full Stack Software Engineer (part-time work from home) - AI Trainer",
+      "location": "Austin, Travis County",
+      "employer": "DataAnnotation",
+      "posted": "2026-11-25",
+      "age": 19,
+      "url": "https://www.adzuna.com/land/ad/5977900144",
+      "source_created": "2026-11-25T01:04:13Z",
+      "timestamp_ahead": false,
+      "low": 84626.0,
+      "high": 84626.0,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Machine learning": "machine learning",
+        "Full stack software engineer": "Full Stack Software Engineer",
+        "Ai trainer": "AI Trainer",
+        "Front-end": "front-end",
+        "Back-end": "back-end",
+        "Devops": "DevOps"
+      },
+      "requested_skills": {}
+    },
+    "5994772344": {
+      "id": "5994772344",
+      "title": "Architect Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Housecall Pro",
+      "posted": "2026-12-08",
+      "age": 5,
+      "url": "https://www.adzuna.com/land/ad/5994772344",
+      "source_created": "2026-12-08T11:16:01Z",
+      "timestamp_ahead": false,
+      "low": 178099.8,
+      "high": 178099.8,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Architect software engineer": "Architect Software Engineer"
+      },
+      "requested_skills": {}
+    },
+    "5996233668": {
+      "id": "5996233668",
+      "title": "Staff Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "dbt Labs",
+      "posted": "2026-12-09",
+      "age": 4,
+      "url": "https://www.adzuna.com/land/ad/5996233668",
+      "source_created": "2026-12-09T11:10:59Z",
+      "timestamp_ahead": false,
+      "low": 137461.94,
+      "high": 137461.94,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Staff software engineer": "Staff Software Engineer"
+      },
+      "requested_skills": {}
+    },
+    "5994422570": {
+      "id": "5994422570",
+      "title": "Principal Software Engineer",
+      "location": "Austin, Travis County",
+      "employer": "Jobot",
+      "posted": "2026-12-08",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5994422570",
+      "source_created": "2026-12-08T05:28:05Z",
+      "timestamp_ahead": false,
+      "low": 175000.0,
+      "high": 225000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "C++": "C++",
+        "Linux": "Linux",
+        "Algorithms": "Algorithms",
+        "Principal software engineer": "Principal Software Engineer",
+        "Data structure": "Data Structure",
+        "Rust": "Rust"
+      },
+      "requested_skills": {
+        "C++": "C++",
+        "Linux": "Linux",
+        "Rust": "Rust"
+      }
+    },
+    "5996234281": {
+      "id": "5996234281",
+      "title": "Java Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Charles Schwab",
+      "posted": "2026-12-09",
+      "age": 4,
+      "url": "https://www.adzuna.com/land/ad/5996234281",
+      "source_created": "2026-12-09T11:11:24Z",
+      "timestamp_ahead": false,
+      "low": 147700.62,
+      "high": 147700.62,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Java": "Java",
+        "Java software engineer": "Java Software Engineer",
+        "Scalable technology solutions": "scalable technology solutions"
+      },
+      "requested_skills": {
+        "Java": "Java"
+      }
+    },
+    "5994772126": {
+      "id": "5994772126",
+      "title": "Senior Staff Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Housecall Pro",
+      "posted": "2026-12-08",
+      "age": 5,
+      "url": "https://www.adzuna.com/land/ad/5994772126",
+      "source_created": "2026-12-08T11:15:53Z",
+      "timestamp_ahead": false,
+      "low": 204903.08,
+      "high": 204903.08,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Senior staff software engineer": "Senior Staff Software Engineer"
+      },
+      "requested_skills": {}
+    },
+    "5988225894": {
+      "id": "5988225894",
+      "title": "Senior Software Engineer, Orchestration",
+      "location": "Bee Cave, Travis County",
+      "employer": "dbt Labs",
+      "posted": "2026-12-03",
+      "age": 10,
+      "url": "https://www.adzuna.com/land/ad/5988225894",
+      "source_created": "2026-12-03T11:05:44Z",
+      "timestamp_ahead": false,
+      "low": 98256.67,
+      "high": 98256.67,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Senior software engineer": "Senior Software Engineer",
+        "Data infrastructure": "data infrastructure",
+        "Data movement": "data movement",
+        "Ai systems": "AI systems"
+      },
+      "requested_skills": {}
+    },
+    "5989975507": {
+      "id": "5989975507",
+      "title": "Wireless Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Congensys Corp.",
+      "posted": "2026-12-04",
+      "age": 9,
+      "url": "https://www.adzuna.com/land/ad/5989975507",
+      "source_created": "2026-12-04T15:16:59Z",
+      "timestamp_ahead": false,
+      "low": 96039.34,
+      "high": 96039.34,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "C++": "C++",
+        "Python": "Python",
+        "Wireless software engineer": "Wireless Software Engineer",
+        "Wireless communication systems": "wireless communication systems",
+        "4g lte": "4G LTE",
+        "5g nr": "5G NR",
+        "3gpp protocol stack": "3GPP protocol stack",
+        "C/c++": "C/C++"
+      },
+      "requested_skills": {
+        "Python": "Python",
+        "Wireless communication systems": "wireless communication systems",
+        "4g lte": "4G LTE",
+        "5g nr": "5G NR",
+        "3gpp protocol stack": "3GPP protocol stack",
+        "C/c++": "C/C++"
+      }
+    },
+    "5993735106": {
+      "id": "5993735106",
+      "title": "Wireless Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "SIGNin Solutions Inc.",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993735106",
+      "source_created": "2026-12-07T17:30:41Z",
+      "timestamp_ahead": false,
+      "low": 102684.19,
+      "high": 102684.19,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "C++": "C++",
+        "Linux": "Linux",
+        "Python": "Python",
+        "Wireless software engineer": "Wireless Software Engineer",
+        "Wireless communication systems": "wireless communication systems",
+        "C/c++": "C/C++",
+        "4g lte": "4G LTE",
+        "5g nr": "5G NR"
+      },
+      "requested_skills": {
+        "Linux": "Linux",
+        "Python": "Python",
+        "C/c++": "C/C++",
+        "4g lte": "4G LTE",
+        "5g nr": "5G NR"
+      }
+    },
+    "5989978241": {
+      "id": "5989978241",
+      "title": "Wireless Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Rapsys Technologies",
+      "posted": "2026-12-04",
+      "age": 9,
+      "url": "https://www.adzuna.com/land/ad/5989978241",
+      "source_created": "2026-12-04T15:18:07Z",
+      "timestamp_ahead": false,
+      "low": 133212.61,
+      "high": 133212.61,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "C++": "C++",
+        "Linux": "Linux",
+        "Python": "Python",
+        "Wireless software engineer": "Wireless Software Engineer",
+        "Wireless communication systems": "wireless communication systems",
+        "Protocol stacks": "protocol stacks",
+        "C/c++": "C/C++",
+        "Layer 1 (phy)": "Layer 1 (PHY)",
+        "Layer 2 (mac/rlc/pdcp)": "Layer 2 (MAC/RLC/PDCP)",
+        "Layer 3 (rrc/nas)": "Layer 3 (RRC/NAS)"
+      },
+      "requested_skills": {
+        "Linux": "Linux",
+        "Python": "Python",
+        "C/c++": "C/C++"
+      }
+    },
+    "5989973342": {
+      "id": "5989973342",
+      "title": "Principal Platform Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Oracle Corporation",
+      "posted": "2026-12-04",
+      "age": 9,
+      "url": "https://www.adzuna.com/land/ad/5989973342",
+      "source_created": "2026-12-04T15:16:09Z",
+      "timestamp_ahead": false,
+      "low": 169432.31,
+      "high": 169432.31,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Principal platform software engineer": "Principal Platform Software Engineer",
+        "Observability platform": "observability platform",
+        "Oci logging and monitoring": "OCI Logging and Monitoring"
+      },
+      "requested_skills": {}
+    },
+    "5993502432": {
+      "id": "5993502432",
+      "title": "Principal Software Engineer - Search Infra",
+      "location": "Bee Cave, Travis County",
+      "employer": "Elastic",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993502432",
+      "source_created": "2026-12-07T11:09:24Z",
+      "timestamp_ahead": false,
+      "low": 164913.6,
+      "high": 164913.6,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Principal software engineer": "Principal Software Engineer",
+        "Elasticsearch": "Elasticsearch",
+        "Lucene": "Lucene"
+      },
+      "requested_skills": {}
+    },
+    "5983861164": {
+      "id": "5983861164",
+      "title": "Senior Principal Software Engineer, Ruby",
+      "location": "Bee Cave, Travis County",
+      "employer": "Procore",
+      "posted": "2026-11-30",
+      "age": 13,
+      "url": "https://www.adzuna.com/land/ad/5983861164",
+      "source_created": "2026-11-30T22:48:25Z",
+      "timestamp_ahead": false,
+      "low": 223762.23,
+      "high": 223762.23,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Web": "web",
+        "Backend": "Backend",
+        "Ui/ux": "UI/UX",
+        "Micro front-end": "Micro Front-end",
+        "Saas infrastructure": "SaaS infrastructure"
+      },
+      "requested_skills": {
+        "Web": "web",
+        "Backend": "Backend",
+        "Ui/ux": "UI/UX",
+        "Micro front-end": "Micro Front-end"
+      }
+    },
+    "5983862005": {
+      "id": "5983862005",
+      "title": "Senior Software Engineer, AI Platform",
+      "location": "Bee Cave, Travis County",
+      "employer": "Procore",
+      "posted": "2026-11-30",
+      "age": 13,
+      "url": "https://www.adzuna.com/land/ad/5983862005",
+      "source_created": "2026-11-30T22:49:39Z",
+      "timestamp_ahead": false,
+      "low": 202331.12,
+      "high": 202331.12,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "AI": "AI",
+        "Platform infrastructure": "platform infrastructure"
+      },
+      "requested_skills": {
+        "Platform infrastructure": "platform infrastructure"
+      }
+    },
+    "5993502929": {
+      "id": "5993502929",
+      "title": "Principal Software Engineer - Vector Search",
+      "location": "Bee Cave, Travis County",
+      "employer": "Elastic",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993502929",
+      "source_created": "2026-12-07T11:09:40Z",
+      "timestamp_ahead": false,
+      "low": 126200.05,
+      "high": 126200.05,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Vector similarity search": "vector similarity search",
+        "Elasticsearch": "Elasticsearch",
+        "Lucene": "Lucene"
+      },
+      "requested_skills": {
+        "Vector similarity search": "vector similarity search",
+        "Elasticsearch": "Elasticsearch",
+        "Lucene": "Lucene"
+      }
+    },
+    "5983861431": {
+      "id": "5983861431",
+      "title": "Principal Software Engineer - Infrastructure Platform",
+      "location": "Bee Cave, Travis County",
+      "employer": "Procore",
+      "posted": "2026-11-30",
+      "age": 13,
+      "url": "https://www.adzuna.com/land/ad/5983861431",
+      "source_created": "2026-11-30T22:48:48Z",
+      "timestamp_ahead": false,
+      "low": 222582.08,
+      "high": 222582.08,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Infrastructure as code": "infrastructure as code",
+        "Provisioning systems": "provisioning systems"
+      },
+      "requested_skills": {
+        "Infrastructure as code": "infrastructure as code",
+        "Provisioning systems": "provisioning systems"
+      }
+    },
+    "5993502952": {
+      "id": "5993502952",
+      "title": "Senior Software Engineer - Performance Tuning",
+      "location": "Bee Cave, Travis County",
+      "employer": "Elastic",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993502952",
+      "source_created": "2026-12-07T11:09:41Z",
+      "timestamp_ahead": false,
+      "low": 162679.22,
+      "high": 162679.22,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Performance tuning": "Performance Tuning",
+        "Search ai": "Search AI",
+        "Unstructured data": "unstructured data"
+      },
+      "requested_skills": {}
+    },
+    "5993502930": {
+      "id": "5993502930",
+      "title": "Principal Software Engineer - Performance Tuning",
+      "location": "Bee Cave, Travis County",
+      "employer": "Elastic",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993502930",
+      "source_created": "2026-12-07T11:09:40Z",
+      "timestamp_ahead": false,
+      "low": 193661.53,
+      "high": 193661.53,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Performance tuning": "Performance Tuning",
+        "Search ai": "Search AI",
+        "Unstructured data": "unstructured data"
+      },
+      "requested_skills": {}
+    },
+    "5993502129": {
+      "id": "5993502129",
+      "title": "Principal Software Engineer - Storage Engine",
+      "location": "Bee Cave, Travis County",
+      "employer": "Elastic",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993502129",
+      "source_created": "2026-12-07T11:08:42Z",
+      "timestamp_ahead": false,
+      "low": 176047.38,
+      "high": 176047.38,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Storage engine": "Storage Engine",
+        "Search ai": "Search AI",
+        "Unstructured data": "unstructured data"
+      },
+      "requested_skills": {}
+    },
+    "5993502878": {
+      "id": "5993502878",
+      "title": "Senior Software Engineer - Vector Search",
+      "location": "Bee Cave, Travis County",
+      "employer": "Elastic",
+      "posted": "2026-12-07",
+      "age": 6,
+      "url": "https://www.adzuna.com/land/ad/5993502878",
+      "source_created": "2026-12-07T11:09:40Z",
+      "timestamp_ahead": false,
+      "low": 117713.63,
+      "high": 117713.63,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Vector search": "Vector Search",
+        "Search ai": "Search AI",
+        "Unstructured data": "unstructured data"
+      },
+      "requested_skills": {}
+    },
+    "5988076392": {
+      "id": "5988076392",
+      "title": "C++ Software Engineer- Global Market Maker",
+      "location": "Bee Cave, Travis County",
+      "employer": "Oxford Knight",
+      "posted": "2026-12-03",
+      "age": 10,
+      "url": "https://www.adzuna.com/land/ad/5988076392",
+      "source_created": "2026-12-03T08:30:41Z",
+      "timestamp_ahead": false,
+      "low": 219693.31,
+      "high": 219693.31,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "C++": "C++",
+        "Machine learning": "machine learning",
+        "High frequency trading": "high frequency trading",
+        "Trading infrastructure": "trading infrastructure"
+      },
+      "requested_skills": {
+        "C++": "C++",
+        "Machine learning": "machine learning"
+      }
+    },
+    "5998555187": {
+      "id": "5998555187",
+      "title": "Senior Integration Software Engineer",
+      "location": "Bee Cave, Travis County",
+      "employer": "Apex Systems",
+      "posted": "2026-12-10",
+      "age": 3,
+      "url": "https://www.adzuna.com/land/ad/5998555187",
+      "source_created": "2026-12-10T17:42:35Z",
+      "timestamp_ahead": false,
+      "low": 126806.4,
+      "high": 126806.4,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Google Cloud": "Google Cloud",
+        "Enterprise integration hub": "Enterprise Integration Hub",
+        "Google cloud platform": "Google Cloud Platform",
+        "Cloud-native": "cloud-native",
+        "Event-driven integration": "event-driven integration"
+      },
+      "requested_skills": {
+        "Google cloud platform": "Google Cloud Platform"
+      }
+    },
+    "6002705421": {
+      "id": "6002705421",
+      "title": "Angular UI/Java Software Engineer 6501062",
+      "location": "Tarrytown, Travis County",
+      "employer": "Accenture",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002705421",
+      "source_created": "2026-12-13T11:40:27Z",
+      "timestamp_ahead": false,
+      "low": 280786.28,
+      "high": 280786.28,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Java": "Java",
+        "Angular": "Angular",
+        "Ui": "UI"
+      },
+      "requested_skills": {
+        "Java": "Java",
+        "Angular": "Angular"
+      }
+    },
+    "6002542882": {
+      "id": "6002542882",
+      "title": "Associate Software Engineer",
+      "location": "Balcones, Travis County",
+      "employer": "Fortive",
+      "posted": "2026-12-13",
+      "age": 0,
+      "url": "https://www.adzuna.com/details/6002542882",
+      "source_created": "2026-12-13T08:15:34Z",
+      "timestamp_ahead": false,
+      "low": 121083.08,
+      "high": 121083.08,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Ai-native engineering": "AI-native engineering",
+        "Ai tools": "AI tools"
+      },
+      "requested_skills": {
+        "Ai tools": "AI tools"
+      }
+    },
+    "6002443309": {
+      "id": "6002443309",
+      "title": "Senior Platform Software Engineer",
+      "location": "Austin, Travis County",
+      "employer": "Oracle Corporation",
+      "posted": "2026-12-13",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6002443309",
+      "source_created": "2026-12-13T06:35:11Z",
+      "timestamp_ahead": false,
+      "low": 133983.81,
+      "high": 133983.81,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Oracle cloud infrastructure": "Oracle Cloud Infrastructure",
+        "Oci": "OCI"
+      },
+      "requested_skills": {}
+    },
+    "6002442420": {
+      "id": "6002442420",
+      "title": "Senior Software Engineer, AI Compute Scheduling",
+      "location": "Austin, Travis County",
+      "employer": "NVIDIA",
+      "posted": "2026-12-13",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6002442420",
+      "source_created": "2026-12-13T06:34:35Z",
+      "timestamp_ahead": false,
+      "low": 209600.44,
+      "high": 209600.44,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Generative AI": "generative AI",
+        "Ai compute scheduling": "AI Compute Scheduling",
+        "Gpu": "GPU",
+        "Autonomous systems": "autonomous systems",
+        "High-performance computing": "high-performance computing"
+      },
+      "requested_skills": {}
+    },
+    "6002350218": {
+      "id": "6002350218",
+      "title": "Software Development Engineer II, Amazon Flex, Last Mile - UTX",
+      "location": "Austin, Travis County",
+      "employer": "Amazon",
+      "posted": "2026-12-13",
+      "age": 1,
+      "url": "https://www.adzuna.com/land/ad/6002350218",
+      "source_created": "2026-12-13T05:27:38Z",
+      "timestamp_ahead": false,
+      "low": 143700.0,
+      "high": 194400.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Mobile development": "mobile development",
+        "Logistics systems": "logistics systems",
+        "Predictive analytics": "predictive analytics"
+      },
+      "requested_skills": {
+        "Mobile development": "mobile development"
+      }
+    },
+    "6002289368": {
+      "id": "6002289368",
+      "title": "Senior Software Engineer-Full Stack",
+      "location": "Austin, Travis County",
+      "employer": "Cloudera",
+      "posted": "2026-12-13",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6002289368",
+      "source_created": "2026-12-13T04:37:57Z",
+      "timestamp_ahead": false,
+      "low": 196724.02,
+      "high": 196724.02,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "SQL": "SQL",
+        "Kubernetes": "Kubernetes",
+        "Full-stack": "full-stack",
+        "Kubernetes operators": "Kubernetes operators",
+        "APIs": "APIs",
+        "Web interfaces": "web interfaces",
+        "Trino": "Trino",
+        "Apache iceberg": "Apache Iceberg"
+      },
+      "requested_skills": {
+        "SQL": "SQL",
+        "Full-stack": "full-stack",
+        "Kubernetes operators": "Kubernetes operators",
+        "APIs": "APIs"
+      }
+    },
+    "6002285511": {
+      "id": "6002285511",
+      "title": "Software Engineer, Infrastructure",
+      "location": "Austin, Travis County",
+      "employer": "Neuralink",
+      "posted": "2026-12-13",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6002285511",
+      "source_created": "2026-12-13T04:05:50Z",
+      "timestamp_ahead": false,
+      "low": 138000.0,
+      "high": 200000.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Infrastructure": "Infrastructure",
+        "On-prem systems": "on-prem systems"
+      },
+      "requested_skills": {}
+    },
+    "6001449944": {
+      "id": "6001449944",
+      "title": "Lead Principal Application Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001449944",
+      "source_created": "2026-12-12T11:54:07Z",
+      "timestamp_ahead": false,
+      "low": 218679.3,
+      "high": 218679.3,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Application architecture": "application architecture",
+        "Ai platforms": "AI platforms",
+        "Evaluating ai": "evaluating AI"
+      },
+      "requested_skills": {
+        "Evaluating ai": "evaluating AI"
+      }
+    },
+    "6001449943": {
+      "id": "6001449943",
+      "title": "Principal Platform Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001449943",
+      "source_created": "2026-12-12T11:54:07Z",
+      "timestamp_ahead": false,
+      "low": 275098.16,
+      "high": 275098.16,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Generative AI": "generative AI",
+        "Cloud-native technologies": "cloud-native technologies",
+        "Platform engineering": "platform engineering",
+        "Cloud services": "cloud services"
+      },
+      "requested_skills": {
+        "Cloud services": "cloud services"
+      }
+    },
+    "6001449718": {
+      "id": "6001449718",
+      "title": "Senior Platform Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001449718",
+      "source_created": "2026-12-12T11:53:58Z",
+      "timestamp_ahead": false,
+      "low": 133547.14,
+      "high": 133547.14,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Debugging": "debugging",
+        "Integration frameworks": "integration frameworks",
+        "Developer tooling": "developer tooling",
+        "Distributed services": "distributed services",
+        "Capacity optimizations": "capacity optimizations"
+      },
+      "requested_skills": {
+        "Debugging": "debugging",
+        "Capacity optimizations": "capacity optimizations"
+      }
+    },
+    "6001449695": {
+      "id": "6001449695",
+      "title": "Principal Application Software Engineer- Oracle Health",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001449695",
+      "source_created": "2026-12-12T11:53:58Z",
+      "timestamp_ahead": false,
+      "low": 197724.83,
+      "high": 197724.83,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "SDLC": "software development lifecycle",
+        "Distributed systems": "distributed systems",
+        "Platform engineering": "platform engineering",
+        "Cloud infrastructure": "cloud infrastructure",
+        "Application development": "application development",
+        "Integration services": "integration services"
+      },
+      "requested_skills": {
+        "Distributed systems": "distributed systems",
+        "Platform engineering": "platform engineering",
+        "Cloud infrastructure": "cloud infrastructure"
+      }
+    },
+    "6001449679": {
+      "id": "6001449679",
+      "title": "Principal Platform Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001449679",
+      "source_created": "2026-12-12T11:53:57Z",
+      "timestamp_ahead": false,
+      "low": 180224.62,
+      "high": 180224.62,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Middleware patterns": "middleware patterns",
+        "Observability": "observability",
+        "Capacity planning": "capacity planning"
+      },
+      "requested_skills": {
+        "Observability": "observability",
+        "Capacity planning": "capacity planning"
+      }
+    },
+    "6001449624": {
+      "id": "6001449624",
+      "title": "Senior Software Engineer, Core Infrastructure",
+      "location": "Tarrytown, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001449624",
+      "source_created": "2026-12-12T11:53:56Z",
+      "timestamp_ahead": false,
+      "low": 242481.5,
+      "high": 242481.5,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Core infrastructure": "Core Infrastructure",
+        "Cloud services": "cloud services"
+      },
+      "requested_skills": {}
+    },
+    "6001443778": {
+      "id": "6001443778",
+      "title": "Senior Software Engineer - Confluent, Product Security Access Management",
+      "location": "Tarrytown, Travis County",
+      "employer": "IBM",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001443778",
+      "source_created": "2026-12-12T11:50:25Z",
+      "timestamp_ahead": false,
+      "low": 233619.56,
+      "high": 233619.56,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Ai-powered": "AI-powered",
+        "Cloud-native": "cloud-native"
+      },
+      "requested_skills": {}
+    },
+    "6001439415": {
+      "id": "6001439415",
+      "title": "Associate Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Fortive Corporation",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001439415",
+      "source_created": "2026-12-12T11:47:20Z",
+      "timestamp_ahead": false,
+      "low": 124954.08,
+      "high": 124954.08,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Ai-native engineering": "AI-native engineering",
+        "Ai tools": "AI tools"
+      },
+      "requested_skills": {
+        "Ai tools": "AI tools"
+      }
+    },
+    "6001433401": {
+      "id": "6001433401",
+      "title": "GPS HST Software Engineer III",
+      "location": "Tarrytown, Travis County",
+      "employer": "Deloitte",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001433401",
+      "source_created": "2026-12-12T11:43:46Z",
+      "timestamp_ahead": false,
+      "low": 156676.56,
+      "high": 156676.56,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Generative AI": "Generative AI",
+        "Advanced analytics": "advanced analytics",
+        "Digital products": "digital products"
+      },
+      "requested_skills": {}
+    },
+    "6001430944": {
+      "id": "6001430944",
+      "title": "Sr. Software Engineer",
+      "location": "Tarrytown, Travis County",
+      "employer": "Cisco",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001430944",
+      "source_created": "2026-12-12T11:41:40Z",
+      "timestamp_ahead": false,
+      "low": 172446.16,
+      "high": 172446.16,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "SDLC": "SDLC",
+        "Engineering intelligence solutions": "engineering intelligence solutions"
+      },
+      "requested_skills": {}
+    },
+    "6001423456": {
+      "id": "6001423456",
+      "title": "Sr. Software Dev Engineer, Amazon Leo Customer Terminal Software",
+      "location": "Austin, Travis County",
+      "employer": "Amazon",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/land/ad/6001423456",
+      "source_created": "2026-12-12T11:22:17Z",
+      "timestamp_ahead": false,
+      "low": 168100.0,
+      "high": 227400.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Embedded software": "embedded software"
+      },
+      "requested_skills": {
+        "Embedded software": "embedded software"
+      }
+    },
+    "6001359358": {
+      "id": "6001359358",
+      "title": "Software Developer 2",
+      "location": "Austin, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001359358",
+      "source_created": "2026-12-12T10:10:50Z",
+      "timestamp_ahead": false,
+      "low": 124384.0,
+      "high": 158999.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Debugging": "debugging",
+        "Software architecture": "software architecture",
+        "Qa": "QA"
+      },
+      "requested_skills": {}
+    },
+    "6001338468": {
+      "id": "6001338468",
+      "title": "Software Developer 2",
+      "location": "Austin, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001338468",
+      "source_created": "2026-12-12T09:34:04Z",
+      "timestamp_ahead": false,
+      "low": 83000.0,
+      "high": 166100.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Debugging": "debugging",
+        "Software architecture": "software architecture",
+        "Qa": "QA"
+      },
+      "requested_skills": {}
+    },
+    "6001303317": {
+      "id": "6001303317",
+      "title": "Software Development Engineer, Measurement, Ad Tech, and Data Science (MADS)",
+      "location": "Austin, Travis County",
+      "employer": "Amazon",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/land/ad/6001303317",
+      "source_created": "2026-12-12T08:41:30Z",
+      "timestamp_ahead": false,
+      "low": 143700.0,
+      "high": 194400.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Agentic AI": "agentic AI",
+        "Reporting": "reporting"
+      },
+      "requested_skills": {}
+    },
+    "6001209512": {
+      "id": "6001209512",
+      "title": "Senior Audio Software Development Engineer",
+      "location": "Austin, Travis County",
+      "employer": "HP",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001209512",
+      "source_created": "2026-12-12T08:05:07Z",
+      "timestamp_ahead": false,
+      "low": 122698.5,
+      "high": 122698.5,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Algorithms": "algorithms",
+        "Real-time audio algorithms": "real-time audio algorithms",
+        "Embedded audio": "Embedded Audio"
+      },
+      "requested_skills": {
+        "Real-time audio algorithms": "real-time audio algorithms"
+      }
+    },
+    "6001194900": {
+      "id": "6001194900",
+      "title": "Principal Software Engineer",
+      "location": "Austin, Travis County",
+      "employer": "Care.com",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001194900",
+      "source_created": "2026-12-12T07:56:39Z",
+      "timestamp_ahead": false,
+      "low": 146641.23,
+      "high": 146641.23,
+      "disclosed": false,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Programming": "programming",
+        "Testing": "testing",
+        "Documentation": "documentation"
+      },
+      "requested_skills": {}
+    },
+    "6001190820": {
+      "id": "6001190820",
+      "title": "Software Development Engineer, Workshop Studio",
+      "location": "Austin, Travis County",
+      "employer": "Workshop Studio ",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/land/ad/6001190820",
+      "source_created": "2026-12-12T07:55:59Z",
+      "timestamp_ahead": false,
+      "low": 143700.0,
+      "high": 194400.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "AWS": "AWS",
+        "Infrastructure": "infrastructure",
+        "Security controls": "security controls"
+      },
+      "requested_skills": {}
+    },
+    "6001140569": {
+      "id": "6001140569",
+      "title": "Senior Software Engineer, Core Infrastructure",
+      "location": "Austin, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 1,
+      "url": "https://www.adzuna.com/details/6001140569",
+      "source_created": "2026-12-12T07:15:22Z",
+      "timestamp_ahead": false,
+      "low": 79200.0,
+      "high": 209500.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Cloud services": "cloud services"
+      },
+      "requested_skills": {}
+    },
+    "6001012042": {
+      "id": "6001012042",
+      "title": "Software Developer 3",
+      "location": "Austin, Travis County",
+      "employer": "Oracle",
+      "posted": "2026-12-12",
+      "age": 2,
+      "url": "https://www.adzuna.com/details/6001012042",
+      "source_created": "2026-12-12T05:35:34Z",
+      "timestamp_ahead": false,
+      "low": 96500.0,
+      "high": 209500.0,
+      "disclosed": true,
+      "period": "annual",
+      "currency": "USD",
+      "skill_mentions": {
+        "Debugging": "debugging",
+        "Software architecture": "software architecture",
+        "Qa": "QA"
+      },
+      "requested_skills": {}
+    }
+  }
+}
