@@ -56,16 +56,49 @@ button:disabled{opacity:.65;cursor:wait}
 #notice{color:#954323}
 details{margin:18px 0 45px}
 summary{cursor:pointer;font-weight:600}
-.skills-list{margin:12px 0 24px}
-.skills-list details{margin:0;border-bottom:1px solid #e1e8e2;padding:10px 0}
-.skills-list summary{overflow-wrap:anywhere}
-.skills-list li{margin:8px 0;overflow-wrap:anywhere}
+.skills-list{margin:20px 0 0;border:1px solid #dae2db;padding:16px;border-radius:12px}
+.skills-list>summary{color:#145b4e}
+.skill{margin:0;border-top:1px solid #e1e8e2}
+.skill summary{padding:11px 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere}
+.skill summary::-webkit-details-marker{display:none}
+.skill summary::after{content:'+';font-size:20px;color:#145b4e}
+.skill[open] summary::after{content:'−'}
+.skill summary:hover,.skill[open] summary{background:#f5f8f5;border-radius:8px}
+.skill summary>span:first-child{margin-right:auto;flex:1 1 130px}
+.skill ul{margin:0 0 12px;padding:0;list-style:none}
+.skill li{padding:10px 16px;border-left:3px solid #cae1d9;overflow-wrap:anywhere;background:#f7faf8;margin-top:6px;font-size:14px}
+.skill li small{display:block}
+#home{background:none;border:0;padding:0}
+#home:hover i{background:#206d5f}
+:focus-visible{outline:3px solid #675fce;outline-offset:3px}
+main:has(#output:not(:empty))>h1,main:has(#output:not(:empty))>h1+p{display:none}
+#output{overflow-wrap:anywhere}
+.report-title{font-size:clamp(24px,4vw,34px);line-height:1.2;margin-bottom:22px}
+.market{color:#41665d;font-weight:500}
+.recommendations{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 12px}
+.recommendations div{background:#f4f7f6;padding:16px;border-radius:12px}
+.recommendations div:last-child{grid-column:1/-1}
+.recommendations dt{font-weight:750;font-size:15px}
+.recommendations dd{margin:6px 0 0;font-size:17px;color:#28504a}
+.recommendations dd span{display:inline-block;padding:4px 10px;background:#e0eee6;margin:4px 6px 0 0;border-radius:8px;font-size:15px}
+.muted{font-size:14px}
+#output nav{padding-top:16px;border-top:1px solid #dae2db;gap:10px}
+#output nav .primary{margin-left:auto}
+@media(max-width:600px){
+ .recommendations{grid-template-columns:1fr}
+ .skill summary>span:first-child{flex-basis:100%}
+ .skill small{margin-right:auto}
+ #output nav button{width:100%}
+ .notes,.skills-list{padding:12px}
+ .range label,.range button{width:100%;justify-content:space-between}
+ .chapter{padding:10px 12px;font-size:18px}
+}
 nav{justify-content:flex-start} select{padding:7px}
 strong{font-size:24px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:600px){.line{gap:6px}header{padding:14px 0}h1{margin-top:30px}}
 </style></head>
-<body><header><b><i>◎</i>Talent Market Scout</b><span class="chip" id="mode">Connecting…</span></header>
+<body><header><button id="home" type="button" aria-label="Talent Market Scout home"><b><i aria-hidden="true">◎</i>Talent Market Scout</b></button><span class="chip" id="mode">Connecting…</span></header>
 <main>
 <h1>Explore a hiring market</h1>
 <p>Compare hiring demand, advertised pay and the skills employers ask for.</p>
@@ -87,7 +120,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}
 </main>
 <script>
 const $=id=>document.getElementById(id), out=$('output')
-let path
+let path, generation=0
 function add(parent,tag,text,cls=''){
  const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el
 }
@@ -99,10 +132,13 @@ async function api(url,data,method='POST'){
  return value
 }
 function reset(){
+ generation++
  sessionStorage.removeItem('run');sessionStorage.removeItem('previousRun')
  path=null;out.replaceChildren();$('notice').textContent=''
  $('entry').hidden=false;$('query').focus();$('query').select()
+ window.scrollTo(0,0)
 }
+$('home').onclick=reset
 function previous(){
  const old=sessionStorage.getItem('previousRun')
  if(!old)return
@@ -116,13 +152,15 @@ function field(form,label,value='',type='text'){
  input.type=type;input.value=value;input.required=true;return input
 }
 async function submit(url,data){
+ const current=++generation
  $('notice').textContent=''
  try{
  const value=await api(url,data)
+ if(current!==generation)return
  if(url.endsWith('/rerun')||url.endsWith('/retry'))sessionStorage.setItem('previousRun',path)
  path='/runs/'+value.run_id;sessionStorage.setItem('run',path)
  await poll()
- }catch(e){$('notice').textContent=e.message}
+ }catch(e){if(current===generation)$('notice').textContent=e.message}
 }
 function pause(s){
  const form=add(out,'form','')
@@ -212,6 +250,18 @@ function saveBrief(filename,type,text){
  link.click();link.remove()
  setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
+function skillRow(parent,name,count,confidence,rows){
+ const item=add(parent,'details','','skill')
+ const heading=add(item,'summary','')
+ add(heading,'span',name)
+ add(heading,'small',count)
+ if(confidence)badge(heading,confidence)
+ const list=add(item,'ul','')
+ for(const {id,ad,quote,kind} of rows){
+  const li=add(list,'li',[ad.employer||'Unknown employer',ad.title,ad.location].filter(Boolean).join(' · '))
+  add(li,'small',[kind,quote?'“'+quote+'”':'','ID '+id].filter(Boolean).join(' · '))
+ }
+}
 function skillList(parent,b){
  const groups=new Map()
  for(const [id,ad] of Object.entries(b.evidence||{})){
@@ -222,28 +272,23 @@ function skillList(parent,b){
  }
  if(!groups.size)return
  const panel=add(parent,'details','','skills-list')
- add(panel,'summary','View all '+groups.size+' distinct skills and supporting ads')
+ add(panel,'summary','Appendix · All '+groups.size+' distinct skills and supporting ads')
  add(panel,'p','Expand a skill to see the wording in each ad. Each posting counts once per skill. Confidence here refers to mentions.')
  const rank=new Map((b.requested_skills||[]).map((s,i)=>[s.name,i]))
  for(const [name,rows] of [...groups].sort((a,b)=>(rank.get(a[0])??Infinity)-(rank.get(b[0])??Infinity)||b[1].length-a[1].length||a[0].localeCompare(b[0]))){
-  const item=add(panel,'details','')
   const count=b.requested_skills?rows.filter(r=>r.requested).length+' requested · ':''
-  const heading=add(item,'summary',name+' · '+count+rows.length+(rows.length===1?' mention ':' mentions '))
   const insight=b.insights.find(i=>i.category==='Skills'&&i.finding.startsWith(name+' mentioned in '))
-  if(insight)badge(heading,insight.confidence)
-  const list=add(item,'ul','')
-  for(const {id,ad,quote,requested} of rows){
-   const prefix=b.requested_skills?(requested?'Requested · ':'Mention only · '):''
-   add(list,'li',prefix+(ad.employer||'Unknown employer')+' · '+ad.title+' · “'+(requested?ad.requested_skills[name]:quote)+'” · ID '+id)
-  }
+  skillRow(panel,name,count+rows.length+(rows.length===1?' mention':' mentions'),insight?.confidence,
+   rows.map(({id,ad,quote,requested})=>({id,ad,quote:requested?ad.requested_skills[name]:quote,
+    kind:b.requested_skills?(requested?'Requested':'Mention only'):''})))
  }
 }
-function report(b,retryId,markdown){
+function report(b,retryId,markdown,identity){
  const n=b.run_notes,r=b.recommendations
  const plan=n.plans.at(-1)
  $('query').value=n.request
- add(out,'small',n.source)
- add(out,'h2',plan.variants[0]+' · '+plan.location)
+ const title=add(out,'h2',identity.role,'report-title')
+ add(title,'span',' · '+identity.location,'market')
  if(retryId){
   const box=add(out,'div','','range')
   add(box,'button','View retried report','primary').onclick=()=>{
@@ -314,24 +359,24 @@ function report(b,retryId,markdown){
  }
  if(b.requested_skills){
   add(out,'h4','Most-requested skills')
-  add(out,'p','Ranked by distinct ads that require or prefer the skill, or describe using it on the job. Repeated mentions and known spelling variants count once per ad.')
+  add(out,'p','Each ad counts once per skill. Select a row or confidence badge to see which ads requested it.','muted')
   for(const skill of b.requested_skills.slice(0,5)){
-   const row=add(out,'div','','line')
-   add(row,'span',skill.name)
-   const counts=add(row,'div','','evidence')
-   add(counts,'small',skill.support+' of '+n.analysed+' ads')
-   badge(counts,skill.confidence)
+   skillRow(out,skill.name,skill.support+' of '+n.analysed+' ads',skill.confidence,
+    skill.ids.map(id=>({id,ad:b.evidence[id],quote:b.evidence[id].requested_skills?.[skill.name],kind:'Requested'})))
   }
   if(!b.requested_skills.length)add(out,'p','No skill requests verified in the available text.')
  }
- skillList(out,b)
  chapter(out,3,'Recommendations')
- add(out,'div','Suggested job title')
- add(out,'p',r.title)
- add(out,'div','Annual salary band')
- add(out,'p',r.annual_band?n.currency+' '+r.annual_band.map(v=>v.toLocaleString()).join(' – '):b.compensation?.caveat?'Withheld because repeated ads dominate the pay sample.':'Insufficient evidence')
- add(out,'div',b.requested_skills?'Most-requested skills to highlight':'Skills mentioned in this saved sample')
- add(out,'p',r.skills.join(' · ')||'Insufficient evidence for skill recommendations.')
+ const recs=add(out,'dl','','recommendations')
+ function recommendation(label,value){
+  const card=add(recs,'div','')
+  add(card,'dt',label)
+  return add(card,'dd',value)
+ }
+ recommendation('Suggested job title',r.title)
+ recommendation('Annual salary band',r.annual_band?n.currency+' '+r.annual_band.map(v=>v.toLocaleString('en-US',{maximumFractionDigits:2})).join(' – '):b.compensation?.caveat?'Withheld because repeated ads dominate the pay sample.':'Insufficient evidence')
+ const tags=recommendation(b.requested_skills?'Most-requested skills to highlight':'Skills mentioned in this saved sample',r.skills.length?'':'Insufficient evidence for skill recommendations.')
+ for(const name of r.skills)add(tags,'span',name)
  if(n.skill_matches!==undefined){
   add(out,'p',n.skill_matches+' of '+n.analysed+' searchable ads mention a recognized skill. Mentions include work activities and tools, which may be optional.')
  }
@@ -345,25 +390,30 @@ function report(b,retryId,markdown){
  }
  runNotes(n,r?5:2)
  const links=add(out,'nav','')
- add(links,'button','Download Markdown').onclick=()=>saveBrief('brief.md','text/markdown',markdown)
- add(links,'button','Download JSON').onclick=()=>saveBrief('brief.json','application/json',JSON.stringify(b,null,2))
+ add(links,'button','Download Markdown').onclick=()=>saveBrief(identity.filename+'.md','text/markdown',markdown)
+ add(links,'button','Download JSON').onclick=()=>saveBrief(identity.filename+'.json','application/json',JSON.stringify(b,null,2))
  add(links,'button','New search','primary').onclick=reset
  previous()
+ if(r)skillList(out,b)
 }
 async function poll(){
+ const current=++generation, url=path
  $('entry').hidden=true;out.replaceChildren()
  add(out,'h2','Research in progress…')
  try{
- let s=await api(path)
+ let s=await api(url)
  while(s.status==='running'){
+  if(current!==generation)return
   await new Promise(resolve=>setTimeout(resolve,950))
-  s=await api(path)
+  if(current!==generation)return
+  s=await api(url)
  }
+ if(current!==generation)return
  out.replaceChildren()
  if(s.status==='awaiting_input')pause(s)
- else if(s.result)report(s.result,s.retry_run_id,s.markdown)
+ else if(s.result)report(s.result,s.retry_run_id,s.markdown,s.identity)
  else{add(out,'p',s.message||'Search cancelled. No postings fetched.');again();previous()}
- }catch(e){out.replaceChildren();add(out,'p',e.message);again();previous()}
+ }catch(e){if(current!==generation)return;out.replaceChildren();add(out,'p',e.message);again();previous()}
 }
 document.querySelectorAll('.examples button').forEach(b=>b.onclick=()=>{$('query').value=b.textContent})
 $('start').onsubmit=e=>{e.preventDefault();submit('/runs',{text:$('query').value,review:$('review').checked})}

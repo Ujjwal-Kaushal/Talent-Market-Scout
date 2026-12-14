@@ -234,6 +234,36 @@ def test_clear(settings):
     assert all(len(set(i["ids"])) == i["support"] for i in result["insights"])
 
 
+def test_report_presentation_and_exports(settings, tmp_path):
+    from app.metrics import report_identity
+
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
+        c.get("/")
+        query = "software engineer, hyderabad"
+        run = c.post("/runs", json={"text": query}).json()["run_id"]
+        path = "/runs/" + run
+        loaded = wait(c, path)
+        result = loaded["result"]
+        notes = result["run_notes"]
+        assert notes["request"] == query
+        assert result["recommendations"]["title"] == "Software Engineer"
+        assert "Software Engineer in Hyderabad, India" in result["summary"]
+        md = loaded["markdown"]
+        assert md.startswith("# Software Engineer · Hyderabad, India")
+        assert md.index("## Recommendations") < md.index("## Run notes") < md.index("## Appendix")
+        assert md.index("## Appendix") < md.index("All distinct skill mentions")
+        name = loaded["identity"]["filename"]
+        assert name == f"software-engineer-hyderabad-india-{notes['retrieved'][:10]}-{run[:10]}"
+        for fmt in ("md", "json"):
+            response = c.get(path + "/brief?format=" + fmt)
+            assert response.headers["content-disposition"] == f'attachment; filename="{name}.{fmt}"'
+        notes["plans"][-1].update(location="null", variants=["senior AI/ML engineer"])
+        fallback = report_identity(notes, "another-run")
+        assert fallback["location"] == "India"
+        assert fallback["role"] == "Senior AI/ML Engineer"
+        assert "/" not in fallback["filename"]
+
+
 def test_trace_early_stop_and_redaction(tmp_path, settings):
     import json
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:

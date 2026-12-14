@@ -20,7 +20,7 @@ from psycopg import OperationalError
 from starlette.middleware.sessions import SessionMiddleware
 
 from .graph import build_graph, retry_payload
-from .metrics import build_brief, markdown
+from .metrics import build_brief, display_name, markdown, report_identity
 from .models import MAX_SEARCH_RETRIES, Contract, Money, Plan, Settings, Text
 from .providers import ModelFailure, Provider
 from .trace import open_trace, trace, tracing
@@ -236,7 +236,17 @@ def create_app(settings, directory=Path(".local")):
         notes = response.get("result", {}).get("run_notes")
         if notes:
             # Keep both exports available after the host goes idle.
-            response["markdown"] = markdown(response["result"])
+            identity = report_identity(notes, run)
+            response["identity"] = identity
+            plan = notes["plans"][-1]
+            result = response["result"].copy()
+            original = f"{plan['variants'][0]} in {plan.get('location', '')}"
+            result["summary"] = result["summary"].replace(
+                original, f"{identity['role']} in {identity['location']}", 1)
+            if rec := result.get("recommendations"):
+                result["recommendations"] = dict(rec, title=display_name(rec["title"]))
+            response["result"] = result
+            response["markdown"] = markdown(result)
         if notes and notes["relevant"] < notes["plans"][-1]["target"] and notes["retries"] < MAX_SEARCH_RETRIES:
             child = retry_id(cfg)
             if app.state.graph.get_state(config(request, child)).values.get("result"):
@@ -302,12 +312,14 @@ def create_app(settings, directory=Path(".local")):
 
     @app.get("/runs/{run}/brief")
     def download(request: Request, run: str, format: str = "json"):
-        result = status(request, run).get("result")
+        response = status(request, run)
+        result = response.get("result")
         if not result or format not in {"json", "md"}:
             raise HTTPException(409, "Brief unavailable")
-        headers = {"Content-Disposition": f'attachment; filename="brief.{format}"'}
+        name = response["identity"]["filename"]
+        headers = {"Content-Disposition": f'attachment; filename="{name}.{format}"'}
         if format == "md":
-            return Response(markdown(result), media_type="text/markdown", headers=headers)
+            return Response(response["markdown"], media_type="text/markdown", headers=headers)
         return Response(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
                         media_type="application/json", headers=headers)
 
