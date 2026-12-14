@@ -83,7 +83,9 @@ class Provider:
             (
                 "Extract the hiring request using the latest answers. Use an English job title, "
                 "location, lowercase two-letter country code and any explicit ISO currency. "
-                "A country alone is a valid nationwide location. Use its English name and ISO "
+                "A country alone is a complete nationwide location. Never ask for a city or "
+                "state when the user gave a country alone. For example, SDE, India means "
+                "Software Development Engineer across India. Use the country's English name and ISO "
                 "3166-1 alpha-2 code (Singapore sg, Switzerland ch, UK gb, PAN India in). "
                 "Preserve any specified city or state. Do not substitute another country. "
                 "Keep other constraints including work mode. Ask 1-3 targeted questions only "
@@ -150,9 +152,29 @@ class Provider:
         suffix = re.compile(
             r"(?:\s+in\s+|,\s*|\s+)" + re.escape(plan.location) + r"$", re.IGNORECASE
         )
-        for _ in range(2):
+        for index in range(2):
             calls = []
-            proposed = invoke_model(agent, prompt).tool_calls
+            # A failed model request has not fetched a page or spent a search expansion.
+            try:
+                response = invoke_model(agent, prompt)
+            except ModelFailure:
+                # Quota, credentials and unavailable model names require user action.
+                raise
+            except Exception as exc:
+                trace("gemini.planning_error", attempt=index + 1, error=type(exc).__name__)
+                if index == 0:
+                    continue
+                raise ModelFailure(
+                    "Gemini could not select search pages after two attempts. Please retry later."
+                ) from exc
+            raw = getattr(response, "tool_calls", None)
+            proposed = [
+                call
+                for call in (raw if isinstance(raw, list) else [])
+                if isinstance(call, dict)
+                and isinstance(call.get("name"), str)
+                and isinstance(call.get("args"), dict)
+            ]
             trace(
                 "gemini.tool_calls",
                 calls=[

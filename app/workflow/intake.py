@@ -4,7 +4,7 @@ import re
 
 from langgraph.types import interrupt
 
-from ..markets import MARKETS
+from ..markets import MARKETS, nationwide
 from ..models import Plan, Request, State
 from ..providers import Provider
 from ..trace import trace
@@ -28,6 +28,33 @@ def broad_role(text):
         first.strip().casefold(),
     ).strip()
     return role if role in ROLE_OPTIONS else None
+
+
+def _location_question(question: str) -> bool:
+    """Keep mixed questions that still ask for a job title or another constraint."""
+    return bool(
+        re.search(r"\b(city|cities|state|region|location|district|province|area)\b", question, re.I)
+    ) and not re.search(
+        r"\b(which role|what role|specific role|title|discipline|speciali[sz]ation|seniority|remote|hybrid|work mode|currency)\b",
+        question,
+        re.I,
+    )
+
+
+def _apply_national_scope(req: Request, text: str, exchanges: list[dict]) -> None:
+    # Require a country supplied by the user. A model-inferred country alone
+    # must never widen a city search to the whole country.
+    parts = re.split(r",|\s+(?:in|at)\s+", text.strip(), maxsplit=1, flags=re.I)
+    location = parts[1] if len(parts) == 2 else ""
+    for turn in exchanges:
+        for question, answer in zip(turn["questions"], turn["answers"]):
+            if _location_question(question):
+                location = answer
+    if nationwide(location, req.country) and (
+        not req.location or nationwide(req.location, req.country)
+    ):
+        req.location = MARKETS[req.country][0]
+        req.questions = [q for q in req.questions if not _location_question(q)]
 
 
 def intake(s: State, *, provider: Provider) -> dict:
@@ -59,6 +86,10 @@ def intake(s: State, *, provider: Provider) -> dict:
             return {"request": Request(questions=questions).model_dump()}
     req = provider.intake(text, exchanges)
     req.country = req.country.strip().lower()
+    for field in ("role", "location", "country", "currency", "constraints"):
+        if getattr(req, field).casefold() == "null":
+            setattr(req, field, "")
+    _apply_national_scope(req, text, exchanges)
     if domain and exchanges:
         # A selected title is authoritative even if the model guesses another.
         selected = next(
@@ -73,8 +104,11 @@ def intake(s: State, *, provider: Provider) -> dict:
 
 def clarity(s: State):
     if s["request"]["questions"]:
-        return "clarify" if len(s.get("exchanges", [])) < 2 else "unresolved"
-    return "plan" if s["request"]["country"] in MARKETS else "unsupported"
+        route = "clarify" if len(s.get("exchanges", [])) < 2 else "unresolved"
+    else:
+        route = "plan" if s["request"]["country"] in MARKETS else "unsupported"
+    trace("graph.route", node="intake", next_node=route, questions=len(s["request"]["questions"]))
+    return route
 
 
 def clarify(s: State):

@@ -7,6 +7,7 @@ from langgraph.graph import END, START, StateGraph
 from .markets import MARKETS
 from .models import State
 from .providers import Provider
+from .trace import trace
 from .workflow.analysis import analyse, dispatch, empty, report
 from .workflow.intake import clarify, clarity, intake, plan, review
 from .workflow.search import broaden, choose, enough, fetch
@@ -17,6 +18,12 @@ def start(s: State) -> str:
     if s.get("log"):
         return "broaden"
     return "plan" if "plan" in s else "intake"
+
+
+def after_plan(s: State) -> str:
+    route = "review" if s["review"] else "choose"
+    trace("graph.route", node="plan", next_node=route)
+    return route
 
 
 def build_graph(provider: Provider, saver, store):
@@ -46,9 +53,7 @@ def build_graph(provider: Provider, saver, store):
     graph.add_conditional_edges(START, start, ["plan", "intake", "broaden"])
     graph.add_conditional_edges("intake", clarity, ["clarify", "plan", "unresolved", "unsupported"])
     graph.add_edge("clarify", "intake")
-    graph.add_conditional_edges(
-        "plan", lambda s: "review" if s["review"] else "choose", ["review", "choose"]
-    )
+    graph.add_conditional_edges("plan", after_plan, ["review", "choose"])
     graph.add_conditional_edges(
         "review", lambda s: END if s.get("status") == "cancelled" else "choose", [END, "choose"]
     )

@@ -37,8 +37,9 @@ def choose(s: State, *, provider: Provider) -> dict:
         calls = provider.choose(Plan(**s["plan"]), s["log"], s["attempt"])
     except ModelFailure as exc:
         message = str(exc)
-    except Exception:
-        message = "Search planning failed. Check provider settings or retry later."
+    except Exception as exc:
+        trace("search.planning_error", error=type(exc).__name__)
+        message = "Could not prepare the job search. Check the server trace or try again."
     else:
         if calls:
             trace("search.calls", attempt=s["attempt"], plan=s["plan"], calls=calls)
@@ -76,6 +77,14 @@ def fetch(s: State, *, provider: Provider) -> dict:
         tool = jobs_tool(provider.settings, plan, order=order)
         event = dict(call, order=order, days=plan.days, attempt=s["attempt"], added=0)
         log.append(event)
+        trace(
+            "tool.invoke",
+            tool=tool.name,
+            query=call["query"],
+            page=call["page"],
+            order=order,
+            source="adaptive" if call is extra else "planned",
+        )
         try:
             rows = tool.invoke({"query": call["query"], "page": call["page"]})
         except PageUnavailable as exc:

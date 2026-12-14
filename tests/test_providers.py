@@ -36,6 +36,36 @@ def plan():
     )
 
 
+@pytest.mark.parametrize("first", [TimeoutError(), SimpleNamespace(tool_calls=[{"args": None}])])
+def test_planning_recovers_before_fetch(plan, first):
+    provider = Provider(Settings(_env_file=None, demo_mode=True))
+    provider.demo = False
+    provider.llm = Mock()
+    invoke = provider.llm.bind_tools.return_value.invoke
+    args = {"query": "Data Analyst", "page": 1}
+    invoke.side_effect = [
+        first,
+        SimpleNamespace(tool_calls=[{"name": "search_jobs", "args": args}]),
+    ]
+    assert provider.choose(plan, [], 0) == [args]
+    assert invoke.call_count == 2
+
+
+@pytest.mark.parametrize(
+    "error,limit", [(TimeoutError("private"), 2), (RuntimeError("429 private"), 1)]
+)
+def test_planning_failure_is_bounded_and_safe(plan, error, limit):
+    provider = Provider(Settings(_env_file=None, demo_mode=True))
+    provider.demo = False
+    provider.llm = Mock()
+    invoke = provider.llm.bind_tools.return_value.invoke
+    invoke.side_effect = error
+    with pytest.raises(ModelFailure) as exc:
+        provider.choose(plan, [], 0)
+    assert "private" not in str(exc.value)
+    assert invoke.call_count == limit
+
+
 def test_only_permitted_calls(plan):
     model = Mock()
     model.bind_tools.return_value.invoke.return_value = SimpleNamespace(

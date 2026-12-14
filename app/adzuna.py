@@ -1,13 +1,12 @@
 """Approved job search tool and HTTP transport for Adzuna."""
 
-import re
 import time
 
 import httpx
 from langchain_core.tools import tool
 
 from . import demo
-from .markets import MARKETS
+from .markets import nationwide
 from .models import Plan, Settings
 
 PAGE_SIZE = 25
@@ -40,13 +39,7 @@ def jobs_tool(settings: Settings, plan: Plan, *, order: str = "date"):
             sort_by=order,
         )
         # The country endpoint already scopes nationwide searches.
-        country_name = MARKETS[plan.country][0]
-        nationwide = re.fullmatch(
-            r"(?:(?:pan|all|across|anywhere in)[\s-]*)?" + re.escape(country_name),
-            plan.location.strip(),
-            re.IGNORECASE,
-        )
-        if not nationwide:
+        if not nationwide(plan.location, plan.country):
             params["where"] = plan.location
         return _fetch_page(url, params)
 

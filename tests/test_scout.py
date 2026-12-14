@@ -2,6 +2,7 @@ import pytest
 from langgraph.types import Command
 
 from app import demo
+from app.models import Request
 from app.presentation import markdown
 from app.providers import Provider
 from app.workflow.analysis import dispatch
@@ -40,6 +41,49 @@ def test_domain_before_plan(settings, review):
         assert not second["log"]
     else:
         assert second["status"] == "completed"
+
+
+@pytest.mark.parametrize("query", ["sde, india", "software engineer in PAN India"])
+def test_national_request_skips_optional_city(settings, monkeypatch, query):
+    def intake(*args):
+        return Request(
+            role="software engineer",
+            location="india",
+            country="in",
+            currency="null",
+            constraints="null",
+            questions=[
+                "Could you please specify a preferred city or state within India for this software engineer role?"
+            ],
+        )
+
+    monkeypatch.setattr(Provider, "intake", intake)
+    g, cfg = graph(settings)
+    state = g.invoke(dict(text=query, review=True), cfg)
+    assert state["__interrupt__"][0].value["kind"] == "review"
+    assert state["plan"]["location"] == "India"
+    assert not state["request"]["currency"] and not state["request"]["constraints"]
+
+
+def test_national_answer_keeps_role_question(settings, monkeypatch):
+    def intake(self, text, exchanges):
+        questions = ["Which city or state?"]
+        if not exchanges:
+            questions.append("Which specific role?")
+        return Request(
+            role="Software Engineer", location="India", country="in", questions=questions
+        )
+
+    monkeypatch.setattr(Provider, "intake", intake)
+    g, cfg = graph(settings)
+    first = g.invoke(dict(text="SDE", review=True), cfg)
+    assert first["__interrupt__"][0].value["kind"] == "clarify"
+    second = g.invoke(Command(resume=["India", "Software Engineer"]), cfg)
+    assert second["__interrupt__"][0].value["kind"] == "review"
+    assert second["plan"]["location"] == "India"
+    g, cfg = graph(settings)
+    national = g.invoke(dict(text="SDE, India", review=True), cfg)
+    assert national["__interrupt__"][0].value["questions"] == ["Which specific role?"]
 
 
 def test_domain_follow_up(settings):

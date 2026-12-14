@@ -14,8 +14,15 @@ BATCH_SIZE = 25
 
 def dispatch(state):
     if not state["jobs"]:
+        trace("graph.route", node="split", next_node="empty")
         return "empty"
     rows = list(state["jobs"].values())
+    trace(
+        "graph.route",
+        node="split",
+        next_node="analyse",
+        batches=len(range(0, len(rows), BATCH_SIZE)),
+    )
     return [
         Send("analyse", {"key": str(i), "rows": rows[i : i + BATCH_SIZE]})
         for i in range(0, len(rows), BATCH_SIZE)
