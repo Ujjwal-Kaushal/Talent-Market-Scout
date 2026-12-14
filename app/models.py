@@ -1,3 +1,5 @@
+"""Validated wire contracts and checkpoint data shared between workflow nodes."""
+
 from typing import Annotated, Literal, TypedDict
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
@@ -150,6 +152,7 @@ class NoEvidence(Contract):
 
 
 def merge_batches(left: dict, right: dict) -> dict:
+    """Allow replay of identical batches but reject conflicting worker results."""
     for key in left.keys() & right.keys():
         if left[key] != right[key]:
             raise ValueError("Conflicting analysis for the same batch")

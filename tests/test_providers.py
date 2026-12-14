@@ -4,13 +4,19 @@ from unittest.mock import Mock
 import httpx
 import pytest
 
+from app.adzuna import jobs_tool
 from app.models import Plan, Settings
-from app.providers import ModelFailure, Provider, jobs_tool
+from app.providers import ModelFailure, Provider
 
 
-@pytest.mark.parametrize("code,hint", [("404 NOT_FOUND", "MODEL_NAME"),
-                                      ("429 RESOURCE_EXHAUSTED", "quota"),
-                                      ("API_KEY_INVALID", "GOOGLE_API_KEY")])
+@pytest.mark.parametrize(
+    "code,hint",
+    [
+        ("404 NOT_FOUND", "MODEL_NAME"),
+        ("429 RESOURCE_EXHAUSTED", "quota"),
+        ("API_KEY_INVALID", "GOOGLE_API_KEY"),
+    ],
+)
 def test_intake_reports_safe_model_error(code, hint):
     provider = Provider(Settings(_env_file=None, demo_mode=True))
     provider.demo = False
@@ -25,18 +31,22 @@ def test_intake_reports_safe_model_error(code, hint):
 
 @pytest.fixture
 def plan():
-    return Plan(variants=["Data Analyst", "Analytics Specialist"], location="Bangalore", country="in")
+    return Plan(
+        variants=["Data Analyst", "Analytics Specialist"], location="Bangalore", country="in"
+    )
 
 
 def test_only_permitted_calls(plan):
     model = Mock()
-    model.bind_tools.return_value.invoke.return_value = SimpleNamespace(tool_calls=[
-        {"name": "unknown", "args": {}},
-        {"name": "search_jobs", "args": {"query": "Developer", "page": 1}},
-        {"name": "search_jobs", "args": {"query": "Data Analyst", "page": 0}},
-        {"name": "search_jobs", "args": {"query": "Data Analyst", "page": 2.0}},
-        {"name": "search_jobs", "args": {"query": "Data Analyst", "page": 2}},
-    ])
+    model.bind_tools.return_value.invoke.return_value = SimpleNamespace(
+        tool_calls=[
+            {"name": "unknown", "args": {}},
+            {"name": "search_jobs", "args": {"query": "Developer", "page": 1}},
+            {"name": "search_jobs", "args": {"query": "Data Analyst", "page": 0}},
+            {"name": "search_jobs", "args": {"query": "Data Analyst", "page": 2.0}},
+            {"name": "search_jobs", "args": {"query": "Data Analyst", "page": 2}},
+        ]
+    )
     provider = Provider(Settings(_env_file=None, demo_mode=True))
     provider.demo = False
     provider.llm = model
@@ -44,30 +54,41 @@ def test_only_permitted_calls(plan):
 
 
 def test_location_suffix_is_normalized_only_for_approved_scope():
-    plan = Plan(variants=["Software Engineer", "Software Developer"], location="Delhi", country="in")
+    plan = Plan(
+        variants=["Software Engineer", "Software Developer"], location="Delhi", country="in"
+    )
     provider = Provider(Settings(_env_file=None, demo_mode=True))
     provider.demo = False
     provider.llm = Mock()
     agent = provider.llm.bind_tools.return_value
-    agent.invoke.return_value = SimpleNamespace(tool_calls=[
-        {"name": "search_jobs", "args": {"query": title, "page": page}}
-        for title, page in [("Software Engineer in Delhi", 1), ("Software Engineer", 1),
-                            ("software engineer Delhi", 2), ("Software Engineer, Delhi", 3),
-                            ("Software Engineer Mumbai", 4), ("Systems Engineer Delhi", 4),
-                            ("Software Developer Delhi", 4)]
-    ])
+    agent.invoke.return_value = SimpleNamespace(
+        tool_calls=[
+            {"name": "search_jobs", "args": {"query": title, "page": page}}
+            for title, page in [
+                ("Software Engineer in Delhi", 1),
+                ("Software Engineer", 1),
+                ("software engineer Delhi", 2),
+                ("Software Engineer, Delhi", 3),
+                ("Software Engineer Mumbai", 4),
+                ("Systems Engineer Delhi", 4),
+                ("Software Developer Delhi", 4),
+            ]
+        ]
+    )
     assert provider.choose(plan, [], 0) == [
         dict(query="Software Engineer", page=page) for page in (1, 2, 3)
     ]
     assert "Delhi" not in agent.invoke.call_args.args[0]
 
 
-@pytest.mark.parametrize("location", ["India", "PAN india", "Pan-India", "All India", "Across India"])
+@pytest.mark.parametrize(
+    "location", ["India", "PAN india", "Pan-India", "All India", "Across India"]
+)
 def test_india_nationwide_search(monkeypatch, plan, location):
     plan.location = location
     plan.target = 200
     fetch = Mock(return_value=httpx.Response(200, json={"results": []}))
-    monkeypatch.setattr("app.providers.httpx.get", fetch)
+    monkeypatch.setattr("app.adzuna.httpx.get", fetch)
     tool = jobs_tool(Settings(_env_file=None, demo_mode=False), plan)
     tool.invoke(dict(query="Data Analyst", page=1))
     assert "/jobs/in/search/1" in fetch.call_args.args[0]
@@ -75,15 +96,25 @@ def test_india_nationwide_search(monkeypatch, plan, location):
     assert plan.target == 200
 
 
-@pytest.mark.parametrize("code,place", [
-    ("at", "Vienna"), ("be", "Brussels"), ("br", "São Paulo"), ("ch", "Zurich"),
-    ("mx", "Mexico City"), ("nz", "Auckland"), ("pl", "Warsaw"), ("sg", "Singapore"),
-    ("za", "Cape Town"),
-])
+@pytest.mark.parametrize(
+    "code,place",
+    [
+        ("at", "Vienna"),
+        ("be", "Brussels"),
+        ("br", "São Paulo"),
+        ("ch", "Zurich"),
+        ("mx", "Mexico City"),
+        ("nz", "Auckland"),
+        ("pl", "Warsaw"),
+        ("sg", "Singapore"),
+        ("za", "Cape Town"),
+    ],
+)
 def test_new_adzuna_markets(monkeypatch, plan, code, place):
-    from app.providers import MARKETS
+    from app.markets import MARKETS
+
     fetch = Mock(return_value=httpx.Response(200, json={"results": []}))
-    monkeypatch.setattr("app.providers.httpx.get", fetch)
+    monkeypatch.setattr("app.adzuna.httpx.get", fetch)
     plan.country = code
     for location in (MARKETS[code][0], place):
         plan.location = location
@@ -95,11 +126,15 @@ def test_new_adzuna_markets(monkeypatch, plan, code, place):
 
 
 def test_rate_limit_then_recovery(monkeypatch, plan):
-    fetch = Mock(side_effect=[httpx.Response(429, headers={"Retry-After": "1"}),
-                              httpx.ReadTimeout("timeout"),
-                              httpx.Response(200, json={"results": [{"id": "test"}]})])
-    monkeypatch.setattr("app.providers.httpx.get", fetch)
-    monkeypatch.setattr("app.providers.time.sleep", lambda delay: None)
+    fetch = Mock(
+        side_effect=[
+            httpx.Response(429, headers={"Retry-After": "1"}),
+            httpx.ReadTimeout("timeout"),
+            httpx.Response(200, json={"results": [{"id": "test"}]}),
+        ]
+    )
+    monkeypatch.setattr("app.adzuna.httpx.get", fetch)
+    monkeypatch.setattr("app.adzuna.time.sleep", lambda delay: None)
     tool = jobs_tool(Settings(_env_file=None, demo_mode=False), plan)
     assert tool.invoke(dict(query="Data Analyst", page=1)) == [{"id": "test"}]
     assert fetch.call_count == 3
@@ -108,7 +143,7 @@ def test_rate_limit_then_recovery(monkeypatch, plan):
 
 def test_credentials_failure_is_terminal(monkeypatch, plan):
     fetch = Mock(return_value=httpx.Response(401))
-    monkeypatch.setattr("app.providers.httpx.get", fetch)
+    monkeypatch.setattr("app.adzuna.httpx.get", fetch)
     tool = jobs_tool(Settings(_env_file=None, demo_mode=False), plan)
     with pytest.raises(RuntimeError, match="401"):
         tool.invoke(dict(query="Data Analyst", page=1))

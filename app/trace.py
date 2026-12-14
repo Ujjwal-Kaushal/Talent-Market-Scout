@@ -1,4 +1,5 @@
 """Local, bounded diagnostic log. Never log prompts, raw exceptions or HTTP URLs."""
+
 import json
 import logging
 import re
@@ -8,21 +9,26 @@ from datetime import UTC, datetime
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-
 _context = ContextVar("scout_trace", default=None)
 
 
 def open_trace(path: Path):
     logger = logging.Logger("scout.trace", logging.INFO)
-    logger.addHandler(RotatingFileHandler(path, maxBytes=2_000_000, backupCount=2,
-                                          encoding="utf-8"))
+    logger.addHandler(
+        RotatingFileHandler(path, maxBytes=2_000_000, backupCount=2, encoding="utf-8")
+    )
     return logger
 
 
 @contextmanager
 def tracing(logger, run, settings):
-    secrets = (settings.google_api_key, settings.adzuna_app_key, settings.adzuna_app_id,
-               settings.database_url, settings.session_secret)
+    secrets = (
+        settings.google_api_key,
+        settings.adzuna_app_key,
+        settings.adzuna_app_id,
+        settings.database_url,
+        settings.session_secret,
+    )
     token = _context.set((logger, run[:10], secrets))
     try:
         yield

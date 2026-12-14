@@ -112,10 +112,25 @@ flowchart TD
   split -->|no ads| empty
 ```
 
-- app/main.py creates session-bound threads and runs work in a bounded in-process executor. POST /runs returns a run ID. GET /runs/{id} reports progress. POST /runs/{id}/resume consumes the current interrupt ID once.
-- app/graph.py defines conditional edges, retries and parallel workers. app/models.py holds state, the merge reducer and Pydantic contracts.
-- app/providers.py isolates Gemini and the LangChain jobs tool. The model selects permitted queries and pages. The tool handles transport retries separately from two graph expansions.
-- app/metrics.py computes all counts and renders the same validated MarketBrief in JSON and Markdown. Posting IDs in each insight reference the evidence map. Skills count once per posting with usable text.
+### Code guide
+
+Start with `app/main.py` for application startup or `app/graph.py` to follow a search. The table follows one request through the system.
+
+| Responsibility | Where to look |
+| --- | --- |
+| Browser | `app/index.html` loads `app/static/app.js` for forms and polling. `report.js` displays saved evidence using helpers in `dom.js`. |
+| Session and API | `app/api.py` scopes each run to a signed session. `POST /runs` returns a run ID. `GET /runs/{id}` reports progress. `POST /runs/{id}/resume` consumes a pending interrupt ID once. |
+| Execution and persistence | `app/runs.py` manages worker capacity and status. `app/storage.py` opens checkpoint and preference stores. |
+| Routing and state | `app/graph.py` connects the nodes. `app/models.py` defines contracts, checkpoint state and the parallel batch reducer. |
+| Search | In `app/workflow/`, `intake.py` handles clarification and review, `search.py` manages search rounds, and `postings.py` screens ads and selects extra pages. |
+| External services | `app/providers.py` handles Gemini and validates tool calls. `app/adzuna.py` owns HTTP retries. `app/markets.py` maps countries to currencies. `app/demo.py` supplies offline data. |
+| Analysis | `app/workflow/analysis.py` dispatches batches. `app/skills.py` checks skill mentions against the ad text. `app/metrics.py` counts each skill once per posting. |
+| Reports | `app/notes.py` records coverage and limitations. `app/presentation.py` prepares report labels and Markdown. Insight IDs reference the JSON evidence map. |
+
+Run `python -m pytest -q` in the activated virtual environment. With Ruff installed, use `ruff check app tests` and `ruff format --check app tests` for Python style checks.
+
+### Reading the evidence
+
 - Annual range midpoints are pooled before computing inclusive quartiles. Pay flagged as predicted is excluded. At least five comparable records are needed to recommend a band. Salary disclosure and comparable pay have separate counts.
 - Confidence uses at least 30 supporting records with 70% coverage for High, or 10 with 40% for Medium. Other findings are Low. A short or interrupted search caps confidence at Medium. Outlook estimates competition from recent postings and employer breadth. Candidate supply is unknown.
 
