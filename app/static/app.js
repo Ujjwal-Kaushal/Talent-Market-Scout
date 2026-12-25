@@ -37,6 +37,24 @@ function reset() {
   window.scrollTo(0, 0);
 }
 $("home").onclick = reset;
+$("research").onclick = reset;
+document.querySelectorAll("header [aria-controls]").forEach((button) => {
+  button.onclick = async () => {
+    const dialog = $(button.getAttribute("aria-controls"));
+    dialog.showModal();
+    if (dialog.id !== "markets" || $("countries").children.length) return;
+    $("countries").textContent = "Loading…";
+    try {
+      const markets = await api("/markets");
+      $("countries").replaceChildren();
+      for (const [country, currency] of markets) {
+        add(add($("countries"), "li", country), "small", currency);
+      }
+    } catch (e) {
+      $("countries").textContent = e.message;
+    }
+  };
+});
 function leaveWorkspace() {
   generation++;
   sessionStorage.removeItem("run");
@@ -49,15 +67,6 @@ window.addEventListener("storage", (event) => {
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) location.reload();
 });
-$("logout").onclick = async () => {
-  try {
-    await api("/auth/logout", {});
-    localStorage.setItem("scout:session", Date.now().toString());
-    leaveWorkspace();
-  } catch (e) {
-    $("notice").textContent = e.message;
-  }
-};
 api("/auth/me").then((profile) => {
   $("company").textContent = profile.company;
   $("company").title = profile.email;
@@ -281,14 +290,14 @@ $("start").onsubmit = (e) => {
   e.preventDefault();
   submit("/runs", { text: $("query").value, review: $("review").checked });
 };
+$("pref").onchange = () => ($("saved").textContent = "");
 $("save").onclick = async () => {
   $("saved").textContent = "";
   try {
     await api("/preferences", { currency: $("pref").value || null }, "PUT");
     $("saved").textContent = "Saved";
-    $("notice").textContent = "";
   } catch (e) {
-    $("notice").textContent = e.message;
+    $("saved").textContent = e.message;
   }
 };
 api("/healthz").then(

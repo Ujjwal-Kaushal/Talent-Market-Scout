@@ -43,6 +43,33 @@ def test_account_persistence_and_isolation(settings, tmp_path):
         assert client.get(path + "/brief").json() == report
 
 
+def test_workspace_and_browser_logout(settings, tmp_path):
+    with TestClient(create_app(settings, tmp_path), base_url=BASE) as client:
+        client.post("/auth/signup", json=dict(USER, company="Scout Labs"))
+        page = client.get("/").text
+        assert 'action="/auth/logout" method="post"' in page
+        assert "/static/workspace.css" in page
+        assert client.get("/static/app.js").headers["cache-control"] == "no-cache"
+        assert ["India", "INR"] in client.get("/markets").json()
+        response = client.post(
+            "/auth/logout", headers={"Accept": "text/html", "Origin": BASE}, follow_redirects=False
+        )
+        assert response.status_code == 303
+        assert response.headers["location"] == "/login"
+        assert client.get("/").url.path == "/login"
+        assert client.get("/auth/me").status_code == 401
+
+
+def test_signup_password_boundary(settings, tmp_path):
+    with TestClient(create_app(settings, tmp_path), base_url=BASE) as client:
+        data = dict(USER, company="Scout Labs", password="aB12345")
+        assert client.post("/auth/signup", json=data).status_code == 422
+        data["password"] += "6"
+        assert client.post("/auth/signup", json=data).status_code == 201
+        client.post("/auth/logout")
+        assert client.post("/auth/login", json=dict(USER, password=data["password"])).is_success
+
+
 def test_auth_validation_and_throttling(settings, tmp_path):
     with TestClient(create_app(settings, tmp_path), base_url=BASE) as client:
         data = dict(USER, company="Scout Labs")

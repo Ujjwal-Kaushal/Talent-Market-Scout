@@ -11,6 +11,7 @@ from pydantic import Field
 from starlette.middleware.sessions import SessionMiddleware
 
 from .auth import owner
+from .markets import MARKETS
 from .models import MAX_SEARCH_RETRIES, Contract, Money, Plan, Settings, Text
 from .presentation import prepare_report
 from .runs import RunManager
@@ -80,6 +81,10 @@ def register_routes(app: FastAPI, settings: Settings, directory: Path, runs: Run
             with app.state.pool.connection(timeout=3) as conn:
                 conn.execute("SELECT 1 FROM checkpoints, store LIMIT 0")
         return {"ok": True, "demo": settings.demo_mode}
+
+    @app.get("/markets")
+    def markets():
+        return sorted(MARKETS.values())
 
     @app.get("/preferences")
     def preferences(request: Request):

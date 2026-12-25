@@ -83,8 +83,8 @@ def signup(request: Request, data: Registration):
     password = data.password.get_secret_value()
     if not 1 <= len(company) <= 100:
         raise HTTPException(422, "Enter a company name of up to 100 characters.")
-    if not 15 <= len(password) <= 128 or not password.strip():
-        raise HTTPException(422, "Use a password with 15 to 128 characters.")
+    if not 8 <= len(password) <= 128 or not password.strip():
+        raise HTTPException(422, "Use a password with 8 to 128 characters.")
     with hash_slots:
         encoded = hasher.hash(password)
     uid = request.app.state.accounts.register(data.email.casefold(), company, encoded)
@@ -114,6 +114,9 @@ def login(request: Request, data: Credentials):
 def logout(request: Request):
     request.app.state.accounts.revoke(request.session.get("token"))
     request.session.clear()
+    # Browser forms navigate to login. JSON clients keep the original API response.
+    if "text/html" in request.headers.get("accept", ""):
+        return RedirectResponse("/login", status_code=303, headers={"Cache-Control": "no-store"})
     return {"ok": True}
 
 

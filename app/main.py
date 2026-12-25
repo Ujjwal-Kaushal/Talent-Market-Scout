@@ -24,6 +24,15 @@ from .storage import open_storage
 from .trace import open_trace
 
 
+class WorkspaceAssets(StaticFiles):
+    """Revalidate unversioned assets so browsers pick up new releases."""
+
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
 def create_app(settings: Settings, directory: Path = Path(".local")) -> FastAPI:
     """Validate deployment settings before allocating storage or workers."""
     if settings.render and not settings.demo_mode and not settings.database_url:
@@ -86,7 +95,7 @@ def create_app(settings: Settings, directory: Path = Path(".local")) -> FastAPI:
 
     app.add_middleware(ScoutSessions, secret_key=settings.session_secret or keyfile.read_text())
 
-    app.mount("/static", StaticFiles(directory=Path(__file__).with_name("static")), name="static")
+    app.mount("/static", WorkspaceAssets(directory=Path(__file__).with_name("static")), name="static")
     register_routes(app, settings, directory, RunManager(app, settings))
     return app
 

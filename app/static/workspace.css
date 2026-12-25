@@ -1,0 +1,154 @@
+/* Layout shared by the workspace navigation and search view. */
+.bar, main {
+  width: min(90%, 1480px);
+  margin-inline: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #d9e2dc;
+}
+.bar, .bar button, .actions, dialog form, #countries li {
+  display: flex;
+  align-items: center;
+}
+.bar {
+  gap: clamp(20px, 4vw, 72px);
+  min-height: 82px;
+}
+.bar svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  fill: none;
+}
+.bar button { gap: 8px; }
+#home {
+  gap: 11px;
+  font-size: 19px;
+  letter-spacing: -.65px;
+  font-weight: 750;
+}
+#home svg {
+  height: 40px;
+  width: 40px;
+  border-radius: 11px;
+  background: #12493e;
+  color: #d0ffa5;
+  padding: 5px;
+  stroke-width: 2.5;
+}
+#home:hover svg { background: #216454; }
+.bar nav { gap: 4px; }
+.bar nav button {
+  padding: 11px 15px;
+  border: none;
+  color: #46635b;
+}
+#research { background: #e5f2e8; color: #105643; }
+.account { margin-left: auto; }
+main { padding-block: clamp(32px, 6vh, 76px); }
+#mode { display: inline-flex; align-items: center; gap: 8px; }
+#mode::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #29805c;
+}
+#entry:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 2.05fr) minmax(322px, 1fr);
+  gap: clamp(32px, 4vw, 76px);
+  margin-top: 22px;
+}
+h1 { margin: 0; font-size: clamp(38px, 3.7vw, 62px); }
+.search-panel > p { margin: 16px 0 32px; font-size: clamp(16px, 1.18vw, 19px); }
+.search-panel section { margin: 0; padding: clamp(24px, 2.6vw, 44px); }
+#query { font-size: 17px; margin: 10px 0 18px; padding: 15px 16px; }
+.actions {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid #e1e9e4;
+  margin-top: 28px;
+  padding-top: 24px;
+}
+.actions label { display: flex; align-items: center; gap: 7px; }
+.guide {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: clamp(25px, 2.4vw, 42px) clamp(24px, 2.2vw, 40px) 120px;
+  background: radial-gradient(ellipse at 85% 105%, #196855, transparent 68%), #0d3933;
+  color: white;
+}
+.guide canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.guide .intro { padding-bottom: 26px; }
+.guide h2 { font-size: clamp(21px, 1.75vw, 28px); line-height: 1.25; }
+.guide dl { counter-reset: step; margin: 0; padding-left: 40px; }
+.guide dt { position: relative; margin-top: 24px; font-weight: 650; }
+.guide dt::before {
+  position: absolute;
+  left: -40px;
+  content: counter(step, decimal-leading-zero);
+  counter-increment: step;
+  color: #cdffa7;
+  font: 600 14px/25px ui-monospace, monospace;
+}
+.guide dd { margin: 4px 0 0; color: #c9dfd7; font-size: 14px; }
+#output { max-width: 1120px; margin-inline: auto; }
+main:has(#entry[hidden]) { max-width: 1120px; }
+dialog {
+  color: inherit;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px #082a2438;
+  padding: clamp(20px, 3vw, 36px);
+  width: min(94%, 580px);
+}
+dialog::backdrop { background: #09272280; }
+dialog form, #countries li { justify-content: space-between; gap: 8px; }
+dialog h2 { margin: 0; }
+dialog button:not(.primary) { font-size: 22px; padding: 0 10px 2px; }
+dialog select { padding: 12px; margin: 0 8px 8px 0; }
+#saved { display: block; margin-top: 6px; }
+#countries {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  column-gap: 30px;
+}
+#countries li { border-bottom: 1px solid #dde8e1; padding: 8px 0; font-size: 14px; }
+@media (max-width: 1060px) {
+  .bar, main { width: 94%; }
+  .bar { gap: 12px; }
+  .bar nav button { padding: 10px; }
+  #company { max-width: 100px; }
+}
+@media (max-width: 900px) {
+  .bar { flex-wrap: wrap; padding: 16px 0 10px; }
+  .bar nav { order: 3; width: 100%; }
+  #entry:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .guide { padding-bottom: 100px; }
+  .guide dl { max-width: 55ch; }
+}
+@media (max-width: 580px) {
+  .bar, main { width: 92%; }
+  #company, .bar nav svg { display: none; }
+  #home { font-size: 16px; gap: 7px; }
+  #home svg { width: 32px; height: 32px; }
+  #logout { padding: 7px; font-size: 13px; }
+  .bar nav { justify-content: space-between; }
+  .bar nav button { padding: 9px 8px; font-size: 13px; }
+  .search-panel section { padding: 20px; }
+  .search-panel > p { margin: 12px 0 20px; }
+  .actions { margin-top: 18px; padding-top: 18px; }
+  .actions button { width: 100%; }
+  .examples small { width: 100%; }
+  .actions input { flex-shrink: 0; }
+  #query { font-size: 16px; padding: 12px; }
+}

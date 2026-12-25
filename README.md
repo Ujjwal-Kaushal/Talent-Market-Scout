@@ -58,7 +58,7 @@ python -m venv .venv
 
 On Linux or macOS use `.venv/bin/python` in place of `.venv\Scripts\python.exe`. Open http://127.0.0.1:8000 in a browser. Run tests with `.venv\Scripts\python.exe -m pytest -q`.
 
-Choose **Create an account** and enter a company, email and password (15–128 characters). For an offline demo, use a test address like `recruiter@example.com` and a unique test password. No email is sent. Sign out from the dashboard header.
+Choose **Create an account** and enter a company, email and password (8–128 characters). For an offline demo, use a test address like `recruiter@example.com` and a unique test password. No email is sent. Sign out from the dashboard header.
 
 1. Try **Data Analyst, Bangalore** with review off. Download both reports.
 2. Try **Engineer, Texas** with review on. Answer **Software Engineer** and **Austin**. Refresh the page while paused. Change the target to 20, then approve or cancel.

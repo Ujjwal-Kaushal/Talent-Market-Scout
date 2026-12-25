@@ -9,12 +9,6 @@ body {
     16px/1.55 system-ui,
     sans-serif;
 }
-main,
-header {
-  width: min(940px, 92%);
-  margin: auto;
-}
-header,
 nav,
 .line {
   display: flex;
@@ -23,23 +17,9 @@ nav,
   gap: 14px;
   flex-wrap: wrap;
 }
-header {
-  padding: 24px 0;
-  border-bottom: 1px solid #ced8d3;
-}
 b {
   letter-spacing: -0.5px;
   font-size: 19px;
-}
-b i {
-  display: inline-block;
-  vertical-align: middle;
-  color: #cef8a2;
-  background: #16443c;
-  border-radius: 10px;
-  padding: 1px 9px;
-  margin-right: 10px;
-  font: 26px/37px system-ui;
 }
 h1 {
   font-size: clamp(34px, 5vw, 54px);
@@ -349,9 +329,6 @@ summary {
   border: 0;
   padding: 0;
 }
-#home:hover i {
-  background: #206d5f;
-}
 .account {
   display: flex;
   gap: 14px;
@@ -371,10 +348,6 @@ summary {
 :focus-visible {
   outline: 3px solid #675fce;
   outline-offset: 3px;
-}
-main:has(#output:not(:empty)) > h1,
-main:has(#output:not(:empty)) > h1 + p {
-  display: none;
 }
 #output {
   overflow-wrap: anywhere;
@@ -473,11 +446,5 @@ pre {
 @media (max-width: 600px) {
   .line {
     gap: 6px;
-  }
-  header {
-    padding: 14px 0;
-  }
-  h1 {
-    margin-top: 30px;
   }
 }

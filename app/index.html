@@ -4,47 +4,85 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Talent Market Scout</title>
-    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/styles.css?v=2" />
+    <link rel="stylesheet" href="/static/workspace.css" />
+    <script defer src="/static/terrain.js"></script>
   </head>
   <body>
     <header>
-      <button id="home" type="button" aria-label="Talent Market Scout home">
-        <b><i aria-hidden="true">◎</i>Talent Market Scout</b></button
-      ><span class="chip" id="mode">Connecting…</span>
-      <div class="account">
-        <span id="company"></span>
-        <button type="button" id="logout">Sign out</button>
+      <div class="bar">
+        <button id="home" type="button" aria-label="Talent Market Scout home">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="10"/><path d="M20 20 34 6"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
+          Talent Market Scout
+        </button>
+        <nav aria-label="Workspace">
+          <button id="research" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            Research
+          </button>
+          <button type="button" aria-haspopup="dialog" aria-controls="markets">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+            Markets
+          </button>
+          <button type="button" aria-haspopup="dialog" aria-controls="preferences">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+            Preferences
+          </button>
+        </nav>
+        <div class="account">
+          <span id="company"></span>
+          <form action="/auth/logout" method="post">
+            <button type="submit" id="logout">Sign out</button>
+          </form>
+        </div>
       </div>
     </header>
     <main>
-      <h1>Explore a hiring market</h1>
-      <p>Compare hiring demand, advertised pay and the skills employers ask for.</p>
-      <section id="entry">
-        <form id="start">
-          <label
-            >Role and location<input
-              id="query"
-              placeholder="e.g. Data Analyst, Bangalore"
-              required
-              maxlength="600"
-              minlength="2"
-          /></label>
-          <div class="examples">
-            <small>Try a search</small> <button type="button">Data Analyst, Bangalore</button
-            ><button type="button">Engineer, Texas</button>
+      <span class="chip" id="mode">Connecting…</span>
+      <div id="entry">
+        <div class="search-panel">
+          <h1>Explore a hiring market</h1>
+          <p>Compare hiring demand, advertised pay and the skills employers ask for.</p>
+          <section>
+            <form id="start">
+              <label for="query">Role and location</label>
+              <input id="query" placeholder="e.g. Data Analyst, Bangalore" required maxlength="600" minlength="2" />
+              <div class="examples">
+                <small>Try a search</small>
+                <button type="button">Data Analyst, Bangalore</button>
+                <button type="button">Engineer, Texas</button>
+              </div>
+              <div class="actions">
+                <label><input type="checkbox" id="review" /> Review the search plan before fetching</label>
+                <button class="primary">Start research →</button>
+              </div>
+            </form>
+          </section>
+        </div>
+        <aside class="guide">
+          <canvas aria-hidden="true"></canvas>
+          <div class="intro">
+            <h2>Inside your market brief</h2>
+            <dl>
+              <dt>Hiring demand</dt>
+              <dd>Recent job ads and the employers behind them.</dd>
+              <dt>Salary benchmarks</dt>
+              <dd>Median pay and the middle 50% of advertised salaries, when available.</dd>
+              <dt>Requested skills</dt>
+              <dd>Skills ranked by how many postings ask for them.</dd>
+            </dl>
           </div>
-          <nav style="justify-content: space-between">
-            <label
-              ><input type="checkbox" id="review" /> Review the search plan before fetching</label
-            >
-            <button class="primary">Start research →</button>
-          </nav>
-        </form>
-      </section>
+        </aside>
+      </div>
       <p id="notice" role="alert"></p>
       <section id="output" aria-live="polite"></section>
-      <details>
-        <summary>Currency preference</summary>
+      <dialog id="markets" aria-labelledby="markets-title">
+        <form method="dialog"><h2 id="markets-title">Supported markets</h2><button aria-label="Close markets">×</button></form>
+        <p>Search by country or city. Pay is shown in each market’s local currency.</p>
+        <ul id="countries"></ul>
+      </dialog>
+      <dialog id="preferences" aria-labelledby="pref-title">
+        <form method="dialog"><h2 id="pref-title">Currency preference</h2><button aria-label="Close preferences">×</button></form>
         <p>
           Save a preference for your account. Salary figures use the local currency of the job
           market. Exchange-rate conversion is unavailable.
@@ -65,9 +103,10 @@
           <option>USD</option>
           <option>ZAR</option>
         </select>
-        <button id="save">Save preference</button> <small id="saved"></small>
-      </details>
+        <button class="primary" id="save">Save preference</button>
+        <small id="saved" role="status"></small>
+      </dialog>
     </main>
-    <script type="module" src="/static/app.js"></script>
+    <script type="module" src="/static/app.js?v=2"></script>
   </body>
 </html>

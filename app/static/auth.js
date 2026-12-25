@@ -7,6 +7,19 @@ const error = document.querySelector("#error");
 const action = signup ? "Create account" : "Sign in";
 document.title = action + " · Talent Market Scout";
 
+function syncSession() {
+  try {
+    sessionStorage.removeItem("run");
+    sessionStorage.removeItem("previousRun");
+    localStorage.setItem("scout:session", Date.now().toString());
+  } catch {
+    // Browser storage can be unavailable even when session cookies work.
+  }
+}
+
+// The server only serves this page to signed-out visitors.
+if (!signup) syncSession();
+
 if (signup) {
   document.querySelector("#heading").textContent = "Create your account";
   document.querySelector("#subtitle").textContent = "Set up your hiring research workspace.";
@@ -14,7 +27,7 @@ if (signup) {
   document.querySelector("#company").required = true;
   password.autocomplete = "new-password";
   password.placeholder = "Create a password";
-  password.minLength = 15;
+  password.minLength = 8;
   password.setAttribute("aria-describedby", "hint");
   document.querySelector("#hint").hidden = false;
   document.querySelector(".switch span").textContent = "Already have an account?";
@@ -47,9 +60,7 @@ form.onsubmit = async (event) => {
     });
     const result = await response.json();
     if (response.ok && result.ok) {
-      sessionStorage.removeItem("run");
-      sessionStorage.removeItem("previousRun");
-      localStorage.setItem("scout:session", Date.now().toString());
+      syncSession();
       location.replace("/");
       return;
     }
