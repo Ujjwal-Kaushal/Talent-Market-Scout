@@ -6,12 +6,16 @@ from contextlib import ExitStack, asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from psycopg import OperationalError
 from psycopg.errors import UndefinedTable
 
+from .accounts import Accounts
 from .api import ScoutSessions, register_routes
+from .auth import AuthLimit, router
 from .graph import build_graph
 from .models import Settings
 from .providers import Provider
@@ -42,6 +46,8 @@ def create_app(settings: Settings, directory: Path = Path(".local")) -> FastAPI:
     async def lifespan(app):
         with ExitStack() as stack:
             saver, store, app.state.pool = open_storage(stack, settings, directory)
+            app.state.accounts = Accounts(app.state.pool, directory)
+            app.state.auth_limit = AuthLimit()
             app.state.graph = build_graph(Provider(settings), saver, store)
             app.state.trace = open_trace(directory / "scout.log")
             for handler in app.state.trace.handlers:
@@ -51,6 +57,16 @@ def create_app(settings: Settings, directory: Path = Path(".local")) -> FastAPI:
             yield
 
     app = FastAPI(lifespan=lifespan)
+    app.include_router(router)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request, exc):
+        # Never echo rejected credentials or malformed auth payloads.
+        if request.url.path.startswith("/auth/"):
+            return JSONResponse(
+                {"detail": "Enter a valid email and complete all fields."}, status_code=422
+            )
+        return await request_validation_exception_handler(request, exc)
 
     @app.exception_handler(UndefinedTable)
     async def missing_table(request, exc):

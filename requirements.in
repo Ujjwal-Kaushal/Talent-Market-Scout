@@ -1,4 +1,6 @@
 fastapi
+argon2-cffi
+email-validator
 uvicorn
 langgraph
 langchain

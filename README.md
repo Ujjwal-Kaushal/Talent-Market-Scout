@@ -58,6 +58,8 @@ python -m venv .venv
 
 On Linux or macOS use `.venv/bin/python` in place of `.venv\Scripts\python.exe`. Open http://127.0.0.1:8000 in a browser. Run tests with `.venv\Scripts\python.exe -m pytest -q`.
 
+Choose **Create an account** and enter a company, email and password (15–128 characters). For an offline demo, use a test address like `recruiter@example.com` and a unique test password. No email is sent. Sign out from the dashboard header.
+
 1. Try **Data Analyst, Bangalore** with review off. Download both reports.
 2. Try **Engineer, Texas** with review on. Answer **Software Engineer** and **Austin**. Refresh the page while paused. Change the target to 20, then approve or cancel.
 3. Save INR, run a US search and inspect the currency warning. Choose Local currency and save again to forget the preference.
@@ -87,7 +89,13 @@ Copy .env.example to .env and set DEMO_MODE=false. Supply GOOGLE_API_KEY, MODEL_
 
 Obtain credentials from [Google AI Studio](https://aistudio.google.com/) and [Adzuna](https://developer.adzuna.com/). Live requests send hiring inputs and posting excerpts to Gemini and search terms to Adzuna. Check quotas, costs and [provider permissions](https://developer.adzuna.com/docs/terms_of_service) before using live data. Disable verbose HTTP logging to avoid exposing query credentials. Keep .env private.
 
-Local development uses SQLite checkpoints and an in-memory LangGraph Store with a local currency file under .local. To use persistent Postgres checkpoints and Store, set DATABASE_URL to a PostgreSQL connection string. The database user needs permission to create tables. Plain HTTP sessions work when both ends are on loopback. Use HTTPS in deployment. Keep SESSION_SECRET stable. A browser cookie identifies the anonymous session.
+Local development uses SQLite checkpoints, `.local/accounts.sqlite` for accounts and sessions, and an in-memory LangGraph Store with a local currency file under .local. With DATABASE_URL set, PostgreSQL stores all three, including the new `scout_accounts` and `scout_sessions` tables. The database user needs permission to create tables. Plain HTTP sessions work when both ends are on loopback. Use HTTPS in deployment. Keep SESSION_SECRET stable.
+
+### Account access
+
+Each account owns its runs and preferences. The company name is a display label. Two people entering the same company still have separate accounts. Reports created before sign-up remain in their original anonymous namespaces. Keep exports of any reports you need before upgrading. Report history, email verification and password recovery are outside this version.
+
+Passwords use Argon2id. A signed HTTP-only cookie identifies a revocable session lasting up to 14 days. Sign-out revokes the current session. The single-process server allows 12 authentication attempts per minute per client IP, with a shared ceiling of 300. API clients must keep the cookie from `POST /auth/signup` or `POST /auth/login` when accessing preferences or runs.
 
 ## Execution
 

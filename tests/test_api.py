@@ -7,6 +7,20 @@ from app.main import create_app
 from .helpers import wait
 
 
+def register(client):
+    from uuid import uuid4
+
+    response = client.post(
+        "/auth/signup",
+        json={
+            "company": "Example",
+            "email": f"{uuid4().hex}@example.com",
+            "password": "a long test password",
+        },
+    )
+    assert response.status_code == 201
+
+
 def test_render_live_requires_database(settings, tmp_path):
     settings.render = True
     settings.demo_mode = False
@@ -18,7 +32,7 @@ def test_render_submission_limit(settings, tmp_path, monkeypatch):
     settings.render = True
     settings.hourly_actions = 1
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as client:
-        client.get("/")
+        register(client)
         assert client.get("/healthz").json() == {"ok": True, "demo": True}
         # Exercise admission control without dispatching a live provider request.
         monkeypatch.setattr(client.app.state.executor, "submit", lambda *args: None)
@@ -33,7 +47,7 @@ def test_report_presentation_and_exports(settings, tmp_path):
     from app.presentation import report_identity
 
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
-        c.get("/")
+        register(c)
         query = "software engineer, hyderabad"
         run = c.post("/runs", json={"text": query}).json()["run_id"]
         path = "/runs/" + run
@@ -63,7 +77,7 @@ def test_trace_early_stop_and_redaction(tmp_path, settings):
     import json
 
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
-        c.get("/")
+        register(c)
         run = c.post("/runs", json={"text": "test-only, Hyderabad"}).json()["run_id"]
         path = "/runs/" + run
         loaded = wait(c, path)
@@ -83,7 +97,7 @@ def test_trace_early_stop_and_redaction(tmp_path, settings):
 def test_empty_search_has_downloadable_run_notes(tmp_path, settings, monkeypatch):
     monkeypatch.setattr(demo, "fixtures", lambda plan, page: [])
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
-        c.get("/")
+        register(c)
         run = c.post("/runs", json={"text": "Software Engineer, Delhi"}).json()["run_id"]
         path = f"/runs/{run}"
         loaded = wait(c, path)
@@ -111,7 +125,7 @@ def test_continue_partial_report_once_per_parent(tmp_path, settings, monkeypatch
 
     monkeypatch.setattr(demo, "fixtures", limited)
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
-        c.get("/")
+        register(c)
         start = c.post("/runs", json={"text": "Data Scientist, Hyderabad"}).json()
         parent = "/runs/" + start["run_id"]
         before = wait(c, parent)["result"]
@@ -129,12 +143,13 @@ def test_continue_partial_report_once_per_parent(tmp_path, settings, monkeypatch
         assert c.post(path + "/retry").status_code == 409
         assert c.post(parent + "/retry").json()["run_id"] == child
         c.cookies.clear()
-        c.get("/")
+        register(c)
         assert c.post(parent + "/retry").status_code == 404
 
 
 def test_restart_and_resume(tmp_path, settings):
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
+        register(c)
         assert c.get("/").is_success
         c.put("/preferences", json={"currency": "INR"})
         assert c.get("/preferences").json()["currency"] == "INR"
@@ -143,7 +158,7 @@ def test_restart_and_resume(tmp_path, settings):
         pause = wait(c, path)
         cookies = c.cookies
     with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as c:
-        c.get("/")
+        register(c)
         assert c.get(path).status_code == 404
         c.cookies.update(cookies)
         assert c.get("/preferences").json()["currency"] == "INR"
@@ -175,13 +190,14 @@ def test_restart_and_resume(tmp_path, settings):
         assert len(updated["evidence"]) < len(original["evidence"])
         assert c.get(path + "/brief").json() == original
         c.cookies.clear()
-        c.get("/")
+        register(c)
         assert c.post(path + "/rerun", json={"days": 7}).status_code == 404
 
 
 def test_browser_assets(settings, tmp_path):
     """Check the deployed paths and MIME types required by native JS modules."""
-    with TestClient(create_app(settings, tmp_path)) as client:
+    with TestClient(create_app(settings, tmp_path), base_url="https://testserver") as client:
+        register(client)
         html = client.get("/").text
         assert "/static/app.js" in html and "/static/styles.css" in html
         for asset in ("app.js", "dom.js", "report.js", "styles.css"):
