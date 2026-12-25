@@ -93,7 +93,7 @@ Local development uses SQLite checkpoints, `.local/accounts.sqlite` for accounts
 
 ### Account access
 
-Each account owns its runs and preferences. The company name is a display label. Two people entering the same company still have separate accounts. Reports created before sign-up remain in their original anonymous namespaces. Keep exports of any reports you need before upgrading. Report history, email verification and password recovery are outside this version.
+Each account owns its runs and preferences. Two people entering the same company still have separate accounts. Open **History** at `/history` to search completed reports by role or location, reopen a saved brief and download JSON or Markdown. Opening a brief reads its saved checkpoint without calling the job or model providers. The first visit indexes existing signed-in reports. Anonymous runs from before signup remain separate. Email verification and password recovery are outside this version.
 
 Passwords use Argon2id. A signed HTTP-only cookie identifies a revocable session lasting up to 14 days. Sign-out revokes the current session. The single-process server allows 12 authentication attempts per minute per client IP, with a shared ceiling of 300. API clients must keep the cookie from `POST /auth/signup` or `POST /auth/login` when accessing preferences or runs.
 

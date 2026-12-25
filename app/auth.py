@@ -130,11 +130,13 @@ def profile(request: Request):
 @router.get("/")
 @router.get("/login")
 @router.get("/signup")
+@router.get("/history")
 def home(request: Request):
+    workspace = request.url.path in {"/", "/history"}
     if account(request):
-        if request.url.path != "/":
+        if not workspace:
             return RedirectResponse("/")
         return FileResponse(pages / "index.html", headers={"Cache-Control": "no-store"})
-    if request.url.path == "/":
+    if workspace:
         return RedirectResponse("/login")
     return FileResponse(pages / "auth.html", headers={"Cache-Control": "no-store"})

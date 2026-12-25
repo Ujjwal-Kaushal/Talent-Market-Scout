@@ -1,4 +1,5 @@
 import { $, out, add } from "./dom.js";
+import { showHistory } from "./history.js";
 import { renderBrief, skillList, saveBrief } from "./report.js";
 
 let path,
@@ -28,6 +29,7 @@ function reset() {
   generation++;
   sessionStorage.removeItem("run");
   sessionStorage.removeItem("previousRun");
+  if (location.pathname === "/history") return location.assign("/");
   path = null;
   out.replaceChildren();
   $("notice").textContent = "";
@@ -37,7 +39,7 @@ function reset() {
   window.scrollTo(0, 0);
 }
 $("home").onclick = reset;
-$("research").onclick = reset;
+$("research").onclick = location.pathname === "/history" ? () => location.assign("/") : reset;
 document.querySelectorAll("header [aria-controls]").forEach((button) => {
   button.onclick = async () => {
     const dialog = $(button.getAttribute("aria-controls"));
@@ -72,6 +74,7 @@ api("/auth/me").then((profile) => {
   $("company").title = profile.email;
 }).catch((e) => ($("notice").textContent = e.message));
 function previous() {
+  if (location.pathname === "/history") return;
   const old = sessionStorage.getItem("previousRun");
   if (!old) return;
   add(out, "button", "Back to previous report").onclick = () => {
@@ -101,6 +104,7 @@ async function submit(url, data) {
       sessionStorage.setItem("previousRun", path);
     path = "/runs/" + value.run_id;
     sessionStorage.setItem("run", path);
+    if (location.pathname === "/history") return location.assign("/");
     await poll();
   } catch (e) {
     if (current === generation) $("notice").textContent = e.message;
@@ -177,6 +181,7 @@ function report(b, retryId, markdown, identity) {
   if (retryId) {
     const box = add(out, "div", "", "range");
     add(box, "button", "View retried report", "primary").onclick = () => {
+      if (location.pathname === "/history") return location.assign("/history?report=" + retryId);
       sessionStorage.setItem("previousRun", path);
       path = "/runs/" + retryId;
       sessionStorage.setItem("run", path);
@@ -307,5 +312,20 @@ api("/healthz").then(
 api("/preferences")
   .then((p) => ($("pref").value = p.currency || ""))
   .catch((e) => ($("notice").textContent = e.message));
-path = sessionStorage.getItem("run");
-if (path) poll();
+if (location.pathname === "/history") {
+  $("history-tab").setAttribute("aria-current", "page");
+  document.title = "Report history · Talent Market Scout";
+  const run = new URLSearchParams(location.search).get("report");
+  if (/^[a-f0-9]{32}$/.test(run || "")) {
+    $("back-history").hidden = false;
+    path = "/runs/" + run;
+    poll();
+  } else {
+    showHistory(api);
+  }
+} else {
+  $("research").setAttribute("aria-current", "page");
+  path = sessionStorage.getItem("run");
+  if (path) poll();
+  else $("entry").hidden = false;
+}

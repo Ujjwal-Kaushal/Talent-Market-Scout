@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Talent Market Scout</title>
     <link rel="stylesheet" href="/static/styles.css?v=2" />
-    <link rel="stylesheet" href="/static/workspace.css" />
+    <link rel="stylesheet" href="/static/workspace.css?v=3" />
+    <link rel="stylesheet" href="/static/history.css" />
     <script defer src="/static/terrain.js"></script>
   </head>
   <body>
@@ -20,6 +21,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             Research
           </button>
+          <a href="/history" id="history-tab">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg>
+            History
+          </a>
           <button type="button" aria-haspopup="dialog" aria-controls="markets">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
             Markets
@@ -39,7 +44,19 @@
     </header>
     <main>
       <span class="chip" id="mode">Connecting…</span>
-      <div id="entry">
+      <div id="archive" hidden>
+        <h1>Report history</h1>
+        <p>Reopen a saved brief or download its original findings.</p>
+        <section>
+          <div class="archive-tools">
+            <input id="filter" type="search" aria-label="Search reports by role or location" placeholder="Search by role or location" />
+            <small id="count" role="status">Loading reports…</small>
+          </div>
+          <div id="reports"></div>
+          <button id="more" hidden>Show more reports</button>
+        </section>
+      </div>
+      <div id="entry" hidden>
         <div class="search-panel">
           <h1>Explore a hiring market</h1>
           <p>Compare hiring demand, advertised pay and the skills employers ask for.</p>
@@ -74,6 +91,7 @@
           </div>
         </aside>
       </div>
+      <a id="back-history" href="/history" hidden>← Back to history</a>
       <p id="notice" role="alert"></p>
       <section id="output" aria-live="polite"></section>
       <dialog id="markets" aria-labelledby="markets-title">
@@ -107,6 +125,6 @@
         <small id="saved" role="status"></small>
       </dialog>
     </main>
-    <script type="module" src="/static/app.js?v=2"></script>
+    <script type="module" src="/static/app.js?v=3"></script>
   </body>
 </html>

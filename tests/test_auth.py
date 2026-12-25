@@ -10,6 +10,8 @@ BASE = "https://testserver"
 
 def test_account_persistence_and_isolation(settings, tmp_path):
     with TestClient(create_app(settings, tmp_path), base_url=BASE) as client:
+        assert client.get("/history").url.path == "/login"
+        assert client.get("/api/history").status_code == 401
         assert client.get("/").url.path == "/login"
         assert client.get("/signup").is_success
         assert client.get("/preferences").status_code == 401
@@ -36,11 +38,38 @@ def test_account_persistence_and_isolation(settings, tmp_path):
         )
         assert client.post("/auth/signup", json=dict(data, email="other@example.com")).is_success
         assert client.get(path + "/brief").status_code == 404
+        assert client.get("/api/history").json() == []
         assert client.get("/preferences").json()["currency"] is None
     with TestClient(create_app(settings, tmp_path), base_url=BASE) as client:
         assert client.post("/auth/login", json=dict(USER, email="owner@example.com")).is_success
         assert client.get("/preferences").json()["currency"] == "USD"
         assert client.get(path + "/brief").json() == report
+        saved = client.get("/api/history")
+        assert "no-store" in saved.headers["cache-control"]
+        assert [item["run_id"] for item in saved.json()] == [run]
+        assert saved.json()[0]["analysed"] == report["run_notes"]["analysed"]
+        assert "run_notes" not in saved.json()[0]
+
+
+def test_history_tracks_completed_runs_only(settings, tmp_path):
+    with TestClient(create_app(settings, tmp_path), base_url=BASE) as client:
+        client.post("/auth/signup", json=dict(USER, company="Scout Labs"))
+        assert 'href="/history"' in client.get("/").text
+        assert client.get("/history").url.path == "/history"
+        data = {"text": "Data Analyst, Bangalore", "review": True}
+        ids = []
+        for action in ("cancel", "approve", "approve"):
+            run = client.post("/runs", json=data).json()["run_id"]
+            path = "/runs/" + run
+            pause = wait(client, path)
+            assert [r["run_id"] for r in client.get("/api/history").json()] == ids
+            payload = {"id": pause["id"], "action": action}
+            if action == "approve":
+                payload["plan"] = pause["plan"]
+                ids.insert(0, run)
+            assert client.post(path + "/resume", json=payload).is_success
+            wait(client, path)
+            assert [r["run_id"] for r in client.get("/api/history").json()] == ids
 
 
 def test_workspace_and_browser_logout(settings, tmp_path):

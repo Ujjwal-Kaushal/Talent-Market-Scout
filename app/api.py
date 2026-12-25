@@ -5,12 +5,13 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from langgraph.types import Command
 from pydantic import Field
 from starlette.middleware.sessions import SessionMiddleware
 
 from .auth import owner
+from .history import list_reports
 from .markets import MARKETS
 from .models import MAX_SEARCH_RETRIES, Contract, Money, Plan, Settings, Text
 from .presentation import prepare_report
@@ -113,6 +114,13 @@ def register_routes(app: FastAPI, settings: Settings, directory: Path, runs: Run
         with runs.lock:
             runs.submit(config(request, run), dict(**data.model_dump(), preference=pref or ""))
         return {"run_id": run}
+
+    @app.get("/api/history")
+    def history(request: Request):
+        return JSONResponse(
+            list_reports(app.state, directory, owner(request)),
+            headers={"Cache-Control": "private, no-store"},
+        )
 
     @app.get("/runs/{run}")
     def status(request: Request, run: str):

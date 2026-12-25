@@ -6,6 +6,7 @@ from pathlib import Path
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.store.memory import InMemoryStore
 
+from .history import setup_history
 from .models import Settings
 
 
@@ -33,8 +34,10 @@ def open_storage(stack: ExitStack, settings: Settings, directory: Path):
     else:
         pool = None
         saver = stack.enter_context(SqliteSaver.from_conn_string(str(directory / "runs.sqlite")))
+        saver.setup()
         store = InMemoryStore()
         # Local fallback mirrors opt-in currency to disk across restarts.
         for file in directory.glob("*.currency"):
             store.put(("preferences", file.stem), "currency", {"currency": file.read_text()})
+    setup_history(pool, directory)
     return saver, store, pool
