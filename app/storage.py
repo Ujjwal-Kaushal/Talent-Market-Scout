@@ -22,6 +22,8 @@ def open_storage(stack: ExitStack, settings: Settings, directory: Path):
                 settings.database_url,
                 min_size=1,
                 max_size=5,
+                # An idle database connection may have closed since its last use.
+                check=ConnectionPool.check_connection,
                 kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
             )
         )
