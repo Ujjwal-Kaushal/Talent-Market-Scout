@@ -5,11 +5,12 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import Response
 from langgraph.types import Command
 from pydantic import Field
 from starlette.middleware.sessions import SessionMiddleware
 
+from .auth import owner
 from .models import MAX_SEARCH_RETRIES, Contract, Money, Plan, Settings, Text
 from .presentation import prepare_report
 from .runs import RunManager
@@ -21,10 +22,18 @@ class ScoutSessions:
 
     def __init__(self, app, secret_key):
         self.secure = SessionMiddleware(
-            app, secret_key=secret_key, same_site="strict", https_only=True
+            app,
+            secret_key=secret_key,
+            same_site="strict",
+            https_only=True,
+            session_cookie="scout_session",
         )
         self.local = SessionMiddleware(
-            app, secret_key=secret_key, same_site="strict", https_only=False
+            app,
+            secret_key=secret_key,
+            same_site="strict",
+            https_only=False,
+            session_cookie="scout_session",
         )
 
     async def __call__(self, scope, receive, send):
@@ -55,12 +64,6 @@ class Preference(Contract):
     currency: Money | None = None
 
 
-def owner(request: Request) -> str:
-    if "uid" not in request.session:
-        raise HTTPException(401, "Open the home page first.")
-    return request.session["uid"]
-
-
 def config(request: Request, run: str) -> dict:
     """Scope every checkpoint lookup to the signed session, including retries."""
     return {"configurable": {"thread_id": owner(request) + ":" + run}, "max_concurrency": 3}
@@ -71,11 +74,6 @@ def retry_id(cfg: dict) -> str:
 
 
 def register_routes(app: FastAPI, settings: Settings, directory: Path, runs: RunManager):
-    @app.get("/")
-    def home(request: Request):
-        request.session.setdefault("uid", uuid4().hex)
-        return FileResponse(Path(__file__).with_name("index.html"))
-
     @app.get("/healthz")
     def health():
         if settings.database_url:

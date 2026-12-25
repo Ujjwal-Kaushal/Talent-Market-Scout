@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Talent Market Scout</title>
+    <link rel="stylesheet" href="/static/auth.css" />
+    <script src="/static/auth.js" defer></script>
+    <script src="/static/terrain.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <canvas aria-hidden="true"></canvas>
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="10"/>
+          <path d="M20 20 34 6"/><circle cx="20" cy="20" r="3" fill="currentColor"/>
+        </svg>
+        Talent Market Scout
+      </div>
+      <div class="intro">
+        <h2>A clearer view of<br /><em>the hiring market.</em></h2>
+        <p>Explore hiring demand, advertised salaries and the skills employers want, all in one market brief.</p>
+      </div>
+    </aside>
+    <main>
+      <section>
+        <h1 id="heading">Welcome back</h1>
+        <p id="subtitle">Sign in to your research workspace.</p>
+        <form method="post" action="/auth/login" hidden>
+          <div id="business" hidden>
+            <label for="company">Company name</label>
+            <div class="field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v18M15 10h5v11M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>
+              <input id="company" name="company" autocomplete="organization" placeholder="Your company" maxlength="100" />
+            </div>
+          </div>
+          <label for="email">Work email</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email" maxlength="254" required />
+          </div>
+          <label for="password">Password</label>
+          <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+            <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" maxlength="128" required />
+            <button type="button" id="reveal" aria-label="Show password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="m3 3 18 18"/></svg>
+            </button>
+          </div>
+          <small id="hint" hidden>Use at least 15 characters. A few words work well.</small>
+          <div id="error" role="alert"></div>
+          <button type="submit" id="submit">
+            <span>Sign in</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          </button>
+        </form>
+        <noscript>Enable JavaScript to use Talent Market Scout.</noscript>
+        <div class="switch"><span>New to Talent Market Scout?</span> <a href="/signup">Create an account</a></div>
+      </section>
+    </main>
+  </body>
+</html>

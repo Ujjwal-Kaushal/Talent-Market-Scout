@@ -10,6 +10,7 @@ async function api(url, data, method = "POST") {
       ? { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }
       : {},
   );
+  if (r.status === 401) location.replace("/login");
   const value = await r.json().catch(() => null);
   if (!value)
     throw Error(
@@ -36,6 +37,31 @@ function reset() {
   window.scrollTo(0, 0);
 }
 $("home").onclick = reset;
+function leaveWorkspace() {
+  generation++;
+  sessionStorage.removeItem("run");
+  sessionStorage.removeItem("previousRun");
+  location.replace("/");
+}
+window.addEventListener("storage", (event) => {
+  if (event.key === "scout:session") leaveWorkspace();
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});
+$("logout").onclick = async () => {
+  try {
+    await api("/auth/logout", {});
+    localStorage.setItem("scout:session", Date.now().toString());
+    leaveWorkspace();
+  } catch (e) {
+    $("notice").textContent = e.message;
+  }
+};
+api("/auth/me").then((profile) => {
+  $("company").textContent = profile.company;
+  $("company").title = profile.email;
+}).catch((e) => ($("notice").textContent = e.message));
 function previous() {
   const old = sessionStorage.getItem("previousRun");
   if (!old) return;

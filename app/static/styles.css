@@ -352,6 +352,22 @@ summary {
 #home:hover i {
   background: #206d5f;
 }
+.account {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 14px;
+}
+#company {
+  max-width: min(40vw, 180px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+#logout {
+  padding: 8px 14px;
+}
 :focus-visible {
   outline: 3px solid #675fce;
   outline-offset: 3px;
