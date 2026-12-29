@@ -1,0 +1,23 @@
+{
+  "mode": "demo/threadpool",
+  "users": 7,
+  "workers": 2,
+  "duration_seconds": 180,
+  "locust_exit": 0,
+  "scout_submissions_total": {
+    "accepted": 259,
+    "busy": 0,
+    "hourly_limit": 0,
+    "executor_error": 0
+  },
+  "scout_invocations_total": {
+    "paused": 0,
+    "completed": 259,
+    "empty": 0,
+    "cancelled": 0,
+    "insufficient": 0,
+    "failed": 0
+  },
+  "scout_queue_seconds_p95_estimate": 0.015083333333333306,
+  "scout_execution_seconds_p95_estimate": 0.2361046511627907
+}

@@ -18,6 +18,7 @@ from .api import ScoutSessions, register_routes
 from .auth import AuthLimit, router
 from .graph import build_graph
 from .models import Settings
+from .monitoring import install_monitoring
 from .providers import Provider
 from .runs import RunManager
 from .storage import open_storage
@@ -56,8 +57,14 @@ def create_app(settings: Settings, directory: Path = Path(".local")) -> FastAPI:
         with ExitStack() as stack:
             saver, store, app.state.pool = open_storage(stack, settings, directory)
             app.state.accounts = Accounts(app.state.pool, directory)
+            if settings.celery_broker_url:
+                from .task_status import TaskStatus
+
+                app.state.task_status = TaskStatus(app.state.pool, directory)
             app.state.auth_limit = AuthLimit()
-            app.state.graph = build_graph(Provider(settings), saver, store)
+            app.state.graph = build_graph(
+                Provider(settings, app.state.telemetry), saver, store, app.state.telemetry
+            )
             app.state.trace = open_trace(directory / "scout.log")
             for handler in app.state.trace.handlers:
                 stack.callback(handler.close)
@@ -66,6 +73,7 @@ def create_app(settings: Settings, directory: Path = Path(".local")) -> FastAPI:
             yield
 
     app = FastAPI(lifespan=lifespan)
+    app.state.telemetry = install_monitoring(app, settings.metrics_token.strip())
     app.include_router(router)
 
     @app.exception_handler(RequestValidationError)

@@ -3,6 +3,7 @@
 from collections import deque
 from threading import Lock
 from time import monotonic
+from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException
 from langgraph.types import Command
@@ -18,6 +19,7 @@ class RunManager:
 
     def __init__(self, app: FastAPI, settings: Settings):
         self.app = app
+        self.metrics = app.state.telemetry
         self.settings = settings
         self.active: set[str] = set()
         self.errors: dict[str, str] = {}
@@ -27,27 +29,56 @@ class RunManager:
     def submit(self, cfg, payload):
         """Reserve capacity under the caller's lock before handing off to a worker."""
         key = cfg["configurable"]["thread_id"]
+        if self.settings.celery_broker_url:
+            status = self.app.state.task_status
+            for prior in tuple(self.active):
+                if status.phase(prior) in {"done", "failed"}:
+                    self.active.discard(prior)
         if len(self.active) >= 6:
+            self.metrics.submissions.labels("busy").inc()
             raise HTTPException(429, "Busy. Please try again shortly.")
         if self.settings.render and not self.settings.demo_mode:
             now = monotonic()
             while self.submissions and self.submissions[0] <= now - 3600:
                 self.submissions.popleft()
             if len(self.submissions) >= self.settings.hourly_actions:
+                self.metrics.submissions.labels("hourly_limit").inc()
                 raise HTTPException(429, "Hourly research limit reached. Please try again later.")
             self.submissions.append(now)
         self.active.add(key)
 
+        if not self.settings.celery_broker_url:
+            self.metrics.queued.inc()
         try:
-            self.app.state.executor.submit(self._work, key, cfg, payload)
+            if self.settings.celery_broker_url:
+                from .tasks import enqueue
+
+                token = uuid4().hex
+                if not status.reserve(key, token):
+                    raise HTTPException(409, "Run already scheduled.")
+                try:
+                    enqueue(key, payload, token)
+                except Exception:
+                    status.move(key, token, "queued", "failed")
+                    raise HTTPException(503, "Research queue unavailable. Try again.") from None
+            else:
+                self.app.state.executor.submit(self._work, key, cfg, payload, monotonic())
         except Exception:
             # Submission can fail during shutdown, before the worker owns the slot.
+            if not self.settings.celery_broker_url:
+                self.metrics.queued.dec()
+            self.metrics.submissions.labels("executor_error").inc()
             self.active.discard(key)
             raise
+        self.metrics.submissions.labels("accepted").inc()
 
-    def _work(self, key: str, cfg: dict, payload):
+    def _work(self, key: str, cfg: dict, payload, queued_at: float):
         """Expose only sanitized failures to the polling endpoint."""
-        error = None
+        started = monotonic()
+        self.metrics.queued.dec()
+        self.metrics.queue_time.observe(started - queued_at)
+        self.metrics.running.inc()
+        error = result = None
         try:
             with tracing(self.app.state.trace, key.split(":")[-1], self.settings):
                 trace(
@@ -69,6 +100,7 @@ class RunManager:
         except Exception:
             error = "Run failed. Check provider settings and try again."
         finally:
+            self.metrics.finished(None if error else result, started)
             with self.lock:
                 if error:
                     self.errors[key] = error
@@ -77,7 +109,14 @@ class RunManager:
     def snapshot(self, cfg):
         """Report in-flight work first, then read the durable checkpoint."""
         key = cfg["configurable"]["thread_id"]
-        if key in self.active:
+        if self.settings.celery_broker_url:
+            phase = self.app.state.task_status.phase(key)
+            if phase in {"queued", "running"}:
+                return {"status": "running"}
+            self.active.discard(key)
+            if phase == "failed":
+                return {"status": "failed", "message": "Research worker failed."}
+        elif key in self.active:
             return {"status": "running"}
         if key in self.errors:
             return {"status": "failed", "message": self.errors[key]}

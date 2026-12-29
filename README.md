@@ -1,5 +1,7 @@
 # Talent Market Scout
 
+[Local monitoring with Prometheus and Grafana](monitoring/README.md) covers setup, dashboard panels and example queries.
+
 Enter a role and location such as **Registered Nurse, Texas** to explore who is hiring, what employers advertise for pay, and which skills appear in their ads. Review the search plan, adjust the date range and posting target, then download a market brief as **Markdown** or **JSON**.
 
 [Quick start](#run-locally) · [Architecture](#architecture) · [Live configuration](#live-configuration) · [Workflow](#execution) · [Deployment](#deploy-on-render)

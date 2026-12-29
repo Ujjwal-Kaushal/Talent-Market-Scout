@@ -21,6 +21,9 @@ class Settings(BaseSettings):
     adzuna_app_key: str = ""
     database_url: str = ""
     session_secret: str = ""
+    metrics_token: str = ""
+    celery_broker_url: str = ""
+    celery_result_backend: str = ""
 
 
 class Contract(BaseModel):

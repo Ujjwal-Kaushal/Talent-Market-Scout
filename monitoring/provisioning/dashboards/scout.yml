@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Scout
+    type: file
+    options:
+      path: /var/lib/scout-dashboards

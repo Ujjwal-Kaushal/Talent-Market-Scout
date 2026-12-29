@@ -1,6 +1,7 @@
 """Approved job search tool and HTTP transport for Adzuna."""
 
 import time
+from time import perf_counter
 
 import httpx
 from langchain_core.tools import tool
@@ -17,7 +18,7 @@ class PageUnavailable(RuntimeError):
     """A transient, page-specific error after transport retries."""
 
 
-def jobs_tool(settings: Settings, plan: Plan, *, order: str = "date"):
+def jobs_tool(settings: Settings, plan: Plan, *, order: str = "date", telemetry=None):
     """Bind credentials and geography outside the model-controlled arguments."""
     if order not in {"date", "relevance"}:
         raise ValueError("Invalid sort order")
@@ -41,12 +42,12 @@ def jobs_tool(settings: Settings, plan: Plan, *, order: str = "date"):
         # The country endpoint already scopes nationwide searches.
         if not nationwide(plan.location, plan.country):
             params["where"] = plan.location
-        return _fetch_page(url, params)
+        return _fetch_page(url, params, telemetry=telemetry)
 
     return search_jobs
 
 
-def _fetch_page(url: str, params: dict) -> list[dict]:
+def _fetch_page(url: str, params: dict, *, telemetry=None) -> list[dict]:
     """Retry transient transport errors without spending a search expansion.
 
     Credentials travel in query parameters. Never include the URL or raw
@@ -55,6 +56,8 @@ def _fetch_page(url: str, params: dict) -> list[dict]:
     for attempt in range(3):
         delay = 2**attempt
         status = None
+        result = "failure"
+        started = perf_counter()
         try:
             response = httpx.get(url, params=params, timeout=10)
             status = response.status_code
@@ -62,17 +65,31 @@ def _fetch_page(url: str, params: dict) -> list[dict]:
                 rows = response.json()["results"]
                 if not isinstance(rows, list):
                     raise ValueError("Malformed jobs response")
+                result = "success"
                 return rows
             if response.status_code != 429 and response.status_code < 500:
                 raise RuntimeError(f"Jobs service returned HTTP {response.status_code}")
             if response.status_code == 429:
+                result = "rate_limited"
                 wait = response.headers.get("Retry-After", "")
                 if wait and (not wait.isdigit() or int(wait) > 10):
                     break
                 delay = max(delay, int(wait or 0))
         except httpx.TransportError:
-            pass
+            result = "failure"
+            if telemetry is not None and attempt < 2:
+                telemetry.provider_retries.labels("adzuna", "transport").inc()
+        finally:
+            if telemetry is not None:
+                telemetry.provider_calls.labels("adzuna", "search", result).inc()
+                telemetry.provider_duration.labels("adzuna", "search", result).observe(
+                    perf_counter() - started
+                )
         if attempt < 2:
+            if telemetry is not None and status is not None and status >= 500:
+                telemetry.provider_retries.labels("adzuna", "http_5xx").inc()
+            if telemetry is not None and status == 429:
+                telemetry.provider_retries.labels("adzuna", "http_429").inc()
             time.sleep(delay)
     if status == 429:
         raise RuntimeError("Jobs service rate limited")

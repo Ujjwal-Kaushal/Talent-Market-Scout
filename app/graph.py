@@ -26,22 +26,35 @@ def after_plan(s: State) -> str:
     return route
 
 
-def build_graph(provider: Provider, saver, store):
+def build_graph(provider: Provider, saver, store, telemetry=None):
     """Bind shared dependencies without serializing them into graph state."""
     graph = StateGraph(State)
+
+    def register(name, action):
+        if telemetry is None:
+            graph.add_node(name, action)
+            return
+        timer = telemetry.nodes.labels(name)
+
+        def measured(state):
+            with timer.time():
+                return action(state)
+
+        graph.add_node(name, measured)
+
     for node in (intake, plan, choose, fetch, analyse, report, empty):
-        graph.add_node(node.__name__, partial(node, provider=provider))
+        register(node.__name__, partial(node, provider=provider))
     for node in (clarify, review, broaden):
-        graph.add_node(node)
+        register(node.__name__, node)
     # Keep the split checkpoint separate from the Send-based routing decision.
-    graph.add_node("split", lambda s: {})
-    graph.add_node(
+    register("split", lambda s: {})
+    register(
         "unresolved",
         lambda s: dict(
             status="insufficient", message="Please start again with a specific role and location."
         ),
     )
-    graph.add_node(
+    register(
         "unsupported",
         lambda s: dict(
             status="insufficient",

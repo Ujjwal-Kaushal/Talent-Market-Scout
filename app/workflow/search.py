@@ -74,7 +74,9 @@ def fetch(s: State, *, provider: Provider) -> dict:
         else:
             break
         order = call.get("order", "date")
-        tool = jobs_tool(provider.settings, plan, order=order)
+        tool = jobs_tool(
+            provider.settings, plan, order=order, telemetry=provider.telemetry
+        )
         event = dict(call, order=order, days=plan.days, attempt=s["attempt"], added=0)
         log.append(event)
         trace(
